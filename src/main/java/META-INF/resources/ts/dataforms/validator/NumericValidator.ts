@@ -14,8 +14,13 @@ import { FieldValidator } from './FieldValidator.js';
  * @extends FieldValidator
  */
 export class NumericValidator extends FieldValidator {
-	
-	declare precision: number; 
+	/**
+	 * 有効桁数。
+	 */
+	declare precision: number;
+	/**
+	 * 少数点以下の桁数。
+	 */ 
 	declare scale: number;
 
 	/**

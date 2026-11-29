@@ -9,7 +9,13 @@ import { FieldValidator } from './FieldValidator.js';
  * @extends FieldValidator
  */
 export declare class NumericValidator extends FieldValidator {
+    /**
+     * 有効桁数。
+     */
     precision: number;
+    /**
+     * 少数点以下の桁数。
+     */
     scale: number;
     /**
      * バリデーションを行ないます。
