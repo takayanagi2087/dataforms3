@@ -209,7 +209,7 @@ export declare class WebComponent {
      * @param name Cookie名称。
      * @param val Cookie値。
      */
-    setCookie(name: string, val: string): void;
+    setCookie(name: string, val: string | boolean): void;
     /**
      * 一意に対応するセレクタを作成します。
      * <pre>

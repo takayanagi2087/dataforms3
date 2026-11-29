@@ -572,7 +572,7 @@ export class WebComponent {
 	 * @param name Cookie名称。
 	 * @param val Cookie値。
 	 */
-	public setCookie(name: string, val: string): void {
+	public setCookie(name: string, val: string | boolean): void {
 		const now = new Date();
 		const expires = new Date();
 		expires.setTime(now.getTime() + 365 * 24 * 60 * 60 * 1000);
