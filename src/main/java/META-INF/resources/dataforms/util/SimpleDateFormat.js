@@ -137,6 +137,9 @@ export class SimpleDateFormat {
      */
     parse(dstr) {
         let ret = null;
+        if (dstr == null) {
+            return ret;
+        }
         const validPattern = '^' + this.formatString.replace(/[yMdHmsS]/g, '[0-9]') + '$';
         const regexp = new RegExp(validPattern);
         if (dstr.match(regexp)) {

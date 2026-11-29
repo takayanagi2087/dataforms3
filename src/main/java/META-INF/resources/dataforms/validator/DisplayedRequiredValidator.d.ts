@@ -18,6 +18,6 @@ export declare class DisplayedRequiredValidator extends RequiredValidator {
      * @param v 値。
      * @returns バリデーション結果。
      */
-    validate(v: string): boolean;
+    validate(v: string | null | undefined): boolean;
 }
 //# sourceMappingURL=DisplayedRequiredValidator.d.ts.map

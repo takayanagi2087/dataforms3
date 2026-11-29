@@ -29,6 +29,6 @@ export declare class RegexpValidator extends FieldValidator {
      * @param v 値。
      * @returns バリデーション結果。
      */
-    validate(v: string): boolean;
+    validate(v: string | null | undefined): boolean;
 }
 //# sourceMappingURL=RegexpValidator.d.ts.map

@@ -17,6 +17,6 @@ export declare class RequiredValidator extends FieldValidator {
      * @param v 値。
      * @returns バリデーション結果。
      */
-    validate(v: string): boolean;
+    validate(v: string | null | undefined): boolean;
 }
 //# sourceMappingURL=RequiredValidator.d.ts.map

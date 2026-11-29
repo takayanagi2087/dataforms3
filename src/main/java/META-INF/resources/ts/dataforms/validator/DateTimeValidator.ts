@@ -22,7 +22,7 @@ export class DateTimeValidator extends FieldValidator {
 	 * @param v 値。
 	 * @returns バリデーション結果。
 	 */
-	public validate(v: string): boolean {
+	public validate(v: string | null | undefined): boolean {
 		let dateFormat = MessagesUtil.getMessage(this.dateFormatKey);
 
 		if (this.isBlank(v)) {

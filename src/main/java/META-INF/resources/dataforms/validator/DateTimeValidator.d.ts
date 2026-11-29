@@ -17,7 +17,7 @@ export declare class DateTimeValidator extends FieldValidator {
      * @param v 値。
      * @returns バリデーション結果。
      */
-    validate(v: string): boolean;
+    validate(v: string | null | undefined): boolean;
     /**
      * エラーメッセージを取得します。
      * @returns エラーメッセージ。

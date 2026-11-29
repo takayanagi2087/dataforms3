@@ -155,8 +155,11 @@ export class SimpleDateFormat {
 	 * @param dstr 日付文字列。
 	 * @returns 日付。
 	 */
-	public parse(dstr: string): Date | null {
+	public parse(dstr: string | null | undefined): Date | null {
 		let ret: Date | null = null;
+		if (dstr == null) {
+			return ret;
+		}
 		const validPattern = '^' + this.formatString.replace(/[yMdHmsS]/g, '[0-9]') + '$';
 		const regexp = new RegExp(validPattern);
 

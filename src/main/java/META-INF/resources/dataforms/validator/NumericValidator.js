@@ -17,6 +17,9 @@ export class NumericValidator extends FieldValidator {
      * @returns バリデーション結果。
      */
     validate(v) {
+        if (v == null) {
+            return true;
+        }
         if (this.isBlank(v)) {
             return true;
         }

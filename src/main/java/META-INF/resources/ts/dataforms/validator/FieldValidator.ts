@@ -21,14 +21,14 @@ export class FieldValidator extends WebComponent {
 	/**
 	 * コンストラクタ。
 	 */
-	constructor() {
+	public constructor() {
 		super();
 	}
 
 	/**
 	 * 初期化を行います。
 	 */
-	init(): void {
+	public init(): void {
 		super.init();
 	}
 
@@ -37,7 +37,7 @@ export class FieldValidator extends WebComponent {
 	 * @param v 値
 	 * @returns バリデーション結果
 	 */
-	validate(v: string | null | undefined): boolean {
+	public validate(v: string | null | undefined): boolean {
 		return true;
 	}
 
@@ -46,7 +46,7 @@ export class FieldValidator extends WebComponent {
 	 * @param dspname 表示名
 	 * @returns エラーメッセージ
 	 */
-	getMessage(dspname: string): string {
+	public getMessage(dspname: string): string {
 		return MessagesUtil.getMessage(this.messageKey, dspname);
 	}
 
@@ -55,7 +55,7 @@ export class FieldValidator extends WebComponent {
 	 * @param v 値
 	 * @returns 未入力の場合true
 	 */
-	isBlank(v: string | null | undefined): boolean {
+	public isBlank(v: string | null | undefined): boolean {
 		if (v != null) {
 			if (v.length !== 0) {
 				return false;

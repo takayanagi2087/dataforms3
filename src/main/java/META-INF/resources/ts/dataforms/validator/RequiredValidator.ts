@@ -23,7 +23,7 @@ export class RequiredValidator extends FieldValidator {
 	 * @param v 値。
 	 * @returns バリデーション結果。
 	 */
-	public validate(v: string): boolean {
+	public validate(v: string | null | undefined): boolean {
 		return !this.isBlank(v);
 	}
 }

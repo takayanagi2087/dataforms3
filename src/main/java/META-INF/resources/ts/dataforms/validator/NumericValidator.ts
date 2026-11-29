@@ -28,7 +28,10 @@ export class NumericValidator extends FieldValidator {
 	 * @param v 値。
 	 * @returns バリデーション結果。
 	 */
-	public validate(v: string): boolean {
+	public validate(v: string | null | undefined): boolean {
+		if (v == null) {
+			return true;
+		}
 		if (this.isBlank(v)) {
 			return true;
 		}
@@ -62,7 +65,7 @@ export class NumericValidator extends FieldValidator {
 	 * @returns エラーメッセージ。
 	 */
 	public getMessage(dspname: string): string {
-		const ret = MessagesUtil.getMessage(this.messageKey,	dspname, "" + this.precision, "" + this.scale);
+		const ret = MessagesUtil.getMessage(this.messageKey, dspname, "" + this.precision, "" + this.scale);
 		if (ret == null) {
 			return "The message is not defined.";
 		} else {

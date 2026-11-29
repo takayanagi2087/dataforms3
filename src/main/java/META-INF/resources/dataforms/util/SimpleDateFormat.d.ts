@@ -85,6 +85,6 @@ export declare class SimpleDateFormat {
      * @param dstr 日付文字列。
      * @returns 日付。
      */
-    parse(dstr: string): Date | null;
+    parse(dstr: string | null | undefined): Date | null;
 }
 //# sourceMappingURL=SimpleDateFormat.d.ts.map
