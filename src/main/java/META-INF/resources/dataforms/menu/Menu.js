@@ -1,11 +1,8 @@
 /**
  * @fileOverview {@link Menu}クラスを記述したファイルです。
  */
-
 'use strict';
-
 import { WebComponent } from '../controller/WebComponent.js';
-
 /**
  * @class Menu
  * メニュークラス。
@@ -40,65 +37,73 @@ import { WebComponent } from '../controller/WebComponent.js';
  * @extends WebComponent
  */
 export class Menu extends WebComponent {
-	/**
-	 * HTMLエレメントとの対応付けを行います。
-	 */
-	attach() {
-		super.attach();
-		this.getMenuLayout();
-		this.update();
-	}
-
-	/**
-	 * メニューのレイアウト情報を取得します。
-	 */
-	getMenuLayout() {
-		this.menuLayout = this.get().html();
-	}
-
-	/**
-	 * メニューの表示内容を更新します。
-	 */
-	update() {
-		let mglist = this.menuGroupList;
-		let menuHtml = this.getMenuHtml(mglist);
-		let menu = this.get();
-		menu.html(menuHtml);
-	}
-
-	/**
-	 * メニューの内容を展開したHTML作成します。
-	 * @param {Array} mglist メニューグループリスト.
-	 * @returns {String} HTML.
-	 */
-	getMenuHtml(mglist) {
-	    let ret = "";
-		let pat = new RegExp(this.id + "\\[0\\]", "g");
-		let patl = new RegExp("pageList\\[0\\]", "g");
-		for (let i = 0; i < mglist.length; i++) {
-			let mg = this.menuLayout.replace(pat, this.id + "[" + i + "]")
-			let q = $("<div>" + mg + "</div>");
-			let menu = $(q.find(this.convertSelector("[id$='\\.pageList']")).get()[0]).html();
-			let plist = q.find(this.convertSelector("[id$='\\.pageList']"));
-			plist.empty();
-			for (let j = 0; j < mglist[i].pageList.length; j++) {
-				plist.append(menu.replace(patl, "pageList[" + j +"]"));
-			}
-			q.find(this.convertSelector("#" + this.id + "\\[" + i + "\\]\\.name")).html(mglist[i].name);
-			q.find(this.convertSelector("#" + this.id + "\\[" + i + "\\]\\.name")).attr("data-menu-group-id", mglist[i].id);
-			for (let j = 0; j < mglist[i].pageList.length; j++) {
-				plist.find(this.convertSelector("[id$='\\.pageList\\[" + j + "\\]\\.url']")).attr("href", mglist[i].pageList[j].url);
-				if (mglist[i].pageList[j].menuTarget != null) {
-					plist.find(this.convertSelector("[id$='\\.pageList\\[" + j + "\\]\\.url']")).attr("target", mglist[i].pageList[j].menuTarget);
-				}
-				plist.find(this.convertSelector("[id$='\\.pageList\\[" + j + "\\]\\.name']")).html(mglist[i].pageList[j].menuName);
-				plist.find(this.convertSelector("[id$='\\.pageList\\[" + j + "\\]\\.description']")).html(mglist[i].pageList[j].description);
-			}
-			ret += q.html();
-		}
-		return ret;
-	}
-
+    menuLayout;
+    /**
+     * コンストラクタ。
+     */
+    constructor() {
+        super();
+        this.menuLayout = "";
+    }
+    /**
+     * HTMLエレメントとの対応付けを行います。
+     */
+    attach() {
+        super.attach();
+        this.getMenuLayout();
+        this.update();
+    }
+    /**
+     * メニューのレイアウト情報を取得します。
+     */
+    getMenuLayout() {
+        this.menuLayout = this.get().html();
+    }
+    /**
+     * メニューの表示内容を更新します。
+     */
+    update() {
+        const mglist = this.menuGroupList;
+        const menuHtml = this.getMenuHtml(mglist);
+        const menu = this.get();
+        if (menu != null) {
+            menu.html(menuHtml);
+        }
+    }
+    /**
+     * メニューの内容を展開したHTML作成します。
+     * @param mglist メニューグループリスト.
+     * @returns HTML.
+     */
+    getMenuHtml(mglist) {
+        let ret = '';
+        const pat = new RegExp(`${this.id}\\[0\\]`, 'g');
+        const patl = new RegExp('pageList\\[0\\]', 'g');
+        for (let i = 0; i < mglist.length; i++) {
+            const mg = this.menuLayout.replace(pat, `${this.id}[${i}]`);
+            const q = $(`<div>${mg}</div>`);
+            const menu = $(q.find(this.convertSelector("[id$='\\.pageList']")).get()[0]).html();
+            const plist = q.find(this.convertSelector("[id$='\\.pageList']"));
+            plist.empty();
+            for (let j = 0; j < mglist[i].pageList.length; j++) {
+                plist.append(menu.replace(patl, `pageList[${j}]`));
+            }
+            q.find(this.convertSelector(`#${this.id}\\[${i}\\]\\.name`)).html(mglist[i].name);
+            q.find(this.convertSelector(`#${this.id}\\[${i}\\]\\.name`)).attr('data-menu-group-id', mglist[i].id);
+            for (let j = 0; j < mglist[i].pageList.length; j++) {
+                plist.find(this.convertSelector(`[id$='\\.pageList\\[${j}\\]\\.url']`)).attr('href', mglist[i].pageList[j].url);
+                if (mglist[i].pageList[j].menuTarget != null) {
+                    plist
+                        .find(this.convertSelector(`[id$='\\.pageList\\[${j}\\]\\.url']`))
+                        .attr('target', mglist[i].pageList[j].menuTarget);
+                }
+                plist.find(this.convertSelector(`[id$='\\.pageList\\[${j}\\]\\.name']`)).html(mglist[i].pageList[j].menuName);
+                plist
+                    .find(this.convertSelector(`[id$='\\.pageList\\[${j}\\]\\.description']`))
+                    .html(mglist[i].pageList[j].description);
+            }
+            ret += q.html();
+        }
+        return ret;
+    }
 }
-
-
