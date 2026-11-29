@@ -1,17 +1,6 @@
 /**
  * @fileOverview {@link WebMethod}クラスを記述したファイルです。
  */
-interface JQueryElementCollection {
-    length: number;
-    attr(name: string): string | undefined;
-    val(): unknown;
-    each(callback: (index: number, element: Element) => void): void;
-}
-interface JQueryForm {
-    find(selector: string): JQueryElementCollection;
-    serialize(): string;
-    get(index: number): Element;
-}
 type WebMethodParam = string | FormData | Record<string, unknown> | null | undefined;
 interface JsonResult {
     key: string;
@@ -47,7 +36,7 @@ export declare class WebMethod {
     private method;
     private contentType;
     private init;
-    private headers?;
+    headers?: Headers;
     private paramType?;
     constructor(m: string);
     /**
@@ -73,22 +62,22 @@ export declare class WebMethod {
     /**
      * 非同期メソッドを呼び出します。
      */
-    execute(param: WebMethodParam): Promise<JsonResponseData | Record<string, unknown> | string | Blob | null>;
+    execute(param: WebMethodParam): Promise<any>;
     /**
      * UPLOADフォームかどうかを判定します。
      */
     /**
      * 指定したformをメソッドに対してPostします。
      */
-    submit(form: JQueryForm): Promise<JsonResponseData | Record<string, unknown> | string | Blob | null>;
+    submit(form: JQuery): Promise<JsonResponseData | Record<string, unknown> | string | Blob | null>;
     /**
      * ファイルアップロードなしでPostします。
      */
-    submitWithoutFile(form: JQueryForm): Promise<JsonResponseData | Record<string, unknown> | string | Blob | null>;
+    submitWithoutFile(form: JQuery): Promise<JsonResponseData | Record<string, unknown> | string | Blob | null>;
     /**
      * FormData形式でPostします。
      */
-    submitWithFile(form: JQueryForm): Promise<JsonResponseData | Record<string, unknown> | string | Blob | null>;
+    submitWithFile(form: JQuery): Promise<JsonResponseData | Record<string, unknown> | string | Blob | null>;
 }
 export {};
 //# sourceMappingURL=WebMethod.d.ts.map

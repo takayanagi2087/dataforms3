@@ -23,6 +23,8 @@ import { QueryStringUtil } from '../util/QueryStringUtil.js';
  * ユニークな値になります。
  */
 export class WebComponent {
+    parent;
+    parentDivId;
     /**
      * IDの一意化済フラグ。
      */
@@ -95,7 +97,8 @@ export class WebComponent {
         if (component == null) {
             throw new Error('Parent form was not found.');
         }
-        return component;
+        const ret = component;
+        return ret;
     }
     /**
      * 親となるページまたはダイアログを取得します。
@@ -308,7 +311,12 @@ export class WebComponent {
      * @returns HtmlTable中の要素の場合true.
      */
     isHtmlTableElementId(id) {
-        return /^[A-Za-z0-9]+\[[0-9]+\]\.[A-Za-z0-9]+$/.test(id);
+        if (id != null) {
+            return /^[A-Za-z0-9]+\[[0-9]+\]\.[A-Za-z0-9]+$/.test(id);
+        }
+        else {
+            return false;
+        }
     }
     /**
      * テーブルのID部分を取得します。
@@ -328,10 +336,12 @@ export class WebComponent {
      * @returns テーブルのカラムID。
      */
     getHtmlTableColumnId(id) {
-        if (this.isHtmlTableElementId(id)) {
-            const sp = id.split(/[\[\]\.]/);
-            const lidx = sp.length - 1;
-            return lidx >= 0 ? sp[lidx] : null;
+        if (id != null) {
+            if (this.isHtmlTableElementId(id)) {
+                const sp = id.split(/[\[\]\.]/);
+                const lidx = sp.length - 1;
+                return lidx >= 0 ? sp[lidx] : null;
+            }
         }
         return null;
     }

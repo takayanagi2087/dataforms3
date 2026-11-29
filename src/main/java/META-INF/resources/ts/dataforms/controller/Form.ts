@@ -1,0 +1,592 @@
+/**
+ * @fileOverview  * {@link Form}クラスを記述したファイルです。
+ */
+
+'use strict';
+
+import { ValidationError } from '../validator/ValidationError.js';
+import { WebComponent } from './WebComponent.js';
+import { HtmlTable } from '../htmltable/HtmlTable.js';
+import { Field } from '../field/base/Field.js';
+
+type FormData = Record<string, unknown>;
+
+type DataForms = WebComponent & {
+	resetErrorStatus(): void;
+	setErrorInfo(errors: ValidationError[], form: Form):void;
+	toEditMode(): void;
+}
+
+type EditForm = Form & {
+	newData(): void;
+}
+
+type ContextMenuInstance = {
+	init(): Promise<void> | void;
+};
+
+type WebMethod = {
+	headers: Headers;
+	submit(form: JQuery<HTMLElement>): Promise<unknown>;
+	submitWithoutFile(form: JQuery<HTMLElement>): Promise<unknown>;
+	submitWithFile(form: JQuery<HTMLElement>): Promise<unknown>;
+};
+
+type ValidationResponse = {
+	result: Array<{
+		fieldId: string;
+		message: string;
+	}>;
+};
+
+/**
+ * @class Form
+ *
+ * フォームクラス。
+ * <pre>
+ * HTMLのformタグに対応するクラスです。
+ * </pre>
+ * @extends WebComponent
+ * @prop {Object} formData setFormDataメソッドで設定されたフォームデータ。
+ * @prop {Boolian} clientValidation クライアントでバリデーションを行うかどうかを示すフラグ。
+ * @prop {Array} fields サーバから送信された情報を元に作成されたフィールドjsクラスのインスタンスを記録した配列。
+ * @prop {Array} htmlTables サーバから送信された情報を元に作成されたHTMLテーブルjsクラスのインスタンスを記録した配列。
+ */
+export class Form extends WebComponent {
+	clientValidation: boolean;
+	fields: Field[];
+	htmlTables: HtmlTable[];
+	contextMenus: ContextMenuInstance[];
+	formData: FormData;
+
+	declare fieldList: unknown[];
+	declare htmlTableList: unknown[];
+	declare contextMenuList: unknown[];
+	declare htmlPath: string | null;
+	declare additionalHtmlText: string;
+	declare cssList: string[] | null;
+	declare parentDivId: string | undefined;
+
+	/**
+	 * コンストラクタ。
+	 */
+	public constructor() {
+		super();
+		this.clientValidation = true;
+		this.fields = [];
+		this.htmlTables = [];
+		this.contextMenus = [];
+		this.formData = {};
+	}
+
+	/**
+	 * 各フィールドの初期化を行います。
+	 * @param fieldList フィールドリスト。
+	 */
+	protected initField(fieldList: unknown[]): void {
+		for (let i = 0; i < fieldList.length; i++) {
+			const f = fieldList[i];
+			const field = this.newInstance(f) as Field;
+			field.init();
+			this.fields[i] = field;
+		}
+	}
+
+	/**
+	 * HTMLテーブルの初期化を行います。
+	 * @param htmlTableList HTMLテーブルリスト.
+	 */
+	protected initHtmlTable(htmlTableList: unknown[]): void {
+		for (let i = 0; i < htmlTableList.length; i++) {
+			const t = htmlTableList[i];
+			const tbl = this.newInstance(t) as HtmlTable;
+			tbl.init();
+			this.htmlTables[i] = tbl;
+		}
+	}
+
+	/**
+	 * コンテキストメニューの初期化を行います。
+	 * @param contextMenuList コンテキストメニューリスト.
+	 */
+	public initContextMenu(contextMenuList: unknown[]): void {
+		for (let i = 0; i < contextMenuList.length; i++) {
+			const m = contextMenuList[i];
+			const menu = this.newInstance(m) as ContextMenuInstance;
+			void menu.init();
+			this.contextMenus[i] = menu;
+		}
+	}
+
+	/**
+	 * 必須マークを設定します。
+	 * 入力フィールドにRequiredValidatorが設定されていた場合、対応するラベルに対して、必須マークを付加します。
+	 */
+	private setRequiredMark(): void {
+		for (let i = 0; i < this.fields.length; i++) {
+			const f = this.fields[i];
+//			let o = this.find('#' + this.selectorEscape(f.id));
+			const o = f.get();
+			if (o != null) {
+				if (o.length > 0) {
+					if (f.isRequired()) {
+						const e = f.getLabelElement();
+						e?.addClass('requiredFieldLabel');
+					}
+				}
+			}
+		}
+		for (let i = 0; i < this.htmlTables.length; i++) {
+			this.htmlTables[i].setRequiredMark();
+		}
+	}
+
+	/**
+	 * フォームデータを設定します。
+	 * @param formData フォームデータ。
+	 */
+	public setFormData(formData: FormData): void {
+		this.formData = formData;
+		for (let i = 0; i < this.htmlTables.length; i++) {
+			const tbl = this.htmlTables[i];
+			tbl.clear();
+			tbl.setFormData(formData);
+		}
+		for (let i = 0; i < this.fields.length; i++) {
+			const field = this.fields[i];
+			field.setValue(formData[field.id]);
+		}
+		this.onCalc(null);
+	}
+
+	/**
+	 * フォームデータを設定します。
+	 * @return フォームデータ。
+	 */
+	public getFormData(): FormData {
+		const ret: FormData = {};
+		for (let i = 0; i < this.fields.length; i++) {
+			const field = this.fields[i];
+			ret[field.id] = field.getValue();
+		}
+		for (let i = 0; i < this.htmlTables.length; i++) {
+			const tbl = this.htmlTables[i];
+			ret[tbl.id] = tbl.getTableData();
+		}
+		return ret;
+	}
+
+	/**
+	 * フォームのフィールドに対して、値を設定します。
+	 * @param fid フィールドID。
+	 * @param value 値。
+	 */
+	public setFieldValue(fid: string, value: unknown): void {
+		if (this.isHtmlTableElementId(fid)) {
+			const tblid = this.getHtmlTableId(fid);
+			if (tblid != null) {
+				const colid = this.getHtmlTableColumnId(fid);
+				const table = this.getComponent(tblid) as HtmlTable | null;
+				if (table != null && colid != null) {
+					const field = table.getComponent(colid);
+					if (field != null) {
+						const FieldConstructor = field.constructor as new () => Field;
+						const f = new FieldConstructor();
+						Object.assign(f, field);
+						f.id = fid;
+						f.setValue(value);
+					}
+				}
+			}
+		} else {
+			const field = this.getComponent(fid) as Field | null;
+			if (field != null) {
+				field.setValue(value);
+			}
+		}
+	}
+
+	/**
+	 * フィールドの値を取得します。
+	 * @param fid フィールドID。
+	 */
+	public getFieldValue(fid: string): unknown {
+		let ret: unknown = null;
+		if (this.isHtmlTableElementId(fid)) {
+			const tblid = this.getHtmlTableId(fid);
+			if (tblid != null) {
+				const colid = this.getHtmlTableColumnId(fid);
+				const table = this.getComponent(tblid) as HtmlTable | null;
+
+				if (table != null && colid != null) {
+					const field = table.getComponent(colid);
+					if (field != null) {
+						const FieldConstructor = field.constructor as new () => Field;
+						const f = new FieldConstructor();
+						Object.assign(f, field);
+						f.id = fid;
+						ret = f.getValue();
+					}
+				}
+			}
+		} else {
+			const field = this.getComponent(fid) as Field | null;
+			if (field != null) {
+				ret = field.getValue();
+			}
+		}
+		return ret;
+	}
+
+	/**
+	 * フォームを初期化します。
+	 */
+	public init(): void {
+		super.init();
+		this.initField(this.fieldList);
+		this.initHtmlTable(this.htmlTableList);
+		this.initContextMenu(this.contextMenuList);
+	}
+
+	/**
+	 * Formから派生したクラスかどうかを判定します。
+	 * @return Formから派生したクラスの場合true。
+	 */
+	public isForm(): boolean {
+		return true;
+	}
+
+	/**
+	 * フォーム中のHTMLを動的に編集します。
+	 * このメソットはsuper.attach()の直前に呼ばれるため、
+	 * このメソッドをオーバーライドして、HTMLを動的に変更する
+	 * 処理を記述することができます。
+	 * Formクラスのこのメソッドは何も行いません。
+	 */
+	protected remodelHtml(): void {
+
+	}
+
+	/**
+	 * HTMLエレメントへの対応付けを行います。
+	 * 以下のボタンが存在した場合、イベント処理を登録します。
+	 * #newButton ... 「新規登録」ボタンの処理.
+	 */
+	public attach(): void {
+		if (this.htmlPath != null) {
+			const fhtml = $('<div>' + this.additionalHtmlText + '</div>').find('form').html() ?? '';
+			let obj = this.get();
+			if (obj != null) {
+				if (obj.length !== 0) {
+					obj.html(fhtml);
+				} else {
+					obj = $(this.convertSelector('#' + this.selectorEscape(this.id)));
+					obj.html(fhtml);
+					this.parentDivId = obj
+						.parents('div[' + this.getIdAttribute() + ']:first')
+						.attr(this.getIdAttribute());
+				}
+				logger.log('cssList=', this.cssList);
+				if (this.cssList != null) {
+					for (let i = 0; i < this.cssList.length; i++) {
+						logger.log('css=' + this.cssList[i]);
+						$('head').append(this.cssList[i]);
+					}
+				}
+			}
+		} else {
+			const obj = $(this.convertSelector('#' + this.selectorEscape(this.id)));
+			this.parentDivId = obj
+				.parents('div[' + this.getIdAttribute() + ']:first')
+				.attr(this.getIdAttribute());
+		}
+		this.remodelHtml();
+		super.attach();
+		this.get()!.addClass(this.id);
+		this.get('newButton')!.prop('disabled', false);
+		this.get('newButton')!.on('click', () => {
+			this.newData();
+			return false;
+		});
+		this.setRequiredMark();
+		this.setFormData(this.formData);
+		this.onCalc(null);
+	}
+
+	/**
+	 * フォームのリセットを行います。
+	 */
+	public reset(): void {
+		this.setFormData(this.formData);
+		const dataforms = this.parent as DataForms;
+		if (dataforms != null) {
+			dataforms.resetErrorStatus();
+		}
+	}
+
+	/**
+	 * フォームのサブミットを行います。
+	 *
+	 * @param method 送信先のメソッド.
+	 * @return funcが指定されなかった場合、Promiseを返す。
+	 */
+	public async submit(method: string): Promise<unknown | null> {
+		const form = this;
+		const f = this.get();
+		if (f != null) {
+			const m = this.getWebMethod(method) as WebMethod;
+			const data = await m.submit(f);
+			if (data instanceof Blob) {
+				// blobが来た場合。
+				form.downloadBlob(m, data);
+				return null;
+			} else {
+				return data;
+			}
+		}
+	}
+
+	/**
+	 * ファイルフィールド以外をsubmitします。
+	 * <pre>
+	 * 時間のかかるファイルPOSTを回避する目的で使用します。
+	 * サーバメソッドではファイルの処理はできません。
+	 * フォームのserialize()で得られたパラメータをfetchに渡して、
+	 * 指定されたサーバメソッドを呼び出しその結果を取得します。
+	 * </pre>
+	 * @param method メソッド名。
+	 * @param func 応答処理 function(data)。
+	 * @return funcが指定されなかった場合、Promiseを返す。
+	 */
+	public async submitWithoutFile(method: string): Promise<unknown | null> {
+		const form = this;
+		const m = this.getWebMethod(method) as WebMethod;
+		const f = form.get();
+		if (f != null) {
+			const data = await m.submitWithoutFile(f);
+			if (data instanceof Blob) {
+				// blobが来た場合。
+				form.downloadBlob(m, data);
+				return null;
+			} else {
+				return data;
+			}
+		} else {
+			return null;
+		}
+	}
+
+	/**
+	 * ファイルフィールドも含めてsubmitします。
+	 *
+	 * @param method メソッド。
+	 * @return funcが指定されなかった場合、Promiseを返す。
+	 */
+	public async submitWithFile(method: string): Promise<unknown | null> {
+		const form = this;
+		const m = this.getWebMethod(method) as WebMethod;
+		const f = form.get();
+		if (f != null) {
+			const data = await m.submitWithFile(f);
+			if (data instanceof Blob) {
+				// blobが来た場合。
+				form.downloadBlob(m, data);
+				return null;
+			} else {
+				return data;
+			}
+		} else {
+			return null;
+		}
+	}
+
+	/**
+	 * blobをダウンロードします。
+	 * @param m WebMethodのオブジェクト。
+	 * @param data ダウンロードデータ。
+	 */
+	public downloadBlob(m: WebMethod, data: Blob): void {
+		// blobが来た場合。
+		const contentDisposition = m.headers.get('Content-Disposition');
+		let filename = 'download';
+		if (contentDisposition != null && contentDisposition.length > 0) {
+			filename = decodeURIComponent(contentDisposition.replace('attachment; filename=', ''));
+		}
+		logger.log('download blob=' + contentDisposition);
+
+		const legacyNavigator = window.navigator as Navigator & {
+			msSaveBlob?: (blob: Blob, fileName: string) => boolean;
+		};
+		if (legacyNavigator.msSaveBlob) {
+			// IE,EDGE対応
+			legacyNavigator.msSaveBlob(data, filename);
+		} else {
+			const url = (window.URL || (window as any).webkitURL).createObjectURL(data);
+			// ダウンロード.
+			const a = document.createElement('a');
+			a.href = url;
+			a.download = filename;
+			document.body.appendChild(a);
+			a.click();
+			document.body.removeChild(a);
+		}
+	}
+
+	/**
+	 * 各フィールドの検証を行います。
+	 * @returns 検証結果リスト。
+	 */
+	protected validateFields(): ValidationError[] {
+		const result: ValidationError[] = [];
+		for (let i = 0; i < this.fields.length; i++) {
+			const field = this.fields[i];
+			const e = field.validate();
+			if (e != null) {
+				result.push(e);
+			}
+		}
+		for (let i = 0; i < this.htmlTables.length; i++) {
+			const r = this.htmlTables[i].validate();
+			for (let n = 0; n < r.length; n++) {
+				result.push(r[n]);
+			}
+		}
+		return result;
+	}
+
+	/**
+	 * フォーム単位のバリデーションを行います。
+	 * <pre>
+	 * フォーム単位のバリデーションが必要な場合、実装してください。
+	 * </pre>
+	 * @returns バリデーションの結果。
+	 */
+	protected validateForm(): ValidationError[] {
+		const ret: ValidationError[] = [];
+		return ret;
+	}
+
+	/**
+	 * フォームの検証を行います。
+	 * クライアントバリデーションが有効に設定されている場合、このメソッドで各フィールドのバリデーションを行います。
+	 * 項目関連チェックなどの独自のバリデーションを実装する場合、このメソッドをオーバーライドします。
+	 */
+	public validate(): boolean {
+		if (!this.clientValidation) {
+			return true;
+		}
+		let result = this.validateFields();
+		if (result.length === 0) {
+			result = this.validateForm();
+		}
+		if (result.length) {
+			const dataforms = this.parent as DataForms;
+			if (dataforms != null) {
+				dataforms.setErrorInfo(result, this);
+			}
+			return false;
+		} else {
+			return true;
+		}
+	}
+
+	/**
+	 * サーバのバリデーション情報を取得します。
+	 * サーバから受信したバリデーション結果をメッセージの配列に変換します。
+	 * サーバから返されるバリデーション情報はフィールドIDとフィールド名が{0}となったメッセージです。
+	 * フィールドIDから対応するフィールドのラベルを検索し、{0}に置き換えたメッセージを作成します。
+	 * @param result サーバのバリデーション結果。
+	 * @returns バリデーション結果。
+	 */
+	public getValidationResult(result: ValidationResponse): ValidationError[] {
+		const errors: ValidationError[] = [];
+		for (let i = 0; i < result.result.length; i++) {
+			const comp = this.getComponent(result.result[i].fieldId) as Field | null;
+			const label = comp?.label ?? result.result[i].fieldId;
+			const msg = result.result[i].message.replace('{0}', label);
+			errors.push(new ValidationError(result.result[i].fieldId, msg));
+		}
+		return errors;
+	}
+
+	/**
+	 * 各フィールドのロック/ロック解除を行います。
+	 * @param lk ロックする場合true.
+	 */
+	public lockFields(lk: boolean): void {
+		for (let i = 0; i < this.fields.length; i++) {
+			const field = this.fields[i];
+			field.lock(lk);
+		}
+		for (let i = 0; i < this.htmlTables.length; i++) {
+			this.htmlTables[i].lockFields(lk);
+		}
+	}
+
+	/**
+	 * 「新規登録」ボタンの応答処理です。
+	 */
+	public newData(): void {
+		const dataforms = this.parent as DataForms;
+		dataforms.toEditMode();
+		const editForm = dataforms.getComponent('editForm') as EditForm;
+		editForm.newData();
+	}
+
+	/**
+	 * 計算イベント処理を行います。
+	 * <pre>
+	 * 計算イベントフィールドが更新された場合、このメソッドが呼び出されます。
+	 * データ入力時の自動計算が必要な場合このメソッドをオーバーライドしてください。
+	 * </pre>
+	 * @param element イベントが発生した要素。初期表示の時等特定フィールドが要因でない場合はnullが設定されます。
+	 *
+	 */
+	public onCalc(element: JQuery<HTMLElement> | null): void {
+		void element;
+	}
+
+	/**
+	 * フォーム中のデータをクリアします。
+	 */
+	public clearData(): void {
+		const data: FormData = {};
+		for (let i = 0; i < this.htmlTables.length; i++) {
+			const tbl = this.htmlTables[i];
+			data[tbl.id] = [];
+		}
+		this.setFormData(data);
+	}
+
+	/**
+	 * 指定したフォームにHIDDEN項目を追加します。
+	 * @param field フィールドID。
+	 * @param val 値。
+	 */
+	public setHiddenField(field: string, val: unknown): void {
+		let hid = this.find('#' + field);
+		if (hid.length === 0) {
+			this.get()!.append(
+				"<input type='hidden' " +
+				this.getIdAttribute() + "='" + field +
+				"' name='" + field +
+				"' value='" + String(val) + "'>"
+			);
+			hid = this.find('#' + field);
+		}
+		hid.val(val as any);
+	}
+
+	/**
+	 * フォームが隠れた場合の処理を行います。
+	 */
+	public onHide(): void {
+		logger.log('onHide form=' + this.id);
+		this.find('video').each((_, v) => {
+			(v as HTMLVideoElement).pause();
+		});
+		this.find('audio').each((_, a) => {
+			(a as HTMLAudioElement).pause();
+		});
+	}
+}

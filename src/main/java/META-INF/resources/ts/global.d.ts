@@ -2,7 +2,6 @@
  * まだTypescript化されていないクラスのとりあえずの型設定。
  */
 
-
 interface Page {
 	contextPath: string;
 	errorPage: string;
@@ -11,6 +10,7 @@ interface Page {
 	lock(): void;
 	unlock(): void;
 	alert?(title: unknown, message: string): void | Promise<void>;
+	reportError(e: Exception): void;
 }
 
 interface Logger {
@@ -22,6 +22,7 @@ interface Logger {
 
 
 declare global {
+	
 	interface Window {
 		currentPage: Page;
 		logger: Logger;

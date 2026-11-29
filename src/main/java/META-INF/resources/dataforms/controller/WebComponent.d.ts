@@ -1,6 +1,7 @@
 /**
  * @fileOverview {@link WebComponent}クラスを記述したファイルです。
  */
+import { Form } from './Form.js';
 import { WebMethod } from '../util/WebMethod.js';
 interface PageInfoComponent {
     id?: string;
@@ -12,11 +13,6 @@ interface PageInfoComponent {
     htmlTableList?: Record<string, PageInfoComponent>;
     contextMenuList?: Record<string, PageInfoComponent>;
     validatorList?: Record<string, PageInfoComponent>;
-}
-interface ComponentClassInfo {
-    id: string;
-    jsClass: string;
-    [key: string]: unknown;
 }
 declare global {
     interface Navigator {
@@ -46,10 +42,10 @@ export declare class WebComponent {
     #private;
     id: string;
     realId: string;
-    parent: WebComponent | null;
-    parentDivId: string | null;
     menuJs: string | null;
     sideMenuJs: string | null;
+    parent: WebComponent | null;
+    protected parentDivId: string | null | undefined;
     get componentMap(): Record<string, WebComponent>;
     /**
      * コンストラクタ。
@@ -85,7 +81,7 @@ export declare class WebComponent {
      * @returns  親フォーム。
      * FIXME: 最終的に戻り値をFormに限定する。
      */
-    getParentForm(): WebComponent;
+    getParentForm(): Form;
     /**
      * 親となるページまたはダイアログを取得します。
      * @returns 親となるページまたはダイアログ。
@@ -148,13 +144,13 @@ export declare class WebComponent {
      * @param clszz クラス情報。
      * @returns 作成されたインスタンス。
      */
-    newInstance(clazz: ComponentClassInfo): WebComponent;
+    newInstance(clazz: any): WebComponent;
     /**
      * HtmlTable中の要素のIDかどうかをチェックします。
      * @param id 判定するID。
      * @returns HtmlTable中の要素の場合true.
      */
-    isHtmlTableElementId(id: string): boolean;
+    isHtmlTableElementId(id: string | null): boolean;
     /**
      * テーブルのID部分を取得します。
      * @param id HtmlTable中の各要素のID。
@@ -166,7 +162,7 @@ export declare class WebComponent {
      * @param id HtmlTable中の各要素のID。
      * @returns テーブルのカラムID。
      */
-    getHtmlTableColumnId(id: string): string | null;
+    getHtmlTableColumnId(id: string | null): string | null;
     /**
      * 所有コンポーネントのインスタンスを取得します。
      * @param id コンポーネントのID。
@@ -192,7 +188,7 @@ export declare class WebComponent {
     /**
      * 一意なidを設定します。
      */
-    private setRealId;
+    protected setRealId(): void;
     /**
      * エレメントとの対応付けを行います。
      * 各オブジェクトとHTMLの各エレメントへの対応付けを行い、イベント登録等の設定を行います。

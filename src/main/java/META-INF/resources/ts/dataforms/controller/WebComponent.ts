@@ -4,6 +4,7 @@
 
 'use strict';
 
+import { Form } from './Form.js';
 import { WebMethod } from '../util/WebMethod.js';
 import { QueryStringUtil } from '../util/QueryStringUtil.js';
 
@@ -19,11 +20,12 @@ interface PageInfoComponent {
 	validatorList?: Record<string, PageInfoComponent>;
 }
 
+/*
 interface ComponentClassInfo {
 	id: string;
 	jsClass: string;
 	[key: string]: unknown;
-}
+}*/
 
 interface PageRuntime {
 	contextPath: string;
@@ -61,10 +63,12 @@ declare global {
 export class WebComponent {
 	declare id: string;
 	declare realId: string;
-	declare parent: WebComponent | null;
-	declare parentDivId: string | null;
 	declare menuJs: string | null;
 	declare sideMenuJs: string | null;
+
+	
+	public parent: WebComponent | null;
+	protected parentDivId: string | null | undefined;
 
 	/**
 	 * IDの一意化済フラグ。
@@ -76,14 +80,14 @@ export class WebComponent {
 	 */
 	#componentMap: Record<string, WebComponent> = {};
 
-	get componentMap(): Record<string, WebComponent> {
+	public get componentMap(): Record<string, WebComponent> {
 		return this.#componentMap;
 	}
 
 	/**
 	 * コンストラクタ。
 	 */
-	constructor() {
+	public constructor() {
 		this.id = '';
 		this.realId = '';
 		this.parent = null;
@@ -139,18 +143,16 @@ export class WebComponent {
 	 * @returns  親フォーム。
 	 * FIXME: 最終的に戻り値をFormに限定する。
 	 */
-	public getParentForm(): WebComponent {
+	public getParentForm(): Form {
 		let component: WebComponent | null = this;
-
-		while (component != null && !component.isForm()) {
+		while (component != null && !component!.isForm()) {
 			component = component.parent;
 		}
-
 		if (component == null) {
 			throw new Error('Parent form was not found.');
 		}
-
-		return component;
+		const ret = component as unknown  as Form ;
+		return ret;
 	}
 
 	/**
@@ -382,7 +384,7 @@ export class WebComponent {
 	 * @param clszz クラス情報。
 	 * @returns 作成されたインスタンス。
 	 */
-	public newInstance(clazz: ComponentClassInfo): WebComponent {
+	public newInstance(clazz: any): WebComponent {
 		const classname = clazz.jsClass;
 		const module = WebComponent.#moduleMap[classname];
 		
@@ -409,8 +411,12 @@ export class WebComponent {
 	 * @param id 判定するID。
 	 * @returns HtmlTable中の要素の場合true.
 	 */
-	public isHtmlTableElementId(id: string): boolean {
-		return /^[A-Za-z0-9]+\[[0-9]+\]\.[A-Za-z0-9]+$/.test(id);
+	public isHtmlTableElementId(id: string | null): boolean {
+		if (id != null) {
+			return /^[A-Za-z0-9]+\[[0-9]+\]\.[A-Za-z0-9]+$/.test(id);
+		} else {
+			return false;
+		}
 	}
 
 	/**
@@ -431,11 +437,13 @@ export class WebComponent {
 	 * @param id HtmlTable中の各要素のID。
 	 * @returns テーブルのカラムID。
 	 */
-	public getHtmlTableColumnId(id: string): string | null {
-		if (this.isHtmlTableElementId(id)) {
-			const sp = id.split(/[\[\]\.]/);
-			const lidx = sp.length - 1;
-			return lidx >= 0 ? sp[lidx] : null;
+	public getHtmlTableColumnId(id: string | null): string | null {
+		if (id != null) {
+			if (this.isHtmlTableElementId(id)) {
+				const sp = id.split(/[\[\]\.]/);
+				const lidx = sp.length - 1;
+				return lidx >= 0 ? sp[lidx] : null;
+			}
 		}
 		return null;
 	}
@@ -509,7 +517,7 @@ export class WebComponent {
 	/**
 	 * 一意なidを設定します。
 	 */
-	private setRealId(): void {
+	protected setRealId(): void {
 		if (this.realId.indexOf('[0]') >= 0) {
 			const arg = this.id?.match(/\[\d\]/)?.[0];
 			this.realId = arg == null

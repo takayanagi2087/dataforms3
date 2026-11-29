@@ -15,12 +15,6 @@ interface JQueryElementCollection {
 	each(callback: (index: number, element: Element) => void): void;
 }
 
-interface JQueryForm {
-	find(selector: string): JQueryElementCollection;
-	serialize(): string;
-	get(index: number): Element;
-}
-
 
 type WebMethodParam =
 	| string
@@ -79,7 +73,7 @@ export class WebMethod {
 //	private errorMessagesArea: string;
 	private contentType: string | null;
 	private init: WebMethodInit;
-	private headers?: Headers; // FIXME:Form.jsをForm.tsに変換したときエラーするはず。
+	public headers?: Headers; // FIXME:Form.jsをForm.tsに変換したときエラーするはず。
 	private paramType?: string;
 
 	constructor(m: string) {
@@ -256,19 +250,17 @@ export class WebMethod {
 	/**
 	 * 非同期メソッドを呼び出します。
 	 */
-	public async execute(param: WebMethodParam): Promise<
-		JsonResponseData | Record<string, unknown> | string | Blob | null
-	> {
+	public async execute(param: WebMethodParam): Promise<any> {
 		const r = await this.callMethod(this.method, param);
 
 		if (r == null) {
 			throw new Error('No response received');
-	 }
+		}
 
 		if (!r.ok) {
 			const msg = 'HTTP_' + r.status + ' ' + r.statusText;
 			throw new Error(msg);
-	 }
+		}
 
 		return await this.getResponseObject(r);
 	}
@@ -284,7 +276,7 @@ export class WebMethod {
 	/**
 	 * 指定したformをメソッドに対してPostします。
 	 */
-	public async submit(form: JQueryForm): Promise<
+	public async submit(form: JQuery): Promise<
 		JsonResponseData | Record<string, unknown> | string | Blob | null 
 		> {
 		const ff = form.find("input[type='file']");
@@ -299,7 +291,7 @@ export class WebMethod {
 	/**
 	 * ファイルアップロードなしでPostします。
 	 */
-	public async submitWithoutFile(form: JQueryForm): Promise<
+	public async submitWithoutFile(form: JQuery): Promise<
 		JsonResponseData | Record<string, unknown> | string | Blob | null
 	> {
 		let data = form.serialize();
@@ -307,7 +299,7 @@ export class WebMethod {
 		form.find(':file').each((_, el: Element) => {
 			if (data.length > 0) {
 				data += '&';
-		 }
+			}
 
 			const name = $(el).attr('name') ?? '';
 			const value = $(el).val();
@@ -321,7 +313,7 @@ export class WebMethod {
 	/**
 	 * FormData形式でPostします。
 	 */
-	public async submitWithFile(form: JQueryForm): Promise<
+	public async submitWithFile(form: JQuery): Promise<
 		JsonResponseData | Record<string, unknown> | string | Blob | null
 	> {
 		this.paramType = WebMethod.PARAM_TYPE_FORM_DATA;

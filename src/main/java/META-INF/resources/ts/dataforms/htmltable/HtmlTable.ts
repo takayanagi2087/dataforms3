@@ -1,0 +1,941 @@
+/**
+ * @fileOverview {@link HtmlTable}クラスを記述したファイルです。
+ */
+
+'use strict';
+
+import { WebComponent } from '../controller/WebComponent.js';
+import { Field } from '../field/base/Field.js';
+import { MessagesUtil } from '../util/MessagesUtil.js';
+import { ValidationError } from '../validator/ValidationError.js';
+
+type ComponentMap = Record<string, WebComponent>;
+
+type TableRowData = Record<string, any>;
+
+/**
+ * @class HtmlTable
+ * HTMLテーブルクラス。
+ * このクラスに対応するHTMLの記述は以下のようになります。
+ * 以下の例はid="queryResult"の場合です。
+ *	&lt;table id=&quot;queryResult&quot;&gt;
+ *		&lt;thead&gt;
+ *			&lt;tr&gt;
+ *				&lt;th&gt;No.&lt;/th&gt;
+ *				&lt;th&gt;&#12525;&#12464;&#12452;&#12531;ID&lt;/th&gt;
+ *				&lt;th&gt;&#27663;&#21517;&lt;/th&gt;
+ *				&lt;th&gt;&#12518;&#12540;&#12470;&#12524;&#12505;&#12523;&lt;/th&gt;
+ *				&lt;th class=&quot;deleteColumn&quot;&gt;&#21066;&#38500;&lt;/th&gt;
+ *			&lt;/tr&gt;
+ *		&lt;/thead&gt;
+ *		&lt;tbody&gt;
+ *			&lt;tr&gt;
+ *				&lt;td style=&quot;text-align:right;&quot;&gt;
+ *					&lt;span id=&quot;queryResult[0].rowNo&quot; &gt;&lt;/span&gt;
+ *					&lt;input type=&quot;hidden&quot; id=&quot;queryResult[0].userId&quot;&gt;
+ *				&lt;/td&gt;
+ *				&lt;td&gt;
+ *					&lt;a id=&quot;queryResult[0].updateButton&quot; href=&quot;javascript:void(0);&quot;&gt;&lt;span id=&quot;queryResult[0].loginId&quot;&gt;&lt;/span&gt;&lt;/a&gt;
+ *				&lt;/td&gt;
+ *				&lt;td&gt;&lt;span id=&quot;queryResult[0].userName&quot;&gt;&lt;/span&gt;&lt;/td&gt;
+ *				&lt;td&gt;&lt;span id=&quot;queryResult[0].userLevelName&quot;&gt;&lt;/span&gt;&lt;/td&gt;
+ *				&lt;td class=&quot;deleteColumn&quot;&gt;
+ *					&lt;input type=&quot;button&quot; id=&quot;queryResult[0].deleteButton&quot; value=&quot;&#21066;&#38500;&quot;&gt;
+ *				&lt;/td&gt;
+ *			&lt;/tr&gt;
+ *		&lt;/tbody&gt;
+ *	&lt;/table&gt;
+ * @extends WebComponent
+ * @prop fields {Array} fieldListのクラス情報を元に作成した、Fieldクラスのインスタンスです。
+ *
+ */
+export class HtmlTable extends WebComponent {
+	fields: Field[];
+	trLine: string;
+	tableData: TableRowData[] | null;
+	columnWidthList: number[];
+	tableWidth: number;
+
+	// 継承元で定義されている前提のため、ここでは型のみ宣言
+	declare fieldList: any[];
+//	declare componentMap: ComponentMap;
+	declare fixedColumns: number;
+	declare fixedWidth: number | null;
+
+	/**
+	 * コンストラクタ。
+	 */
+	public constructor() {
+		super();
+		this.fields = [];
+		this.trLine = '';
+		this.tableData = null;
+		this.columnWidthList = [];
+		this.tableWidth = 0;
+	}
+
+	/**
+	 * HtmlTableから派生したクラスかどうかを判定します。
+	 * @return HtmlTableから派生したクラスの場合true。
+	 */
+	public isHtmlTable(): boolean {
+		return true;
+	}
+
+	/**
+	 * HTMLテーブルを初期化します。
+	 *
+	 */
+	public init(): void {
+		super.init();
+		void this.initField(this.fieldList);
+	}
+
+	/**
+	 * HTMLエレメントとの対応付けを行います。
+	 */
+	public attach(): void {
+		// table配下のフィールドは行の追加時にattachを呼び出すので、ここではsuper.attach()は呼び出さない。
+		super.setRealId();
+		logger.log('fixedColumns=' + this.fixedColumns);
+		logger.log('fixedWidth=' + this.fixedWidth);
+		if (this.fixedColumns >= 0 || this.fixedWidth != null) {
+			if (this.fixedWidth != null) {
+				// Windowサイズ変更に伴う固定カラムの設定変更。
+				$(window).on('resize', () => {
+					this.calcFixedColumns(this.columnWidthList, this.tableWidth);
+					if (this.fixedColumns > 0) {
+						this.setFixedColumn(this.fixedColumns, this.columnWidthList);
+					}
+				});
+			}
+			this.setFixedColumnStyle();
+		}
+		this.setSortMark();
+		this.setColumnSortEvent();
+		const tbl = this.get();
+		this.trLine = tbl!.find('tbody>tr:first').html() ?? '';
+		this.clear();
+		this.get()!.on('wheel', (ev: JQuery.Event) => {
+			this.onWheel(ev as unknown as Event);
+		});
+	}
+
+	/**
+	 * Wheelイベント処理。
+	 * カラム固定を使用した場合、マウスホイールでのスクロールで
+	 * テーブルが崩れる現象が発生することがある。
+	 * このイベント処理は何もしないが、この処理を入れることで
+	 * テーブルが崩れることが防止できた。
+	 * @param ev イベント情報。
+	 */
+	public onWheel(ev: Event): void {
+		// logger.log("onWheeel");
+		void ev;
+	}
+
+	/**
+	 * 所有コンポーネントのインスタンスを取得します。
+	 * テーブル中のフィールドのインスタンスは行情報を持たないものをthis.fieldsに保持しています。
+	 * 指定されたidが"tableid[0].fieldid"の形式で行情報が指定されていた場合、this.fields中の対応フィールドのコピーを作成し、
+	 * そのインスタンスのidを"tableid[0].fieldid"に設定したものを返します。
+	 * 指定されたidが"fieldid"の形式で行情報が指定されてない場合、this.fields中の対応フィールドを返します。
+	 * @param id 所有オブジェクトのID。
+	 * @returns 所有オブジェクトのインスタンス。
+	 */
+	public getComponent(id: string): WebComponent | null {
+		const tblid = this.getHtmlTableId(id);
+		if (tblid != null) {
+			const colid = this.getHtmlTableColumnId(id);
+			const tbl = this;
+			for (let i = 0; i < tbl.fields.length; i++) {
+				if (tbl.fields[i].id === colid) {
+					const tblfield = new (tbl.fields[i].constructor as { new (): Field })();
+					Object.assign(tblfield, tbl.fields[i]);
+					tblfield.id = id;
+					return tblfield;
+				}
+			}
+			return null;
+		} else {
+			return this.componentMap[id];
+		}
+	}
+
+	/**
+	 * テーブル中のフィールドに対応したラベルを取得します。
+	 * @param field フィールド。
+	 * @returns ラベルのエレメント.
+	 */
+	public getLabelElement(field: Field): JQuery<HTMLElement> | null {
+		let label: JQuery<HTMLElement> | null = null;
+		const tblid = this.id;
+	//		let tag = this.parent.find('#' + this.selectorEscape(field.labelId));
+		let fid = field.id as string | null;
+		if (this.isHtmlTableElementId(fid)) {
+			fid = this.getHtmlTableColumnId(fid);
+		}
+		const theadTr = this.parent!.find('#' + tblid).find('thead tr:last');
+		let tbodyTr = this.parent!.find('#' + tblid).find('tbody tr:first');
+		if (tbodyTr.length === 0) {
+			tbodyTr = $('<tr>' + this.trLine + '</tr>');
+		}
+		const tdlist = tbodyTr.children();
+		let idx = -1;
+		for (let i = 0; i < tdlist.length; i++) {
+			const comp = $(tdlist[i]).find(this.convertSelector("[id$='" + field.id + "']"));
+			if (comp.length > 0) {
+				idx = i;
+				break;
+			}
+		}
+		if (idx >= 0) {
+			const thlist = theadTr.find('th');
+			let hidx = idx;
+			for (let i = 0; i < idx && i < thlist.length; i++) {
+				const colspan = thlist.eq(i).attr('colspan');
+				if (colspan != null) {
+					const cs = parseInt(colspan, 10);
+					hidx -= (cs - 1);
+				}
+			}
+			label = $(theadTr.children()[hidx] as HTMLElement);
+		}
+		return label;
+	}
+
+	/**
+	 * フィールドに対応したラベル文字列を取得します。
+	 * @param  field フィールド。
+	 * @returns ラベル文字列。
+	 */
+	public getLabel(field: Field): string | null {
+		const el = this.getLabelElement(field);
+		if (el != null) {
+			return el.html() ?? null;
+		} else {
+			return null;
+		}
+	}
+
+	/**
+	 * フィールドの初期化を行います。
+	 *
+	 * @param fieldList フィールドリスト。
+	 *
+	 */
+	public initField(fieldList: any[]): void {
+		logger.log('fieldList=', fieldList);
+		for (let i = 0; i < fieldList.length; i++) {
+			const f = fieldList[i];
+			const field = this.newInstance(f) as Field;
+			this.fields[i] = field;
+		}
+	}
+
+	/**
+	 * カラムソートイベントを設定します。
+	 */
+	public setColumnSortEvent(): void {
+		for (let i = 0; i < this.fields.length; i++) {
+			const field = this.fields[i] as any;
+			field.label = this.getLabel(field);
+			if (field.sortable) {
+				const el = this.getLabelElement(field);
+				if (el != null) {
+					el.on('click', (ev: JQuery.ClickEvent) => {
+						this.sortTable($(ev.currentTarget as HTMLElement));
+					});
+				}
+			}
+		}
+	}
+
+	/**
+	 * テーブルの各カラム幅を設定します。
+	 * @param tag "thead"または"tfoot"。
+	 * @param warray カラム幅の配列。
+	 * @param warrayAll カラム幅の配列(padding, borderを含めた幅)。
+	 */
+	public setColumnWidth(tag: string, warray: number[], warrayAll: number[]): void {
+		this.find(tag + ' tr').each((_, el) => {
+			let i = 0;
+			$(el).children().each((_, col) => {
+				const colspan = $(col).attr('colspan');
+				if (colspan === undefined) {
+					$(col).width(warray[i++]);
+				} else {
+					let w = 0;
+					const cnt = parseInt(colspan, 10);
+					for (let c = 0; c < cnt; c++) {
+						if (c < (cnt - 1)) {
+							w += warrayAll[i++];
+						} else {
+							w += warray[i++];
+						}
+					}
+					$(col).width(w);
+				}
+			});
+		});
+	}
+
+	/**
+	 * ヘッダのカラム幅を設定します。
+	 * @param warray カラム幅の配列。
+	 * @param  warrayAll カラム幅の配列(padding, borderを含めた幅)。
+	 */
+	public setHeaderColumnWidth(warray: number[], warrayAll: number[]): void {
+		this.setColumnWidth('thead', warray, warrayAll);
+	}
+
+	/**
+	 * フッタのカラム幅を設定します。
+	 * @param warray カラム幅の配列。
+	 * @param warrayAll カラム幅の配列(padding, borderを含めた幅)。
+	 */
+	public setFooterColumnWidth(warray: number[], warrayAll: number[]): void {
+		this.setColumnWidth('tfoot', warray, warrayAll);
+	}
+
+	/**
+	 * thead,tfoot用の固定カラム設定。
+	 * @param tr 設定するtrのjQueryオブジェクト。
+	 * @param cols 固定カラム数。
+	 * @param warray カラム幅の配列。
+	 */
+	public lockColumn(tr: JQuery<HTMLElement>, cols: number, warray: number[]): void {
+		let idx = 0;
+		let pos = 0;
+		tr.children().each((_, el) => {
+			if (idx < cols) {
+				$(el).addClass('fixedColumn');
+				$(el).css('left', pos + 'px');
+				let colspan = Number($(el).prop('colspan'));
+				logger.log('colspan=' + colspan);
+				if (!Number.isFinite(colspan) || colspan <= 0) {
+					colspan = 1;
+				}
+				for (let i = 0; i < colspan; i++) {
+					pos += warray[idx++];
+				}
+				$(el).css('z-index', '3');
+			}
+		});
+	}
+
+	/**
+	 * thead用の固定カラム設定。
+	 * @param tr 設定するtrのjQueryオブジェクト。
+	 * @param cols 固定カラム数。
+	 * @param warray カラム幅の配列。
+	 */
+	public setTheadFixedColumn(tr: JQuery<HTMLElement>, cols: number, warray: number[]): void {
+		this.lockColumn(tr, cols, warray);
+	}
+
+	/**
+	 * tbody用の固定カラム設定。
+	 * @param tr 設定するtrのjQueryオブジェクト。
+	 * @param cols 固定カラム数。
+	 * @param warray カラム幅の配列。
+	 */
+	public setTbodyFixedColumn(tr: JQuery<HTMLElement>, cols: number, warray: number[]): void {
+		let idx = 0;
+		let pos = 0;
+		tr.children().each((_, el) => {
+			if (idx < cols) {
+				$(el).addClass('fixedColumn');
+				$(el).css('left', pos + 'px');
+				pos += warray[idx++];
+				$(el).css('z-index', '1');
+			}
+		});
+	}
+
+	/**
+	 * tfoot用の固定カラム設定。
+	 * @param tr 設定するtrのjQueryオブジェクト。
+	 * @param cols 固定カラム数。
+	 * @param warray カラム幅の配列。
+	 */
+	public setTfootFixedColumn(tr: JQuery<HTMLElement>, cols: number, warray: number[]): void {
+		this.lockColumn(tr, cols, warray);
+	}
+
+	/**
+	 * 固定カラムを設定する。
+	 * @param col 固定カラム数。
+	 * @param warray カラム幅の配列。
+	 */
+	public setFixedColumn(cols: number, warray: number[]): void {
+		// 固定カラム系の設定を削除。
+		this.find('th').removeClass('fixedColumn');
+		this.find('th').css('left', '');
+		this.find('th').css('z-index', '');
+		this.find('td').removeClass('fixedColumn');
+		this.find('td').css('left', '');
+		this.find('td').css('z-index', '');
+		const thisTable = this;
+		this.find('thead tr').each((_, el) => {
+			thisTable.setTheadFixedColumn($(el as HTMLElement), cols, warray);
+		});
+		this.find('tbody tr').each((_, el) => {
+			thisTable.setTbodyFixedColumn($(el as HTMLElement), cols, warray);
+		});
+		this.find('tfoot tr').each((_, el) => {
+			thisTable.setTfootFixedColumn($(el as HTMLElement), cols, warray);
+		});
+	}
+
+	/**
+	 * 指定されたカラムの幅を取得します。
+	 * @param col カラムのjQueryオブジェクト。
+	 */
+	public getColumnWidth(col: JQuery<HTMLElement>): number {
+		return col.outerWidth(true) ?? 0;
+	}
+
+	/**
+	 * 固定カラム幅に対応したカラム数を計算します。
+	 */
+	private calcFixedColumns(warrayAll: number[], tbodyWidth: number): void {
+		void tbodyWidth;
+		const form = this.getParentForm();
+		const tw = form.get()!.width() ?? 0;
+		logger.log('tw=' + tw);
+		const fw = tw * (this.fixedWidth as number) / 100.0;
+		let cols = 0;
+		let w = 0;
+		for (let i = 0; i < warrayAll.length; i++) {
+			w += warrayAll[i];
+			if (w > fw) {
+				break;
+			}
+			cols++;
+		}
+		if (cols > warrayAll.length) {
+			cols = warrayAll.length;
+		}
+		logger.log('cols=' + cols);
+		this.fixedColumns = cols;
+	}
+
+	/**
+	 * 固定カラム用のスタイル設定を行います。
+	 */
+	private setFixedColumnStyle(): void {
+		this.get()!.closest('div.hScrollDiv').css('overflow-x', 'hidden');
+		this.get()!.addClass('columnFixedTable');
+		let wbody = 0;
+		const warray: number[] = [];
+		const warrayAll: number[] = [];
+		this.find('tbody tr:first').find('td').each((_, el) => {
+			if ($(el).css('width') === '0px') {
+				$(el).css('width', '100px');
+			}
+			warray.push(Number($(el).width() ?? 0));
+			const fw = this.getColumnWidth($(el as HTMLElement));
+			warrayAll.push(fw);
+			wbody += fw;
+		});
+
+		this.find('thead').width(wbody);
+		this.find('tbody').width(wbody);
+		this.find('tfoot').width(wbody);
+		if (this.fixedWidth != null) {
+			this.calcFixedColumns(warrayAll, wbody);
+		}
+
+		this.setHeaderColumnWidth(warray, warrayAll);
+		this.setFooterColumnWidth(warray, warrayAll);
+		if (this.fixedColumns > 0) {
+			this.setFixedColumn(this.fixedColumns, warrayAll);
+		}
+		this.tableWidth = wbody;
+		this.columnWidthList = warrayAll;
+	}
+
+	/**
+	 * カラムにソートマークを設定する。
+	 */
+	private setSortMark(): void {
+		logger.log('setSortMark');
+		for (let i = 0; i < this.fields.length; i++) {
+			const field = this.fields[i] as any;
+			if (field.sortable) {
+				const el = this.getLabelElement(field);
+				if (el == null) {
+					continue;
+				}
+				logger.log('el.tag=' + el.prop('tagName'));
+				const labelspan = MessagesUtil.getMessage('htmltable.sortablelabel');
+				let mark = MessagesUtil.getMessage('htmltable.sortable');
+				if (field.sortOrder === 'ASC') {
+					mark = MessagesUtil.getMessage('htmltable.sortedasc');
+					el.data('order', 'ASC');
+				} else if (field.sortOrder === 'DESC') {
+					mark = MessagesUtil.getMessage('htmltable.sorteddesc');
+					el.data('order', 'DESC');
+				} else {
+					mark = MessagesUtil.getMessage('htmltable.sortable');
+					el.data('order', 'NONE');
+				}
+				if (el.find('.sortableMark').length === 0) {
+					el.contents().wrap(labelspan).before(mark);
+					el.data('id', field.id);
+				} else {
+					el.find('.sortableMark').remove();
+					el.find('.sortableLabel').prepend(mark);
+				}
+			}
+		}
+	}
+
+	/**
+	 * ソート状態を変更する。
+	 * @param col ラベルのエレメント.l
+	 */
+	protected changeSortMark(col: JQuery<HTMLElement>): void {
+		const colid = col.data('id');
+		const order = col.data('order');
+		logger.log('column click=' + colid + ',' + order);
+		let mark = MessagesUtil.getMessage('htmltable.sortable');
+		if (order === 'ASC') {
+			mark = MessagesUtil.getMessage('htmltable.sorteddesc');
+			col.data('order', 'DESC');
+		} else if (order === 'DESC') {
+			mark = MessagesUtil.getMessage('htmltable.sortable');
+			col.data('order', 'NONE');
+		} else {
+			mark = MessagesUtil.getMessage('htmltable.sortedasc');
+			col.data('order', 'ASC');
+		}
+		col.find('.sortableMark').remove();
+		col.find('.sortableLabel').prepend(mark);
+	}
+
+	/**
+	 * ソート対象フィールドのリストを取得します。
+	 * @returns ソート対象フィールドのリスト。
+	 */
+	protected getSortFieldList(): Field[] {
+		const flist: Field[] = [];
+		for (let i = 0; i < this.fields.length; i++) {
+			const field = this.fields[i] as any;
+			if (field.sortable) {
+				const col = this.getLabelElement(field);
+				if (col != null) {
+					field.currentSortOrder = col.data('order');
+					logger.log(field.id + ':' + field.currentSortOrder);
+					if (field.currentSortOrder === 'ASC' || field.currentSortOrder === 'DESC') {
+						flist.push(field);
+					}
+				}
+			}
+		}
+		return flist;
+	}
+
+	/**
+	 * カラムのソート設定に応じて、リストをソートします。
+	 *
+	 * @param list ソートするリスト。
+	 * @returns ソート結果。
+	 */
+	public sort<T extends TableRowData>(list: T[]): T[] {
+		let sflg = false;
+		for (let i = 0; i < this.fields.length; i++) {
+			const field = this.fields[i] as any;
+			if (field.sortable) {
+				const col = this.getLabelElement(field);
+				if (col != null) {
+					field.currentSortOrder = col.data('order');
+					logger.log(field.id + ':' + field.currentSortOrder);
+					if (field.currentSortOrder === 'ASC' || field.currentSortOrder === 'DESC') {
+						sflg = true;
+					}
+				}
+			}
+		}
+		let slist = list;
+		if (sflg) {
+	//			logger.log("sflg=" + sflg);
+			slist = list.sort((a, b) => {
+				let cmp = 0;
+				for (let i = 0; i < this.fields.length; i++) {
+					const field = this.fields[i] as any;
+					if (field.sortable) {
+						if (field.currentSortOrder === 'ASC') {
+							cmp = field.comp(a, b);
+						} else if (field.currentSortOrder === 'DESC') {
+							cmp = field.comp(b, a);
+						}
+					}
+					if (cmp !== 0) {
+						return cmp;
+					}
+				}
+				return cmp;
+			});
+		}
+		return slist;
+	}
+
+	/**
+	 * カラムの設定に従った、ソートされたリストを取得します。
+	 * @returns ソートされたリスト。
+	 */
+	public getSortedList(): TableRowData[] {
+		const list = (this.tableData ?? []).concat();
+		return this.sort(list);
+	}
+
+	/**
+	 * ソートを行います。
+	 * @param co ラベルのエレメント。
+	 * @return ソート結果リスト。
+	 */
+	async sortTable(col: JQuery<HTMLElement>): Promise<TableRowData[]> {
+		this.changeSortMark(col);
+		const slist = this.getSortedList();
+		await this.setTableData(slist);
+		return slist;
+	}
+
+	/**
+	 * テーブルをクリアします。
+	 */
+	public clear(): void {
+		// フィールドの解放を行う
+		const n = this.find('tbody>tr').length;
+		for (let lidx = 0; lidx < n; lidx++) {
+			for (let i = 0; i < this.fields.length; i++) {
+				const f = this.getRowField(lidx, this.fields[i]);
+				f.onDestroy();
+			}
+		}
+		const tbl = this.parent!.get(this.id);
+		tbl!.find('tbody').empty();
+	}
+
+	/**
+	 * テーブルのカラムフィールドを所得します。
+	 * テーブルの各カラムに割り当てられたフィールドクラスのインスタンスを取得します。
+	 * このフィールドをgetRowFieldに渡すことにより、行を限定したフィールドを取得することができます。
+	 * @param id フィールドID。
+	 * @returns テーブルのカラムフィールド。
+	 */
+	public getColumnField(id: string): Field | null {
+		for (let i = 0; i < this.fields.length; i++) {
+			if (this.fields[i].id === id) {
+				return this.fields[i];
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * 指定行のフィールドを取得します。
+	 * @param idx 指定行。
+	 * @param fobj フィールドIDまたはカラムフィールド。
+	 * @returns フィールド。
+	 */
+	public getRowField(idx: number, fobj: string | Field): Field {
+		let field: Field | null = fobj instanceof Field ? fobj : this.getColumnField(fobj);
+		if (field == null) {
+			throw new Error('Field not found: ' + String(fobj));
+		}
+		const f = new (field.constructor as { new (): Field })();
+		Object.assign(f, field);
+		f.id = this.id + '[' + idx + '].' + field.id;
+		if (f.realId != null) {
+			f.realId = this.realId + '[' + idx + '].' + field.id;
+		}
+		f.initValidator((f as any).validatorList);
+		return f;
+	}
+
+	/**
+	 * 行を追加します。
+	 *
+	 */
+	public addTr(l?: number | null): number {
+		const tb = this.find('tbody');
+		const lidx = this.find('tbody>tr').length;
+		const line = this.trLine.replace(/\[0\]/g, '[' + lidx + ']');
+		if (l == null) {
+			tb.append('<tr>' + line + '</tr>');
+		} else {
+			const row = this.find('tbody>tr').get(l);
+			if (row != null) {
+				$(row)!.before('<tr>' + line + '</tr>');
+			}
+		}
+		for (let i = 0; i < this.fields.length; i++) {
+			const f = this.getRowField(lidx, this.fields[i]);
+			f.attach();
+		}
+		return lidx;
+	}
+
+	/**
+	 * 指定行のデータを設定します。
+	 * @param idx 行。
+	 * @param line フォームデータ。
+	 */
+	public setRowData(idx: number, line: TableRowData): void {
+		for (let i = 0; i < this.fields.length; i++) {
+			const orgf = this.fields[i];
+			const f = this.getRowField(idx, orgf);
+			f.setValue(line[orgf.id]);
+		}
+	}
+
+	/**
+	 * 指定行のデータを更新する.
+	 * 行編集後の更新用.
+	 * @param line 行.
+	 * @param rowData 行のみのデータ.
+	 */
+	public updateRowData(line: number, rowData: TableRowData): void {
+		for (let i = 0; i < this.fields.length; i++) {
+			const orgf = this.fields[i];
+			const f = this.getRowField(line, orgf);
+			f.setValue(rowData[orgf.id]);
+		}
+	}
+
+	/**
+	 * テーブルに対するテータ設定を行います。
+	 * @param formData フォームのデータ。
+	 */
+	public setFormData(formData: any): void {
+		const list = formData[this.id];
+		this.setSortMark();
+		this.setTableData(list);
+		this.tableData = list;
+	}
+
+	/**
+	 * 各行の背景色を設定します。
+	 */
+	public resetBackgroundColor(): void {
+		const fsel = 'input[type="text"],input[type="password"],textarea,select';
+		//
+		this.find('tbody tr:even').removeClass('oddTr');
+		this.find('tbody tr:even').find(fsel).removeClass('oddTr');
+		this.find('tbody tr:even td').removeClass('oddTr');
+		//
+		this.find('tbody tr:even').addClass('evenTr');
+		this.find('tbody tr:even').find(fsel).addClass('evenTr');
+		this.find('tbody tr:even td').addClass('evenTr');
+		//
+		this.find('tbody tr:odd').removeClass('evenTr');
+		this.find('tbody tr:odd').find(fsel).removeClass('evenTr');
+		this.find('tbody tr:odd td').removeClass('evenTr');
+		//
+		this.find('tbody tr:odd').addClass('oddTr');
+		this.find('tbody tr:odd').find(fsel).addClass('oddTr');
+		this.find('tbody tr:odd td').addClass('oddTr');
+	}
+
+	/**
+	 * 行追加時に呼び出されるメソッドです。
+	 *
+	 * @param rowid 設定する行のID('tableid[idx]'形式)。
+	 */
+	public onAddTr(rowid: string): void {
+	//		logger.log("onAddTr(" + rowid + ")");
+		void rowid;
+	}
+
+	/**
+	 * テーブルに対するテータ設定を行います。
+	 * @param list テーブルデータ。
+	 */
+	public setTableData(list: TableRowData[] | null): void {
+		this.tableData = list;
+		if (list != null) {
+			this.find('tbody').empty();
+			// 表の行を追加.
+			for (let i = 0; i < list.length; i++) {
+				this.addTr();
+			}
+			// 表のデータを追加.
+			for (let i = 0; i < list.length; i++) {
+				this.setRowData(i, list[i]);
+				this.onAddTr(this.id + '[' + i + ']');
+			}
+			this.resetBackgroundColor();
+		}
+	}
+
+	/**
+	 * テーブルに保存されているデータを取得します。
+	 * @return テーブルデータ。
+	 */
+	public getTableData(): TableRowData[] {
+		const list: TableRowData[] = [];
+		for (let r = 0; r < this.getRowCount(); r++) {
+			const m: TableRowData = {};
+			for (let c = 0; c < this.fieldList.length; c++) {
+				const f = this.getRowField(r, this.fieldList[c].id);
+				m[this.fieldList[c].id] = f.getValue();
+			}
+			list.push(m);
+		}
+		return list;
+	}
+
+	/**
+	 * テーブルのバリデーションを行います。
+	 * @returns バリデーション結果。
+	 */
+	public validate(): ValidationError [] {
+		const result: ValidationError[] = [];
+		for (let i = 0; ; i++) {
+			let flg = false;
+			for (let f = 0; f < this.fields.length; f++) {
+				const fld = this.getRowField(i, this.fields[f]);
+				if (fld.get()!.length > 0) {
+					flg = true;
+					const e = fld.validate();
+					if (e != null) {
+						result.push(e);
+					}
+				}
+			}
+			if (!flg) {
+				break;
+			}
+		}
+		return result;
+	}
+
+	/**
+	 * テーブルの指定行をロック/アンロックします。
+	 * @param line 指定行インデックス。
+	 * @param lk ロック指定。
+	 * @returns 指定行が存在する場合true。
+	 */
+	public lockRow(line: number, lk: boolean): boolean {
+		let flg = false;
+		for (let f = 0; f < this.fields.length; f++) {
+			const fld = this.getRowField(line, this.fields[f]);
+			if (fld.get()!.length > 0) {
+				flg = true;
+				fld.lock(lk);
+			}
+		}
+		return flg;
+	}
+
+	/**
+	 * テーブル内のフィールドをロック/アンロックします。
+	 * @param lk ロックする場合true.
+	 */
+	public lockFields(lk: boolean): void {
+		for (let i = 0; ; i++) {
+			const flg = this.lockRow(i, lk);
+			if (!flg) {
+				break;
+			}
+		}
+	}
+
+	/**
+	 * 指定フィールドと同じ行のフィールドを取得します。
+	 * @param f 指定フィールドに対応したjQueryオブジェクトまたはFieldオブジェクト。
+	 * @param tid 取得するフィールドID.
+	 * @return 見つけた要素のjQueryオブジェクトまたはFieldオブジェクト。
+	 * <pre>
+	 * fで指定されたフィールドと同じ行にある、tidをもつ要素を取得します。
+	 * </pre>
+	 */
+	public getSameRowField(f: JQuery<HTMLElement> | Field, tid: string): any {
+		if (f instanceof jQuery) {
+			const jqf = f as JQuery;
+			const id = jqf.attr(this.getIdAttribute()) ?? '';
+			const rid = id.replace(/\]\..+$/, '].' + tid);
+			return this.get(rid);
+		} else {
+			const fld = f as Field;
+			const rid = fld.id.replace(/\]\..+$/, '].' + tid);
+			return this.getComponent(rid);
+		}
+	}
+
+	/**
+	 * 指定された要素の行インデックスを取得します。
+	 * @param f フィールドを示す情報。jQuery or Field or String(フィールドID)。
+	 * @returns 行インデックス。
+	 */
+	public getRowIndex(f: JQuery<HTMLElement> | Field | string): number {
+		let id: string;
+		if (f instanceof jQuery) {
+			const jqf = f as JQuery;
+			id = jqf.attr(this.getIdAttribute()) ?? '';
+		} else if (f instanceof Field) {
+			const fld = f as Field;
+			id = fld.id;
+		} else {
+			const str = f as string;
+			id = str;
+		}
+		const sp = id.split(/[\[\]]/);
+		return parseInt(sp[1], 10);
+	}
+
+	/**
+	 * 必須マークを設定します。
+	 */
+	public setRequiredMark(): void {
+	}
+
+	/**
+	 * 指定行の指定フィールドをもつtd要素を取得します。
+	 * @param row 行。
+	 * @param id フィールドID。
+	 * @returns td要素。
+	 */
+	public getTd(row: number, id: string): JQuery<HTMLElement> {
+		const fid = this.id + '[' + row + '].' + id;
+		return this.get(fid)!.parents('td:first');
+	}
+
+	/**
+	 * 指定されたフィールドの同じ値のものをまとめます。
+	 * @param id フィールドID。
+	 */
+	public setRowSpan(id: string): void {
+		if (this.tableData != null) {
+			let v0: any = null;
+			let rowspan = 1;
+			let startrow = 0;
+			for (let i = 0; i < this.tableData.length; i++) {
+				const v = this.tableData[i][id];
+				logger.log('v=' + v);
+				if (v !== v0) {
+					this.getTd(startrow, id).prop('rowspan', rowspan);
+					v0 = v;
+					rowspan = 1;
+					startrow = i;
+				} else {
+					rowspan++;
+					this.getTd(i, id).remove();
+				}
+			}
+			this.getTd(startrow, id).prop('rowspan', rowspan);
+		}
+	}
+
+	/**
+	 * テーブルの行数を取得します。
+	 * @returns テーブルの行数。
+	 */
+	public getRowCount(): number {
+		const n = this.find('tbody>tr').length;
+		return n;
+	}
+}
