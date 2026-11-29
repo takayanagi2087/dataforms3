@@ -43,6 +43,9 @@ export class MessagesUtil {
                 }
             }
         }
+        else {
+            msg = "The message is not defined.";
+        }
         return msg;
     }
 }

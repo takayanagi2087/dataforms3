@@ -46,7 +46,7 @@ export class FieldValidator extends WebComponent {
 	 * @param dspname 表示名
 	 * @returns エラーメッセージ
 	 */
-	getMessage(dspname: string): string | undefined {
+	getMessage(dspname: string): string {
 		return MessagesUtil.getMessage(this.messageKey, dspname);
 	}
 

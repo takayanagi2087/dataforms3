@@ -45,7 +45,7 @@ export class MessagesUtil {
 	 * @param args メッセージ引数（複数指定可）
 	 * @returns メッセージ
 	 */
-	public static getMessage(key: string, ...args: string[]): string | undefined {
+	public static getMessage(key: string, ...args: string[]): string {
 		let msg = MessagesUtil.messageMap[key];
 
 		if (msg != null) {
@@ -55,6 +55,8 @@ export class MessagesUtil {
 					msg = msg.replace(rex, args[i]);
 				}
 			}
+		} else {
+			msg = "The message is not defined.";
 		}
 
 		return msg;

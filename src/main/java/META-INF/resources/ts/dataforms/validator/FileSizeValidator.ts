@@ -52,11 +52,6 @@ export class FileSizeValidator extends FieldValidator {
 	 */
 	public getMessage(dspname: string): string {
 		const maxFileSizeMB = (this.maxFileSize / 1024 / 1024) + "MB";
-		const ret = MessagesUtil.getMessage(this.messageKey, dspname, maxFileSizeMB);
-		if (ret != null) {
-			return ret;
-		} else {
-			return "message not found."
-		}
+		return MessagesUtil.getMessage(this.messageKey, dspname, maxFileSizeMB);
 	}
 }

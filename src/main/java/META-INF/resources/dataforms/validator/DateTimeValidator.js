@@ -32,15 +32,7 @@ export class DateTimeValidator extends FieldValidator {
      */
     getMessage(dspname) {
         const dateFormat = MessagesUtil.getMessage(this.dateFormatKey);
-        if (dateFormat == null) {
-            return "The date format has not been set.";
-        }
         const ret = MessagesUtil.getMessage(this.messageKey, dspname, dateFormat);
-        if (ret == null) {
-            return "The message is not defined.";
-        }
-        else {
-            return ret;
-        }
+        return ret;
     }
 }

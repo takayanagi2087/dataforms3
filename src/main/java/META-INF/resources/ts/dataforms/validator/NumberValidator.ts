@@ -1,0 +1,30 @@
+/**
+ * @fileoverview {@link NumberValidator}クラスを記述したファイルです。
+ */
+
+import { FieldValidator } from "./FieldValidator.js";
+
+/**
+ * 数値バリデータクラス。
+ *
+ * @extends FieldValidator
+ */
+export class NumberValidator extends FieldValidator {
+	/**
+	 * バリデーションを行ないます。
+	 * @param v 値。
+	 * @returns バリデーション結果。
+	 */
+	public validate(v: string): boolean {
+		if (this.isBlank(v)) {
+			return true;
+		}
+
+		const value = "" + v;
+		// カンマを削除
+		const ntext = value.replace(/,/g, "");
+		const n = Number(ntext);
+
+		return !isNaN(n);
+	}
+}

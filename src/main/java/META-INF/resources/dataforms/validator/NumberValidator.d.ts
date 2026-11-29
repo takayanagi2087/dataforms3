@@ -1,0 +1,18 @@
+/**
+ * @fileoverview {@link NumberValidator}クラスを記述したファイルです。
+ */
+import { FieldValidator } from "./FieldValidator.js";
+/**
+ * 数値バリデータクラス。
+ *
+ * @extends FieldValidator
+ */
+export declare class NumberValidator extends FieldValidator {
+    /**
+     * バリデーションを行ないます。
+     * @param v 値。
+     * @returns バリデーション結果。
+     */
+    validate(v: string): boolean;
+}
+//# sourceMappingURL=NumberValidator.d.ts.map

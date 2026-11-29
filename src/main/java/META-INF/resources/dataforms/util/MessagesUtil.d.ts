@@ -33,7 +33,7 @@ export declare class MessagesUtil {
      * @param args メッセージ引数（複数指定可）
      * @returns メッセージ
      */
-    static getMessage(key: string, ...args: string[]): string | undefined;
+    static getMessage(key: string, ...args: string[]): string;
 }
 export {};
 //# sourceMappingURL=MessagesUtil.d.ts.map

@@ -31,7 +31,7 @@ export declare class FieldValidator extends WebComponent {
      * @param dspname 表示名
      * @returns エラーメッセージ
      */
-    getMessage(dspname: string): string | undefined;
+    getMessage(dspname: string): string;
     /**
      * 未入力かどうかをチェックします。
      * @param v 値
