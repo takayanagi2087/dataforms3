@@ -1,11 +1,8 @@
 /**
  * @fileOverview {@link TextField}クラスを記述したファイルです。
  */
-
 'use strict';
-
 import { Field } from './Field.js';
-
 /**
  * @class TextField
  * テキストフィールドクラス。
@@ -15,13 +12,12 @@ import { Field } from './Field.js';
  * @extends Field
  */
 export class TextField extends Field {
-	/**
-	 * 値を設定します。
-	 * @param {String} value 設定値。
-	 */
-	setValue(value) {
-		let ut = this.safeUnescape(value);
-		super.setValue(ut);
-	}
+    /**
+     * 値を設定します。
+     * @param value 設定値。
+     */
+    setValue(value) {
+        const ut = this.safeUnescape(value);
+        super.setValue(ut);
+    }
 }
-
