@@ -4,6 +4,7 @@
 
 'use strict';
 
+import { HtmlTable } from '../../../htmltable/HtmlTable.js';
 import { QueryResultForm } from '../../../controller/QueryResultForm.js';
 
 /**
