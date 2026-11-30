@@ -20,12 +20,7 @@ import { HtmlTable } from '../../htmltable/HtmlTable.js';
  * @extends WebComponent
  */
 export class Field extends WebComponent {
-	/**
-	 * コンストラクタ。
-	 */
-	constructor() {
-		super();
-	}
+	
 
 	// IME入力フラグ
 	#isComposing = false;
@@ -44,6 +39,20 @@ export class Field extends WebComponent {
 	declare id: string;
 	declare realId: string;
 
+	public currentSortOrder: string | null;
+	public sortOrder: string | null;
+	
+	/**
+	 * コンストラクタ。
+	 */
+	constructor() {
+		super();
+		this.currentSortOrder = null;
+		this.sortOrder = null;
+	}
+
+
+	
 	/**
 	 * HTMLエレメントとの対応付けを行います。
 	 * 関連データ取得がtrueの場合、blurイベントに関連データ取得処理を登録します。

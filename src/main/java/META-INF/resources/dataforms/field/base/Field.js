@@ -17,14 +17,18 @@ import { HtmlTable } from '../../htmltable/HtmlTable.js';
  * @extends WebComponent
  */
 export class Field extends WebComponent {
+    // IME入力フラグ
+    #isComposing = false;
+    currentSortOrder;
+    sortOrder;
     /**
      * コンストラクタ。
      */
     constructor() {
         super();
+        this.currentSortOrder = null;
+        this.sortOrder = null;
     }
-    // IME入力フラグ
-    #isComposing = false;
     /**
      * HTMLエレメントとの対応付けを行います。
      * 関連データ取得がtrueの場合、blurイベントに関連データ取得処理を登録します。

@@ -204,10 +204,9 @@ export declare class HtmlTable extends WebComponent {
     getSortedList(): TableRowData[];
     /**
      * ソートを行います。
-     * @param co ラベルのエレメント。
-     * @return ソート結果リスト。
+     * @param col ソートするカラム。
      */
-    sortTable(col: JQuery<HTMLElement>): Promise<TableRowData[]>;
+    sortTable(col: JQuery<HTMLElement>): void;
     /**
      * テーブルをクリアします。
      */

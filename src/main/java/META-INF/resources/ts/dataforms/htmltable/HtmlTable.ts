@@ -593,14 +593,12 @@ export class HtmlTable extends WebComponent {
 
 	/**
 	 * ソートを行います。
-	 * @param co ラベルのエレメント。
-	 * @return ソート結果リスト。
+	 * @param col ソートするカラム。
 	 */
-	async sortTable(col: JQuery<HTMLElement>): Promise<TableRowData[]> {
+	public sortTable(col: JQuery<HTMLElement>): void {
 		this.changeSortMark(col);
 		const slist = this.getSortedList();
-		await this.setTableData(slist);
-		return slist;
+		this.setTableData(slist);
 	}
 
 	/**

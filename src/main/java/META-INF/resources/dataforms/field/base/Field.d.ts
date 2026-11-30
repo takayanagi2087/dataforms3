@@ -13,10 +13,6 @@ import { WebComponent } from '../../controller/WebComponent.js';
  */
 export declare class Field extends WebComponent {
     #private;
-    /**
-     * コンストラクタ。
-     */
-    constructor();
     label: string | null;
     relationDataAcquisition: boolean;
     relationDataEvent: string;
@@ -30,6 +26,12 @@ export declare class Field extends WebComponent {
     parent: any;
     id: string;
     realId: string;
+    currentSortOrder: string | null;
+    sortOrder: string | null;
+    /**
+     * コンストラクタ。
+     */
+    constructor();
     /**
      * HTMLエレメントとの対応付けを行います。
      * 関連データ取得がtrueの場合、blurイベントに関連データ取得処理を登録します。
