@@ -1,11 +1,8 @@
 /**
  * @fileOverview {@link IntegerField}クラスを記述したファイルです。
  */
-
 'use strict';
-
 import { NumberField } from '../base/NumberField.js';
-
 /**
  * @class IntegerField
  * Integer型フィールドクラス。
@@ -14,5 +11,10 @@ import { NumberField } from '../base/NumberField.js';
  * @extends NumberField
  */
 export class IntegerField extends NumberField {
-
+    /**
+     * コンストラクタ。
+     */
+    constructor() {
+        super();
+    }
 }

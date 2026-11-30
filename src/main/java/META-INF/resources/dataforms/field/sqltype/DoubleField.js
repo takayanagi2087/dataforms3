@@ -1,11 +1,7 @@
 /**
  * @fileOverview {@link DoubleField}クラスを記述したファイルです。
  */
-
-'use strict';
-
 import { NumberField } from '../base/NumberField.js';
-
 /**
  * @class DoubleField
  * Double型フィールドクラス。
@@ -14,5 +10,10 @@ import { NumberField } from '../base/NumberField.js';
  * @extends NumberField
  */
 export class DoubleField extends NumberField {
-
+    /**
+     * コンストラクタ。
+     */
+    constructor() {
+        super();
+    }
 }

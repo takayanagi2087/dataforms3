@@ -1,11 +1,7 @@
 /**
  * @fileOverview {@link BigintField}クラスを記述したファイルです。
  */
-
-'use strict';
-
 import { NumberField } from '../base/NumberField.js';
-
 /**
  * @class BigintField
  * Bigint型フィールドクラス。
@@ -14,5 +10,10 @@ import { NumberField } from '../base/NumberField.js';
  * @extends NumberField
  */
 export class BigintField extends NumberField {
-
+    /**
+     * コンストラクタ。
+     */
+    constructor() {
+        super();
+    }
 }

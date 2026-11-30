@@ -16,8 +16,8 @@ import { Field } from './Field.js';
  * @extends Field
  */
 export class DateTimeField extends Field {
-	private displayFormat: string;
-	private editFormat: string;
+	protected displayFormat: string;
+	protected editFormat: string;
 
 	/**
 	 * コンストラクタ。
