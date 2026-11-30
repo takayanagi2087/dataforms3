@@ -22,6 +22,15 @@ export class NumberRangeValidator extends FieldValidator {
 	 * 最大値。
 	 */
 	declare max: number;
+	
+	
+	/**
+	 * コンストラクタ。
+	 */
+	public constructor() {
+		super();
+	}
+	
 	/**
 	 * バリデーションを行ないます。
 	 * @param v 値。

@@ -17,6 +17,15 @@ export class FileSizeValidator extends FieldValidator {
 	 * 親コンポーネント。
 	 */
 	declare parent: WebComponent; // フレームワークが実行時に設定
+
+	/**
+	 * コンストラクタ。
+	 */
+	public constructor() {
+		super();
+	}
+
+	
 	/**
 	 * 最大ファイルサイズ。
 	 */

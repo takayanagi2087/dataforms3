@@ -9,6 +9,12 @@ import { FieldValidator } from "./FieldValidator.js";
  */
 export class RegexpValidator extends FieldValidator {
     /**
+     * コンストラクタ。
+     */
+    constructor() {
+        super();
+    }
+    /**
      * バリデーションを行ないます。
      * @param v 値。
      * @returns バリデーション結果。

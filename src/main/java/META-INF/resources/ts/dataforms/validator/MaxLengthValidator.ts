@@ -19,6 +19,13 @@ export class MaxLengthValidator extends FieldValidator {
 	declare length: number;
 
 	/**
+	 * コンストラクタ。
+	 */
+	public constructor() {
+		super();
+	}
+
+	/**
 	 * バリデーションを行ないます。
 	 * @param v 値。
 	 * @returns バリデーション結果。

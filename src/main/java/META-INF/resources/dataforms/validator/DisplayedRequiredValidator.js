@@ -9,6 +9,12 @@ import { RequiredValidator } from "./RequiredValidator.js";
  */
 export class DisplayedRequiredValidator extends RequiredValidator {
     /**
+     * コンストラクタ。
+     */
+    constructor() {
+        super();
+    }
+    /**
      * バリデーションを行ないます。
      * @param v 値。
      * @returns バリデーション結果。

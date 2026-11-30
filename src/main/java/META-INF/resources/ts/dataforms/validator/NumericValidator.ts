@@ -24,6 +24,13 @@ export class NumericValidator extends FieldValidator {
 	declare scale: number;
 
 	/**
+	 * コンストラクタ。
+	 */
+	public constructor() {
+		super();
+	}
+
+	/**
 	 * バリデーションを行ないます。
 	 * @param v 値。
 	 * @returns バリデーション結果。

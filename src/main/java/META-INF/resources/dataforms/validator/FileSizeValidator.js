@@ -10,6 +10,12 @@ import { FieldValidator } from "./FieldValidator.js";
  */
 export class FileSizeValidator extends FieldValidator {
     /**
+     * コンストラクタ。
+     */
+    constructor() {
+        super();
+    }
+    /**
      * バリデーションを行ないます。
      * @param v 値。
      * @returns バリデーション結果。

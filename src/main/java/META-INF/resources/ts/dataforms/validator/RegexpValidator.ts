@@ -28,6 +28,14 @@ export class RegexpValidator extends FieldValidator {
 	 * 大文字小文字無視。
 	 */
 	declare caseInsensitive: boolean;
+	
+	/**
+	 * コンストラクタ。
+	 */
+	public constructor() {
+		super();
+	}
+	
 	/**
 	 * バリデーションを行ないます。
 	 * @param v 値。

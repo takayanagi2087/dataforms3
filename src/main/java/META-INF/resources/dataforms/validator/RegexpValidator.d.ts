@@ -25,6 +25,10 @@ export declare class RegexpValidator extends FieldValidator {
      */
     caseInsensitive: boolean;
     /**
+     * コンストラクタ。
+     */
+    constructor();
+    /**
      * バリデーションを行ないます。
      * @param v 値。
      * @returns バリデーション結果。

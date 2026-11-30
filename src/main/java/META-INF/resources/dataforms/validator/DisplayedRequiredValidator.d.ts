@@ -14,6 +14,10 @@ export declare class DisplayedRequiredValidator extends RequiredValidator {
      */
     parent: WebComponent;
     /**
+     * コンストラクタ。
+     */
+    constructor();
+    /**
      * バリデーションを行ないます。
      * @param v 値。
      * @returns バリデーション結果。

@@ -11,6 +11,13 @@ import { FieldValidator } from "./FieldValidator.js";
  */
 export class NumberValidator extends FieldValidator {
 	/**
+	 * コンストラクタ。
+	 */
+	public constructor() {
+		super();
+	}
+
+	/**
 	 * バリデーションを行ないます。
 	 * @param v 値。
 	 * @returns バリデーション結果。

@@ -14,6 +14,10 @@ export declare class FileSizeValidator extends FieldValidator {
      */
     parent: WebComponent;
     /**
+     * コンストラクタ。
+     */
+    constructor();
+    /**
      * 最大ファイルサイズ。
      */
     maxFileSize: number;

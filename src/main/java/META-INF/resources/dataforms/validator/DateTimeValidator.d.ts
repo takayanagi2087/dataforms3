@@ -13,6 +13,10 @@ export declare class DateTimeValidator extends FieldValidator {
      */
     dateFormatKey: string;
     /**
+     * コンストラクタ。
+     */
+    constructor();
+    /**
      * バリデーションを行ないます。
      * @param v 値。
      * @returns バリデーション結果。
