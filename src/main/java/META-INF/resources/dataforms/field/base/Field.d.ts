@@ -193,7 +193,7 @@ export declare class Field extends WebComponent {
      * DateField等はIDが変わると、datepickerの動作がおかしくなるため、このメソッドで、
      * datepickerを再作成を行います。
      */
-    protected onIdChange(): void;
+    onIdChange(): void;
     /**
      * フィールドが削除された場合呼び出されます。
      * HtmlTableのデータ更新時やEdiatableHtmlTableの行削除時等フィールドが、削除されるタイミングで

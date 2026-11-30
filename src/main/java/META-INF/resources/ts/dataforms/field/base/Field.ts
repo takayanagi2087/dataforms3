@@ -676,7 +676,7 @@ export class Field extends WebComponent {
 	 * DateField等はIDが変わると、datepickerの動作がおかしくなるため、このメソッドで、
 	 * datepickerを再作成を行います。
 	 */
-	protected onIdChange(): void {
+	public onIdChange(): void {
 	}
 
 	/**

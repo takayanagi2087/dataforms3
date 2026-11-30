@@ -46,7 +46,7 @@ type TableRowData = Record<string, any>;
  *		&lt;/tbody&gt;
  *	&lt;/table&gt;
  * @extends WebComponent
- * @prop fields {Array} fieldListのクラス情報を元に作成した、Fieldクラスのインスタンスです。
+ * @prop fields fieldListのクラス情報を元に作成した、Fieldクラスのインスタンスです。
  *
  */
 export class HtmlTable extends WebComponent {
@@ -743,7 +743,7 @@ export class HtmlTable extends WebComponent {
 	 *
 	 * @param rowid 設定する行のID('tableid[idx]'形式)。
 	 */
-	public onAddTr(rowid: string): void {
+	protected onAddTr(rowid: string): void {
 	//		logger.log("onAddTr(" + rowid + ")");
 		void rowid;
 	}
@@ -889,6 +889,7 @@ export class HtmlTable extends WebComponent {
 	 * 必須マークを設定します。
 	 */
 	public setRequiredMark(): void {
+		// FIXME: editableテーブルのsetRequiredMarkを移動すべきか検討する。
 	}
 
 	/**

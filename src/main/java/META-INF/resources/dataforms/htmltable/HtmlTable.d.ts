@@ -38,7 +38,7 @@ type TableRowData = Record<string, any>;
  *		&lt;/tbody&gt;
  *	&lt;/table&gt;
  * @extends WebComponent
- * @prop fields {Array} fieldListのクラス情報を元に作成した、Fieldクラスのインスタンスです。
+ * @prop fields fieldListのクラス情報を元に作成した、Fieldクラスのインスタンスです。
  *
  */
 export declare class HtmlTable extends WebComponent {
@@ -258,7 +258,7 @@ export declare class HtmlTable extends WebComponent {
      *
      * @param rowid 設定する行のID('tableid[idx]'形式)。
      */
-    onAddTr(rowid: string): void;
+    protected onAddTr(rowid: string): void;
     /**
      * テーブルに対するテータ設定を行います。
      * @param list テーブルデータ。

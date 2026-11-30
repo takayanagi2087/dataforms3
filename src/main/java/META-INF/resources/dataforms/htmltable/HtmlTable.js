@@ -38,7 +38,7 @@ import { MessagesUtil } from '../util/MessagesUtil.js';
  *		&lt;/tbody&gt;
  *	&lt;/table&gt;
  * @extends WebComponent
- * @prop fields {Array} fieldListのクラス情報を元に作成した、Fieldクラスのインスタンスです。
+ * @prop fields fieldListのクラス情報を元に作成した、Fieldクラスのインスタンスです。
  *
  */
 export class HtmlTable extends WebComponent {
@@ -843,6 +843,7 @@ export class HtmlTable extends WebComponent {
      * 必須マークを設定します。
      */
     setRequiredMark() {
+        // FIXME: editableテーブルのsetRequiredMarkを移動すべきか検討する。
     }
     /**
      * 指定行の指定フィールドをもつtd要素を取得します。
