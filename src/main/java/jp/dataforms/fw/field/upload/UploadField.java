@@ -147,7 +147,21 @@ public class UploadField extends Field<UploadFile> implements SqlBlob {
 	@Getter
 	private Integer videoPlayerHeight = null;
 	
+	/**
+	 * 音声プレーヤー幅。
+	 */
+	@Setter
+	@Getter
+	private Integer audioPlayerWidth = 420;
 
+	/**
+	 * 音声プレーヤー幅。
+	 */
+	@Setter
+	@Getter
+	private Integer audioPlayerHeight = null;
+
+	
 	/**
 	 * レシーバーの有効/無効を設定します。
 	 */
@@ -577,6 +591,8 @@ public class UploadField extends Field<UploadFile> implements SqlBlob {
 		prop.put("contentTypeList", DataFormsServlet.getConf().getApplication().getContentTypeList());
 		prop.put("preview", this.preview);
 		prop.put("thumbnailWidth", this.thumbnailWidth);
+		prop.put("audioPlayerWidth", this.audioPlayerWidth);
+		prop.put("audioPlayerHeight", this.audioPlayerHeight);
 		prop.put("thumbnailHeight", this.thumbnailHeight);
 		prop.put("videoPlayerWidth", this.videoPlayerWidth);
 		prop.put("videoPlayerHeight", this.videoPlayerHeight);

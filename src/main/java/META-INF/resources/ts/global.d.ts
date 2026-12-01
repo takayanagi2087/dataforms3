@@ -38,7 +38,12 @@ declare global {
 		downloadParameter: string;
 	};
 
-
+	type UploadFile = {
+		fileName: string;
+		size: string | number;
+		downloadParameter: string | null;
+		url?: string | null;
+	};
 }
 
 

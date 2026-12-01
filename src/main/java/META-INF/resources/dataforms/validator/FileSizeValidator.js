@@ -21,18 +21,30 @@ export class FileSizeValidator extends FieldValidator {
      * @returns バリデーション結果。
      */
     validate(v) {
-        if (this.isBlank(v)) {
+        if (v === null || v === undefined) {
             return true;
         }
-        const p = this.parent.get();
-        if (p != null) {
-            const fileInput = p[0];
-            if (fileInput != null) {
-                if (fileInput.files && fileInput.files.length > 0) {
-                    const size = fileInput.files[0].size;
-                    return size <= this.maxFileSize;
+        if (typeof v === "string") {
+            // 文字列の場合旧バージョンのFileField系のクラスと判断する。
+            const str = v;
+            if (this.isBlank(str)) {
+                return true;
+            }
+            const p = this.parent.get();
+            if (p != null) {
+                const fileInput = p[0];
+                if (fileInput != null) {
+                    if (fileInput.files && fileInput.files.length > 0) {
+                        const size = fileInput.files[0].size;
+                        return size <= this.maxFileSize;
+                    }
                 }
             }
+        }
+        else {
+            // UploadFileValueの場合新バージョンのUploadField対応。
+            const uf = v;
+            return Number(uf.size) <= this.maxFileSize;
         }
         return true;
     }
