@@ -5,6 +5,7 @@ import jp.dataforms.fw.dao.file.FileObject;
 /**
  * ファイルフィールド。
  *
+ * @deprecated jp.dataforms.fw.field.upload.UploadFieldに移行してください。
  */
 public class FileObjectField extends FileField<FileObject> {
 	/**

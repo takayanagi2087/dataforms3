@@ -13,6 +13,7 @@ import jp.dataforms.fw.response.ImageResponse;
 /**
  * 画像フィールドクラス。
  *
+ * @deprecated jp.dataforms.fw.field.upload.UploadFieldに移行してください。
  */
 public class ImageField extends FileField<ImageData> {
 	

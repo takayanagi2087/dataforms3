@@ -5,6 +5,7 @@ import jp.dataforms.fw.dao.file.FileObject;
 
 /**
  * 音声フィールドクラス。
+ * @deprecated jp.dataforms.fw.field.upload.UploadFieldに移行してください。
  *
  */
 public class AudioField extends StreamingField<AudioData> {

@@ -4,6 +4,7 @@ import jp.dataforms.fw.dao.sqldatatype.SqlVarchar;
 
 /**
  * フォルダ保存ファイルフィールドクラス。
+ * @deprecated jp.dataforms.fw.field.upload.UploadFieldに移行してください。
  */
 public class FolderStoreFileField extends FileObjectField implements SqlVarchar {
 	/**

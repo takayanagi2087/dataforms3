@@ -6,6 +6,7 @@ import jp.dataforms.fw.dao.sqlgen.pgsql.PgsqlSqlGenerator;
 
 /**
  * BLOB保存音声ファイルフィールドクラス。
+ * @deprecated jp.dataforms.fw.field.upload.UploadFieldに移行してください。
  *
  */
 public class BlobStoreAudioField extends AudioField implements SqlBlob {

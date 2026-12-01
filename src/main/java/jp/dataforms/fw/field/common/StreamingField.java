@@ -9,6 +9,7 @@ import jp.dataforms.fw.dao.file.FileObject;
  * </pre>
  *
  * @param <TYPE> サーバで処理するJavaのデータ型。
+ * @deprecated jp.dataforms.fw.field.upload.UploadFieldに移行してください。
  */
 public abstract class StreamingField<TYPE extends FileObject> extends FileField<TYPE> {
 

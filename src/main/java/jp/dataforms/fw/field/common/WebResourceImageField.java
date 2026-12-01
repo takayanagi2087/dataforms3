@@ -11,6 +11,7 @@ import jp.dataforms.fw.exception.ApplicationError;
 
 /**
  * HTTPでアクセス可能な画像フィールドクラス。
+ * @deprecated jp.dataforms.fw.field.upload.UploadFieldに移行してください。
  *
  */
 public class WebResourceImageField extends ImageField implements WebResource {

@@ -23,7 +23,8 @@ import jp.dataforms.fw.util.FileUtil;
  * <pre>
  * &lt;input type=&quot;file&quot; ...&gt;タグで入力された情報を保存するためのクラスです。
  * </pre>
- *
+ * @deprecated jp.dataforms.fw.field.upload.UploadFileに移行してください。
+ *　
  */
 public class FileObject implements Serializable {
 	/**

@@ -34,6 +34,7 @@ import jp.dataforms.fw.util.StringUtil;
  * </pre>
  *
  * @param <TYPE> サーバで処理するJavaのデータ型。
+ * @deprecated jp.dataforms.fw.field.upload.UploadFieldに移行してください。
  */
 public abstract class FileField<TYPE extends FileObject> extends Field<TYPE> {
 

@@ -8,6 +8,7 @@ import jp.dataforms.fw.dao.sqlgen.pgsql.PgsqlSqlGenerator;
 /**
  * BLOB保存ファイルフィールドクラス。
  *
+ * @deprecated jp.dataforms.fw.field.upload.UploadFieldに移行してください。
  */
 public class BlobStoreFileField extends FileObjectField implements SqlBlob {
 	/**

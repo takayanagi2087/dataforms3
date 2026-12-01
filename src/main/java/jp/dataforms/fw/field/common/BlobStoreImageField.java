@@ -7,6 +7,7 @@ import jp.dataforms.fw.dao.sqlgen.pgsql.PgsqlSqlGenerator;
 /**
  * BLOB保存画像ファイルフィールドクラス。
  *
+ * @deprecated jp.dataforms.fw.field.upload.UploadFieldに移行してください。
  */
 public class BlobStoreImageField extends ImageField implements SqlBlob {
 	/**

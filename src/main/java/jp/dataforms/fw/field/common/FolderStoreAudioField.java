@@ -4,6 +4,7 @@ import jp.dataforms.fw.dao.sqldatatype.SqlVarchar;
 
 /**
  * フォルダ保存動画ファイルフィールドクラス。
+ * @deprecated jp.dataforms.fw.field.upload.UploadFieldに移行してください。
  */
 public class FolderStoreAudioField extends AudioField implements SqlVarchar {
 	/**

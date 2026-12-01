@@ -7,6 +7,7 @@ import jp.dataforms.fw.dao.sqlgen.pgsql.PgsqlSqlGenerator;
 /**
  * BLOB保存動画ファイルフィールドクラス。
  *
+ * @deprecated jp.dataforms.fw.field.upload.UploadFieldに移行してください。
  */
 public class BlobStoreVideoField extends VideoField implements SqlBlob {
 	/**
