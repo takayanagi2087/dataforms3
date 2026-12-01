@@ -1,11 +1,8 @@
 /**
  * @fileOverview {@link EnumTypeSingleSelectField}クラスを記述したファイルです。
  */
-
 'use strict';
-
 import { SingleSelectField } from './SingleSelectField.js';
-
 /**
  * @class EnumTypeSingleSelectField
  *
@@ -16,5 +13,16 @@ import { SingleSelectField } from './SingleSelectField.js';
  * @extends SingleSelectField
  */
 export class EnumTypeSingleSelectField extends SingleSelectField {
-
+    /**
+     * コンストラクタ。
+     */
+    constructor() {
+        super();
+    }
+    /**
+     * HTMLエレメントとの対応付けを行います。
+     */
+    attach() {
+        super.attach();
+    }
 }

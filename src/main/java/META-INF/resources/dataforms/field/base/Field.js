@@ -238,7 +238,19 @@ export class Field extends WebComponent {
      * @param value 値.
      */
     setInputValue(comp, value) {
-        comp.val(value);
+        if (value === null || value === undefined) {
+            // undefined をそのまま渡すと getter になってしまうのを防ぐため空文字にする
+            comp.val("");
+            return;
+        }
+        if (typeof value === "string" || typeof value === "number") {
+            // string と number なら as any なしで安全に渡せる！
+            comp.val(value);
+        }
+        else {
+            // 数値、文字列以外はそれぞれの型のフィールでで対応。
+            comp.val("");
+        }
     }
     /**
      * SPAN等の表示用タグへ値を設定します。
@@ -284,6 +296,9 @@ export class Field extends WebComponent {
                 return comp.text();
             }
         }
+        else {
+            return null;
+        }
     }
     /**
      * フィールドの検証を行ないます。
@@ -302,21 +317,6 @@ export class Field extends WebComponent {
                     return new ValidationError(this.id, msg);
                 }
             }
-        }
-        return null;
-    }
-    /**
-     * 指定されたバリデータを呼び出します。
-     * Fieldに登録されていないバリデータを呼び出すときに使用します。
-     * @param v 呼び出すバリデータ。
-     * @returns 検証結果。正常な場合null。
-     */
-    performValidator(v) {
-        const val = this.getParentForm().getFieldValue(this.id);
-        this.value = val;
-        if (v.validate(val) === false) {
-            const msg = v.getMessage(this.label);
-            return new ValidationError(this.id, msg);
         }
         return null;
     }

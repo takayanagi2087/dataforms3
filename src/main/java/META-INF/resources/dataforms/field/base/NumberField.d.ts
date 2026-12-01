@@ -10,7 +10,7 @@ import { Field } from './Field.js';
  * </pre>
  * @extends Field
  */
-export declare class NumberField extends Field {
+export declare class NumberField extends Field<number | null, number | string | null> {
     precision: number;
     scale: number;
     commaFormat: boolean;
@@ -34,10 +34,6 @@ export declare class NumberField extends Field {
      */
     delComma(v: string): string;
     /**
-     * 数値フィールドの初期化を行います。
-     *
-     */
-    /**
      * 小数点以下の桁数を調節します。
      * @param v 値。
      * @return 小数点以下の桁数を調整した文字列。
@@ -47,7 +43,7 @@ export declare class NumberField extends Field {
      * 値を設定します。
      * @param value 設定値。
      */
-    setValue(value: string): void;
+    setValue(value: number | string | null): void;
     /**
      * 値を取得します。
      * @return 値。

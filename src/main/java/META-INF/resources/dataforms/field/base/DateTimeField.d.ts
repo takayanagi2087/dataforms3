@@ -11,7 +11,7 @@ import { Field } from './Field.js';
  * </pre>
  * @extends Field
  */
-export declare class DateTimeField extends Field {
+export declare class DateTimeField extends Field<Date | null, Date | string | null> {
     protected displayFormat: string;
     protected editFormat: string;
     /**
@@ -41,9 +41,9 @@ export declare class DateTimeField extends Field {
     callOnCalc(f: JQuery): void;
     /**
      * 値を設定します。
-     * @param date 値。
+     * @param date Date型または日付形式の文字列。
      */
-    setValue(date: unknown): void;
+    setValue(date: Date | string | null): void;
     /**
      * 値を取得します。
      * @returns 値(日付形式)。

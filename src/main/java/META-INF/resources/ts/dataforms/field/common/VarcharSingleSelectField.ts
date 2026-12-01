@@ -1,0 +1,28 @@
+/**
+ * @fileOverview {@link VarcharSingleSelectField}クラスを記述したファイルです。
+ */
+
+'use strict';
+
+import { SingleSelectField } from './SingleSelectField.js';
+
+/**
+ * @class VarcharSingleSelectField
+ *
+ * @extends SingleSelectField
+ */
+export class VarcharSingleSelectField extends SingleSelectField {
+	/**
+	 * コンストラクタ。
+	 */
+	public constructor() {
+		super();
+	}
+	/**
+	 * HTMLエレメントとの対応付けを行います。
+	 */
+	public attach() {
+		super.attach();
+	}
+}
+

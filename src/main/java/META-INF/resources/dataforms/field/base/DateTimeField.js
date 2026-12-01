@@ -74,7 +74,7 @@ export class DateTimeField extends Field {
     }
     /**
      * 値を設定します。
-     * @param date 値。
+     * @param date Date型または日付形式の文字列。
      */
     setValue(date) {
         if (date instanceof Date) {

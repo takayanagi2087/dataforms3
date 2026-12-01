@@ -11,7 +11,7 @@ import { WebComponent } from '../../controller/WebComponent.js';
  * </pre>
  * @extends WebComponent
  */
-export declare class Field extends WebComponent {
+export declare class Field<GET_TYPE = unknown, SET_TYPE = unknown> extends WebComponent {
     #private;
     label: string | null;
     relationDataAcquisition: boolean;
@@ -22,7 +22,7 @@ export declare class Field extends WebComponent {
     ajaxParameter: string;
     validatorList: any[];
     validators: any[];
-    value: unknown;
+    value: GET_TYPE;
     parent: any;
     id: string;
     realId: string;
@@ -103,12 +103,12 @@ export declare class Field extends WebComponent {
      * 値を設定します。
      * @param value 設定値。
      */
-    setValue(value: unknown): void;
+    setValue(value: SET_TYPE): void;
     /**
      * 値を取得します。
      * @return 値。
      */
-    getValue(): unknown;
+    getValue(): GET_TYPE;
     /**
      * フィールドの検証を行ないます。
      * 各フィールドのバリデータを呼び出します。
@@ -116,13 +116,6 @@ export declare class Field extends WebComponent {
      * @returns 検証結果。問題が発生しなければnullを返します。
      */
     validate(): ValidationError | null;
-    /**
-     * 指定されたバリデータを呼び出します。
-     * Fieldに登録されていないバリデータを呼び出すときに使用します。
-     * @param v 呼び出すバリデータ。
-     * @returns 検証結果。正常な場合null。
-     */
-    private performValidator;
     /**
      * データ確認用のspanタグを作成します。
      * checkbox,raido,select等のフィールドをロックした場合、元々のコントロールを隠し

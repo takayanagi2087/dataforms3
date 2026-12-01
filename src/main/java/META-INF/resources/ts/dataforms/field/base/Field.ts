@@ -19,7 +19,7 @@ import { HtmlTable } from '../../htmltable/HtmlTable.js';
  * </pre>
  * @extends WebComponent
  */
-export class Field extends WebComponent {
+export class Field<GET_TYPE = unknown, SET_TYPE = unknown> extends WebComponent {
 	
 
 	// IME入力フラグ
@@ -34,7 +34,7 @@ export class Field extends WebComponent {
 	declare ajaxParameter: string;
 	declare validatorList: any[];
 	declare validators: any[];
-	declare value: unknown;
+	declare value: GET_TYPE;
 	declare parent: any;
 	declare id: string;
 	declare realId: string;
@@ -45,7 +45,7 @@ export class Field extends WebComponent {
 	/**
 	 * コンストラクタ。
 	 */
-	constructor() {
+	public constructor() {
 		super();
 		this.currentSortOrder = null;
 		this.sortOrder = null;
@@ -266,7 +266,18 @@ export class Field extends WebComponent {
 	 * @param value 値.
 	 */
 	public setInputValue(comp: JQuery, value: unknown): void {
-		comp.val(value as any);
+		if (value === null || value === undefined) {
+			// undefined をそのまま渡すと getter になってしまうのを防ぐため空文字にする
+			comp.val("");
+			return;
+		}
+		if (typeof value === "string" || typeof value === "number") {
+			// string と number なら as any なしで安全に渡せる！
+			comp.val(value);
+		} else {
+			// 数値、文字列以外はそれぞれの型のフィールでで対応。
+			comp.val("");
+		}
 	}
 
 	/**
@@ -286,7 +297,7 @@ export class Field extends WebComponent {
 	 * 値を設定します。
 	 * @param value 設定値。
 	 */
-	public setValue(value: unknown): void {
+	public setValue(value: SET_TYPE): void {
 		const comp = this.get();
 		if (comp != null) {
 			const tag = comp.prop('tagName');
@@ -302,15 +313,17 @@ export class Field extends WebComponent {
 	 * 値を取得します。
 	 * @return 値。
 	 */
-	public getValue(): unknown {
+	public getValue(): GET_TYPE {
 		const comp = this.get();
 		if (comp != null) {
 			const tag = comp.prop('tagName');
 			if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
-				return comp.val();
+				return comp.val() as GET_TYPE;
 			} else {
-				return comp.text();
+				return comp.text() as GET_TYPE;
 			}
+		} else {
+			return null  as GET_TYPE;
 		}
 	}
 
@@ -322,7 +335,7 @@ export class Field extends WebComponent {
 	 */
 	public validate(): ValidationError | null {
 		const val = this.get()!.val();
-		this.value = val;
+		this.value = val as GET_TYPE;
 		if (this.validators != null) {
 			for (let i = 0; i < this.validators.length; i++) {
 				const v = this.validators[i];
@@ -331,22 +344,6 @@ export class Field extends WebComponent {
 					return new ValidationError(this.id, msg);
 				}
 			}
-		}
-		return null;
-	}
-
-	/**
-	 * 指定されたバリデータを呼び出します。
-	 * Fieldに登録されていないバリデータを呼び出すときに使用します。
-	 * @param v 呼び出すバリデータ。
-	 * @returns 検証結果。正常な場合null。
-	 */
-	private performValidator(v: any): ValidationError | null {
-		const val = this.getParentForm().getFieldValue(this.id);
-		this.value = val;
-		if (v.validate(val) === false) {
-			const msg = v.getMessage(this.label);
-			return new ValidationError(this.id, msg);
 		}
 		return null;
 	}

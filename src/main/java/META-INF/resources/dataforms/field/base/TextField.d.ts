@@ -10,11 +10,11 @@ import { Field } from './Field.js';
  * </pre>
  * @extends Field
  */
-export declare class TextField extends Field {
+export declare class TextField extends Field<string | null, string | null> {
     /**
      * 値を設定します。
      * @param value 設定値。
      */
-    setValue(value: string): void;
+    setValue(value: string | null): void;
 }
 //# sourceMappingURL=TextField.d.ts.map

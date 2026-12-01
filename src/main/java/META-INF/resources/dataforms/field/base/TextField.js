@@ -17,7 +17,12 @@ export class TextField extends Field {
      * @param value 設定値。
      */
     setValue(value) {
-        const ut = this.safeUnescape(value);
-        super.setValue(ut);
+        if (value == null) {
+            super.setValue("");
+        }
+        else {
+            const ut = this.safeUnescape(value);
+            super.setValue(ut);
+        }
     }
 }

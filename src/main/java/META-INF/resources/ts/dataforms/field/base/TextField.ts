@@ -14,13 +14,17 @@ import { Field } from './Field.js';
  * </pre>
  * @extends Field
  */
-export class TextField extends Field {
+export class TextField extends Field<string | null, string | null> {
 	/**
 	 * 値を設定します。
 	 * @param value 設定値。
 	 */
-	setValue(value: string): void {
-		const ut = this.safeUnescape(value);
-		super.setValue(ut);
+	setValue(value: string | null): void {
+		if (value == null) {
+			super.setValue("");
+		} else {
+			const ut = this.safeUnescape(value);
+			super.setValue(ut);
+		}
 	}
 }

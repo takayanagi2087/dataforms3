@@ -15,7 +15,7 @@ import { Field } from './Field.js';
  * </pre>
  * @extends Field
  */
-export class DateTimeField extends Field {
+export class DateTimeField extends Field<Date | null, Date | string | null> {
 	protected displayFormat: string;
 	protected editFormat: string;
 
@@ -83,9 +83,9 @@ export class DateTimeField extends Field {
 
 	/**
 	 * 値を設定します。
-	 * @param date 値。
+	 * @param date Date型または日付形式の文字列。
 	 */
-	setValue(date: unknown): void {
+	setValue(date: Date | string | null): void {
 		if (date instanceof Date) {
 			const fmt = new SimpleDateFormat(this.displayFormat);
 			super.setValue(fmt.format(date));

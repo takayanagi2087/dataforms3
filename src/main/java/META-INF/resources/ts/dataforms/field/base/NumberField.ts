@@ -16,8 +16,7 @@ import { Field } from './Field.js';
  * </pre>
  * @extends Field
  */
-export class NumberField extends Field {
-	
+export class NumberField extends Field<number | null, number | string | null> {
 	declare precision: number;
 	declare scale: number;
 	declare commaFormat: boolean;
@@ -75,15 +74,6 @@ export class NumberField extends Field {
 	}
 
 	/**
-	 * 数値フィールドの初期化を行います。
-	 *
-	 */
-/*	init(): void {
-		super.init(this);
-	}
-*/
-
-	/**
 	 * 小数点以下の桁数を調節します。
 	 * @param v 値。
 	 * @return 小数点以下の桁数を調整した文字列。
@@ -121,13 +111,22 @@ export class NumberField extends Field {
 	 * 値を設定します。
 	 * @param value 設定値。
 	 */
-	setValue(value: string): void {
-		let v: string | null = value;
-		v = this.adjustScale(v);
-		if (this.commaFormat && v != null) {
-			v = this.addComma(v);
+	setValue(value: number | string | null): void {
+		if (value == null) {
+			super.setValue("");
+		} else {
+			let v: string = "";
+			if (typeof value === "number") {
+				v = String(value);
+			} else {
+				v = value;
+			}
+			v = this.adjustScale(v);
+			if (this.commaFormat && v != null) {
+				v = this.addComma(v);
+			}
+			super.setValue(v);
 		}
-		super.setValue(v);
 	}
 
 	/**
@@ -135,7 +134,7 @@ export class NumberField extends Field {
 	 * @return 値。
 	 */
 	getValue(): number | null {
-		const ret = super.getValue();
+		const ret = this.get()!.val();
 		const r = parseFloat(this.delComma(String(ret)));
 		if (isNaN(r)) {
 			return null;

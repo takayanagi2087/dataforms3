@@ -11,6 +11,7 @@ interface Page {
 	unlock(): void;
 	alert?(title: unknown, message: string): void | Promise<void>;
 	reportError(e: Exception): void;
+	getComponent(id: string): WebComponent;
 }
 
 interface Logger {
@@ -18,6 +19,7 @@ interface Logger {
 	info(message: string, ...values: unknown[]): void;
 	warn(message: string, ...values: unknown[]): void;
 	error(message: string, ...values: unknown[]): void;
+	dir(obj: any): void;
 }
 
 
@@ -29,6 +31,14 @@ declare global {
 	}
 	const currentPage: Page;
 	const logger: Logger;
+	
+	type FileFieldValue = {
+		fileName: string;
+		size: string | number;
+		downloadParameter: string;
+	};
+
+
 }
 
 

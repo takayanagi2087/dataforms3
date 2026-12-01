@@ -64,14 +64,6 @@ export class NumberField extends Field {
         return NumberUtil.delComma(v);
     }
     /**
-     * 数値フィールドの初期化を行います。
-     *
-     */
-    /*	init(): void {
-            super.init(this);
-        }
-    */
-    /**
      * 小数点以下の桁数を調節します。
      * @param v 値。
      * @return 小数点以下の桁数を調整した文字列。
@@ -110,19 +102,30 @@ export class NumberField extends Field {
      * @param value 設定値。
      */
     setValue(value) {
-        let v = value;
-        v = this.adjustScale(v);
-        if (this.commaFormat && v != null) {
-            v = this.addComma(v);
+        if (value == null) {
+            super.setValue("");
         }
-        super.setValue(v);
+        else {
+            let v = "";
+            if (typeof value === "number") {
+                v = String(value);
+            }
+            else {
+                v = value;
+            }
+            v = this.adjustScale(v);
+            if (this.commaFormat && v != null) {
+                v = this.addComma(v);
+            }
+            super.setValue(v);
+        }
     }
     /**
      * 値を取得します。
      * @return 値。
      */
     getValue() {
-        const ret = super.getValue();
+        const ret = this.get().val();
         const r = parseFloat(this.delComma(String(ret)));
         if (isNaN(r)) {
             return null;
