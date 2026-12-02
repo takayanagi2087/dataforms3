@@ -45,6 +45,9 @@ import jp.dataforms.fw.util.FileUtil;
 import jp.dataforms.fw.util.JsonUtil;
 import jp.dataforms.fw.util.NumberUtil;
 import jp.dataforms.fw.util.StringUtil;
+import jp.dataforms.fw.validator.FieldValidator;
+import jp.dataforms.fw.validator.RequiredValidator;
+import jp.dataforms.fw.validator.ValidationError;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -783,4 +786,25 @@ public class UploadField extends Field<UploadFile> implements SqlBlob {
 		return ret;
 	}
 
+	
+	@Override
+	/**
+	 * フィールド単位のバリデーションを行います。
+	 * @param value 確認する値。
+	 * @return 確認結果。
+	 * @throws Exception 例外。
+	 */
+	public ValidationError validate(final Object value) throws Exception {
+		ValidationError ret = null;
+		for (FieldValidator v : this.getValidatorList()) {
+			if (v instanceof RequiredValidator) {
+				continue;
+			}
+			if (!v.validate(value)) {
+				ret = new ValidationError(this.getId(), v.getMessage());
+				break;
+			}
+		}
+		return ret;
+	}
 }

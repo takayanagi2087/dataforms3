@@ -709,7 +709,7 @@ export class UploadField extends Field<UploadFile | null, UploadFile | null> {
 			const linkid = this.id + '_link';
 			const fnlink = this.parent.get(linkid);
 			const filename = fnlink.attr('data-value');
-			if (filename != null) {
+			if (filename != null && filename.length > 0) {
 				const size = fnlink.attr('data-size');
 				const downloadParameter = fnlink.attr('data-dlparam');
 				ret = {
@@ -740,7 +740,7 @@ export class UploadField extends Field<UploadFile | null, UploadFile | null> {
 			for (let i = 0; i < this.validators.length; i++) {
 				const v = this.validators[i];
 				if (v.validate(val) == false) {
-					const msg = v.getMessage(this.label);
+					const msg = v.getMessage(this.label ?? '');
 					return new ValidationError(this.id, msg);
 				}
 			}

@@ -2,11 +2,21 @@ package jp.dataforms.fw.validator;
 
 import java.util.Map;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
+import jakarta.servlet.http.Part;
+
 /**
  * ファイルサイズバリデータ。
  *
  */
 public class FileSizeValidator extends FieldValidator {
+	
+	/**
+	 * Logger。
+	 */
+	private static Logger logger = LogManager.getLogger(FileSizeValidator.class);
 
 	/**
 	 * 最大ファイルサイズ。
@@ -57,6 +67,13 @@ public class FileSizeValidator extends FieldValidator {
 	 */
 	@Override
 	public boolean validate(final Object value) throws Exception {
+		if (value instanceof Part) {
+			// ファイルをPOSTされたときのみファイルサイズをチェックするようにする。
+			Part p = (Part) value;
+			if (p.getSize() > this.maxFileSize) {
+				return false;
+			}
+		}
 		return true;
 	}
 
