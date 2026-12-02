@@ -5,7 +5,6 @@ import { ValidationError } from '../validator/ValidationError.js';
 import { WebComponent } from './WebComponent.js';
 import { HtmlTable } from '../htmltable/HtmlTable.js';
 import { Field } from '../field/base/Field.js';
-type FormData = Record<string, unknown>;
 type ContextMenuInstance = {
     init(): Promise<void> | void;
 };
@@ -39,7 +38,7 @@ export declare class Form extends WebComponent {
     fields: Field[];
     htmlTables: HtmlTable[];
     contextMenus: ContextMenuInstance[];
-    formData: FormData;
+    formData: Record<string, unknown>;
     fieldList: unknown[];
     htmlTableList: unknown[];
     contextMenuList: unknown[];
@@ -75,12 +74,12 @@ export declare class Form extends WebComponent {
      * フォームデータを設定します。
      * @param formData フォームデータ。
      */
-    setFormData(formData: FormData): void;
+    setFormData(formData: Record<string, unknown>): void;
     /**
      * フォームデータを設定します。
      * @return フォームデータ。
      */
-    getFormData(): FormData;
+    getFormData(): Record<string, unknown>;
     /**
      * フォームのフィールドに対して、値を設定します。
      * @param fid フィールドID。

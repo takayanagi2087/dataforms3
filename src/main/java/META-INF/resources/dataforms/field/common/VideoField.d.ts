@@ -5,7 +5,7 @@ import { StreamingField } from './StreamingField.js';
 /**
  * @class VideoField
  * 動画ファイルアップロードフィールドクラス。
- * @extends FileField
+ * @extends StreamingField
  * @deprecated UploadFieldに移行してください。
  */
 export declare class VideoField extends StreamingField {

@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+import org.apache.commons.text.StringEscapeUtils;
+
 import jp.dataforms.fw.dao.Entity;
 import jp.dataforms.fw.field.base.Field;
 
@@ -137,6 +139,14 @@ public abstract class SelectField<TYPE> extends Field<TYPE> {
 	 * @return 設定したフィールド。
 	 */
 	public SelectField<TYPE> setOptionList(final List<Map<String, Object>> optionList) {
+		List<Map<String, Object>> olist = new ArrayList<Map<String, Object>>();
+		for (Map<String, Object> m: optionList) {
+			OptionEntity e = new OptionEntity(m);
+			e.setValue(StringEscapeUtils.escapeHtml4(e.getValue().toString()));
+			e.setName(StringEscapeUtils.escapeHtml4(e.getName()));
+			olist.add(e.getMap());
+		}
+		
 		this.optionList = optionList;
 		return this;
 	}

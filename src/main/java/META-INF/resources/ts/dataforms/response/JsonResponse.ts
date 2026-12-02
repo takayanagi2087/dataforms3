@@ -32,4 +32,16 @@ export class JsonResponse {
 	public static get APPLICATION_EXCEPTION(): number {
 		return 2;
 	}
+	
+	public status: number | null;
+	public result: any;
+	
+	/**
+	 * コンストラクタ。
+	 */
+	public constructor() {
+		this.status = null;
+		this.result = null;
+	}
+
 }

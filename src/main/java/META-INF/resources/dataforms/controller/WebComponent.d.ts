@@ -225,7 +225,7 @@ export declare class WebComponent {
      * ブラウザの言語コードを取得します。
      * @returns ブラウザの言語コード。
      */
-    getLanguage(): string | undefined;
+    getLanguage(): string;
     /**
      * イベントが発生した要素のIDをWebComponentに設定します。
      * 編集中のテーブルのWebComponentはWebComponentのIDがずれることがあるので、

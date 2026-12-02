@@ -11,8 +11,12 @@ import { HtmlTable } from './HtmlTable.js';
  * @extends HtmlTable
  */
 export declare class PageScrollHtmlTable extends HtmlTable {
-    sortOrder: string;
     additionalHtmlText: string;
+    sortOrder: string;
+    /**
+     * コンストラクタ。
+     */
+    constructor();
     /**
      * エレメントとの対応付け.
      */

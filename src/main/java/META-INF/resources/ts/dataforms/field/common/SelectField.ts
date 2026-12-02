@@ -114,7 +114,7 @@ export class SelectField<GET_TYPE, SET_TYPE> extends Field<GET_TYPE, SET_TYPE> {
 				const ov = opt.value == null ? '' : opt.value.toString();
 				const v = value.toString();
 				if (ov === v) {
-					comp.text(opt.name);
+					comp.text(this.safeUnescape(opt.name));
 					break;
 				}
 			}

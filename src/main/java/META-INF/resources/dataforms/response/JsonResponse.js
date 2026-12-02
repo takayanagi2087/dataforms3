@@ -28,4 +28,13 @@ export class JsonResponse {
     static get APPLICATION_EXCEPTION() {
         return 2;
     }
+    status;
+    result;
+    /**
+     * コンストラクタ。
+     */
+    constructor() {
+        this.status = null;
+        this.result = null;
+    }
 }

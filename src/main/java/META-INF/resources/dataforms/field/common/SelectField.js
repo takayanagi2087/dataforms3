@@ -100,7 +100,7 @@ export class SelectField extends Field {
                 const ov = opt.value == null ? '' : opt.value.toString();
                 const v = value.toString();
                 if (ov === v) {
-                    comp.text(opt.name);
+                    comp.text(this.safeUnescape(opt.name));
                     break;
                 }
             }

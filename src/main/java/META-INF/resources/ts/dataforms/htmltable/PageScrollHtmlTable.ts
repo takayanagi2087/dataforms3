@@ -28,8 +28,17 @@ type SortableField = {
  * @extends HtmlTable
  */
 export class PageScrollHtmlTable extends HtmlTable {
-	declare sortOrder: string;
 	declare additionalHtmlText: string;
+	public sortOrder: string;
+
+	
+	/**
+	 * コンストラクタ。
+	 */
+	public constructor() {
+		super();
+		this.sortOrder = '';
+	}
 
 	/**
 	 * エレメントとの対応付け.

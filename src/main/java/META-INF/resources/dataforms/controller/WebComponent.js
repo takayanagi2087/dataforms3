@@ -540,7 +540,8 @@ export class WebComponent {
     getLanguage() {
         return window.navigator.userLanguage
             || window.navigator.language
-            || window.navigator.browserLanguage;
+            || window.navigator.browserLanguage
+            || '';
     }
     /**
      * イベントが発生した要素のIDをWebComponentに設定します。

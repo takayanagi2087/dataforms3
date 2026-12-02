@@ -21,5 +21,11 @@ export declare class JsonResponse {
      * @constant JsonResponse.APPLICATION_EXCEPTION
      */
     static get APPLICATION_EXCEPTION(): number;
+    status: number | null;
+    result: any;
+    /**
+     * コンストラクタ。
+     */
+    constructor();
 }
 //# sourceMappingURL=JsonResponse.d.ts.map

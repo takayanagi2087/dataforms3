@@ -9,7 +9,7 @@ import { WebComponent } from './WebComponent.js';
 import { HtmlTable } from '../htmltable/HtmlTable.js';
 import { Field } from '../field/base/Field.js';
 
-type FormData = Record<string, unknown>;
+// type FormData = Record<string, unknown>;
 
 type DataForms = WebComponent & {
 	resetErrorStatus(): void;
@@ -57,7 +57,7 @@ export class Form extends WebComponent {
 	fields: Field[];
 	htmlTables: HtmlTable[];
 	contextMenus: ContextMenuInstance[];
-	formData: FormData;
+	formData: Record<string, unknown>;
 
 	declare fieldList: unknown[];
 	declare htmlTableList: unknown[];
@@ -145,7 +145,7 @@ export class Form extends WebComponent {
 	 * フォームデータを設定します。
 	 * @param formData フォームデータ。
 	 */
-	public setFormData(formData: FormData): void {
+	public setFormData(formData: Record<string, unknown>): void {
 		this.formData = formData;
 		for (let i = 0; i < this.htmlTables.length; i++) {
 			const tbl = this.htmlTables[i];
@@ -163,8 +163,8 @@ export class Form extends WebComponent {
 	 * フォームデータを設定します。
 	 * @return フォームデータ。
 	 */
-	public getFormData(): FormData {
-		const ret: FormData = {};
+	public getFormData(): Record<string, unknown> {
+		const ret: Record<string, unknown> = {};
 		for (let i = 0; i < this.fields.length; i++) {
 			const field = this.fields[i];
 			ret[field.id] = field.getValue();
@@ -550,7 +550,7 @@ export class Form extends WebComponent {
 	 * フォーム中のデータをクリアします。
 	 */
 	public clearData(): void {
-		const data: FormData = {};
+		const data: Record<string, unknown> = {};
 		for (let i = 0; i < this.htmlTables.length; i++) {
 			const tbl = this.htmlTables[i];
 			data[tbl.id] = [];

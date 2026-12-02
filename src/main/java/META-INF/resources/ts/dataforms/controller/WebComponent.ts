@@ -676,10 +676,11 @@ export class WebComponent {
 	 * ブラウザの言語コードを取得します。
 	 * @returns ブラウザの言語コード。
 	 */
-	public getLanguage(): string | undefined {
+	public getLanguage(): string {
 		return window.navigator.userLanguage
 			|| window.navigator.language
-			|| window.navigator.browserLanguage;
+			|| window.navigator.browserLanguage 
+			|| '';
 	}
 
 	/**
