@@ -53,7 +53,7 @@ export declare class EditForm extends Form {
     /**
      * 更新モードの時にPKをロックします。
      */
-    lockPkFields(): void;
+    private lockPkFields;
     /**
      * 編集モードにします。
      * <pre>
@@ -119,7 +119,7 @@ export declare class EditForm extends Form {
     /**
      * 保存や削除後の画面状態遷移を行います。
      */
-    changeStateForAfterUpdate(): void;
+    protected changeStateForAfterUpdate(): void;
     /**
      * 保存ボタンのイベント処理を行います。
      * <pre>

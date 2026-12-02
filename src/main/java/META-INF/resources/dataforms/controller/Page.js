@@ -85,7 +85,7 @@ export class Page extends DataForms {
         return 'opera';
     }
     /**
-     * 其の他ブラウザ。
+     * その他ブラウザ。
      */
     static get BROWSER_OTHER() {
         return 'other';

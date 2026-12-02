@@ -8,9 +8,10 @@ import { Dialog } from './Dialog.js';
  * @extends Dialog
  */
 export declare class ConfirmDialog extends Dialog {
-    message: string | null;
-    okFunc: (() => void) | null;
-    cancelFunc: (() => void) | null;
+    #private;
+    set message(v: string);
+    set okFunc(v: (() => void) | null);
+    set cancelFunc(v: (() => void) | null);
     /**
      * コンストラクタ。
      */

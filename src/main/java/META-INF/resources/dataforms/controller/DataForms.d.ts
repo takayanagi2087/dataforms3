@@ -50,7 +50,7 @@ export declare class DataForms extends WebComponent {
     /**
      * フォームが隠れた場合のイベントを登録します。
      */
-    setupFormHideEvent(): void;
+    protected setupFormHideEvent(): void;
     /**
      * エラー状態をリセットする。
      */
@@ -93,7 +93,7 @@ export declare class DataForms extends WebComponent {
      * @param title タイトル。
      * @param url タイトル。
      */
-    pushState(state: unknown, title: string, url: string): void;
+    protected pushState(state: unknown, title: string, url: string): void;
     /**
      * history.replaceStateを呼び出すためのメソッドです。
      * <pre>
@@ -103,7 +103,7 @@ export declare class DataForms extends WebComponent {
      * @param title タイトル。
      * @param url タイトル。
      */
-    replaceState(state: unknown, title: string, url: string): void;
+    protected replaceState(state: unknown, title: string, url: string): void;
     /**
      * 編集モードへの画面遷移履歴を登録します。
      */

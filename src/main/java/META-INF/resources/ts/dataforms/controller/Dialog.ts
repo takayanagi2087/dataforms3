@@ -4,9 +4,6 @@
 
 import { DataForms } from './DataForms.js';
 
-declare const logger: {
-	log: (...args: unknown[]) => void;
-};
 
 type DialogOptions = Record<string, unknown> & {
 	modal: boolean;
@@ -68,7 +65,7 @@ export class Dialog extends DataForms {
 	 * Dialogから派生したクラスかどうかを判定します。
 	 * @return Dialogから派生したクラスの場合true。
 	 */
-	isDialog(): boolean {
+	public isDialog(): boolean {
 		return true;
 	}
 
@@ -77,7 +74,7 @@ export class Dialog extends DataForms {
 	 * <pre>
 	 * </pre>
 	 */
-	init(): void {
+	public init(): void {
 		super.init();
 		let dlgdiv = $('body').find(this.convertSelector('#' + this.selectorEscape(this.id)));
 		if (dlgdiv.length == 0) {
@@ -104,7 +101,7 @@ export class Dialog extends DataForms {
 	 * #closeButtonのイベント処理を登録します。
 	 * </pre>
 	 */
-	attach(): void {
+	public attach(): void {
 		super.attach();
 		this.get('closeButton')!.on("click", () => {
 			this.close();
@@ -117,7 +114,7 @@ export class Dialog extends DataForms {
 	 * @param ev イベント情報。
 	 * @param ui オブジェクト。
 	 */
-	beforeClose(ev: JQuery.Event, ui: unknown): void {
+	protected beforeClose(ev: JQuery.Event, ui: unknown): void {
 		logger.log('ev=', ev);
 		logger.log('ui=', ui);
 	}
@@ -127,7 +124,7 @@ export class Dialog extends DataForms {
 	 * @param modal モーダル表示の場合true。
 	 * @param p 追加プロパティ。
 	 */
-	show(modal: boolean, p?: Record<string, unknown>): void {
+	public show(modal: boolean, p?: Record<string, unknown>): void {
 		this.toQueryMode();
 		const dlgdiv = $('body').find(
 			this.convertSelector('#' + this.selectorEscape(this.id))
@@ -155,7 +152,7 @@ export class Dialog extends DataForms {
 	 * モーダルダイアログ表示を行います。
 	 * @param p 追加プロパティ。
 	 */
-	showModal(p?: Record<string, unknown>): void {
+	public showModal(p?: Record<string, unknown>): void {
 		this.show(true, p);
 	}
 
@@ -163,14 +160,14 @@ export class Dialog extends DataForms {
 	 * モードレスダイアログ表示を行います。
 	 * @param p 追加プロパティ。
 	 */
-	showModeless(p?: Record<string, unknown>): void {
+	public showModeless(p?: Record<string, unknown>): void {
 		this.show(false, p);
 	}
 
 	/**
 	 * ダイアログを閉じます。
 	 */
-	close(): void {
+	public close(): void {
 		this.resetErrorStatus();
 		const dlgdiv = $('body').find(
 			this.convertSelector('#' + this.selectorEscape(this.id))

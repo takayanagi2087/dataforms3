@@ -64,7 +64,7 @@ export declare class Dialog extends DataForms {
      * @param ev イベント情報。
      * @param ui オブジェクト。
      */
-    beforeClose(ev: JQuery.Event, ui: unknown): void;
+    protected beforeClose(ev: JQuery.Event, ui: unknown): void;
     /**
      * ダイアログを表示します。
      * @param modal モーダル表示の場合true。

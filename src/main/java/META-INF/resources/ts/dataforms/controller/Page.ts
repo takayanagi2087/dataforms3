@@ -109,14 +109,14 @@ export class Page extends DataForms {
 	 * Microsoft EDGE。
 	 * dataforms3ではカラム固定テープはサポートされません。
 	 */
-	static get BROWSER_EDGE(): string {
+	public static get BROWSER_EDGE(): string {
 		return 'edge';
 	}
 
 	/**
 	 * Chromium EDGE。
 	 */
-	static get BROWSER_EDG(): string {
+	public static get BROWSER_EDG(): string {
 		return 'edg';
 	}
 
@@ -124,49 +124,49 @@ export class Page extends DataForms {
 	 *  Microsoft Internet Explorer。
 	 * dataforms3ではサポートされません。
 	 */
-	static get BROWSER_IE(): string {
+	public static get BROWSER_IE(): string {
 		return 'ie';
 	}
 
 	/**
 	 * Google chrome。
 	 */
-	static get BROWSER_CHOROME(): string {
+	public static get BROWSER_CHOROME(): string {
 		return 'chrome';
 	}
 
 	/**
 	 * Safari。
 	 */
-	static get BROWSER_SAFARI(): string {
+	public static get BROWSER_SAFARI(): string {
 		return 'safari';
 	}
 
 	/**
 	 * Firefox。
 	 */
-	static get BROWSER_FIREFOX(): string {
+	public static get BROWSER_FIREFOX(): string {
 		return 'firefox';
 	}
 
 	/**
 	 * Opera。
 	 */
-	static get BROWSER_OPERA(): string {
+	public static get BROWSER_OPERA(): string {
 		return 'opera';
 	}
 
 	/**
-	 * 其の他ブラウザ。
+	 * その他ブラウザ。
 	 */
-	static get BROWSER_OTHER(): string {
+	public static get BROWSER_OTHER(): string {
 		return 'other';
 	}
 
 	/**
 	 * コンストラクタ。
 	 */
-	constructor() {
+	public constructor() {
 		super();
 		this.id = 'mainDiv';
 	}
@@ -175,7 +175,7 @@ export class Page extends DataForms {
 	 * Pagegから派生したクラスかどうかを判定します。
 	 * @return Pageから派生したクラスの場合true。
 	 */
-	isPage(): boolean {
+	public isPage(): boolean {
 		return true;
 	}
 
@@ -187,7 +187,7 @@ export class Page extends DataForms {
 	 * 基本的にjavascriptのログ出力はloggerを使用してください。
 	 * </pre>
 	 */
-	configureLogger(): void {
+	protected configureLogger(): void {
 		const w = window as Window & { console?: Partial<Console> };
 		if (typeof w.console === 'undefined') {
 			w.console = {};
@@ -219,7 +219,7 @@ export class Page extends DataForms {
 	 * クライアントログレベルに応じて、loggerオブジェクトのメソッドを無効化します。
 	 * </pre>
 	 */
-	configureLogLevel(): void {
+	protected configureLogLevel(): void {
 		if (this.clientLogLevel == 'info' || this.clientLogLevel == 'warn' || this.clientLogLevel == 'error' || this.clientLogLevel == 'none') {
 			logger.log = function() {};
 		}
@@ -246,7 +246,7 @@ export class Page extends DataForms {
 	 * @param frameMainDiv フレームのmainDivのjQueryオブジェクト。
 	 * @param mainDiv ページのmainDivのjQueryオブジェクト。
 	 */
-	wrapFrame(frame: JQuery, frameMainDiv: JQuery, mainDiv: JQuery): void {
+	protected wrapFrame(frame: JQuery, frameMainDiv: JQuery, mainDiv: JQuery): void {
 		const p = mainDiv.parent();
 		let div = mainDiv;
 		frameMainDiv.prevAll().each((_, el) => {
@@ -275,7 +275,7 @@ export class Page extends DataForms {
 	 * Frame.htmlを取得し、その内容にしたがってページをレイアウトします。
 	 * </pre>
 	 */
-	layout(): void {
+	protected layout(): void {
 		// logger.log("this.frameBody=" + this.frameBody);
 		const frame = $('<div ' + this.getIdAttribute() + '="rootDiv">' + this.frameBody + '</div>');
 		this.wrapFrame(frame, frame.find(this.convertSelector('#mainDiv')), $(this.convertSelector('#mainDiv')));
@@ -304,7 +304,7 @@ export class Page extends DataForms {
 	 * ダイアログを初期化します。
 	 * @param dialogList ダイアログリスト.
 	 */
-	initDialog(dialogList: Record<string, any>): void {
+	protected initDialog(dialogList: Record<string, any>): void {
 		// ダイアログの初期化.
 		for (const key in dialogList) {
 			const dlgclass = dialogList[key];
@@ -317,7 +317,7 @@ export class Page extends DataForms {
 	/**
 	 * トップページに遷移します。
 	 */
-	toTopPage(): void {
+	public toTopPage(): void {
 		if (window.opener == null) {
 			window.location.href = this.contextPath + this.topPage + '.' + currentPage.pageExt;
 		} else {
@@ -329,7 +329,7 @@ export class Page extends DataForms {
 	 * ブラウザの戻るボタンでフォームの制御を行うかどうかを返します。
 	 * @returns Pageクラスではweb.xmlの設定値を返します。
 	 */
-	isBrowserBackEnabled(): boolean {
+	public isBrowserBackEnabled(): boolean {
 		if (this.browserBackButton == 'disabled') {
 			return false;
 		} else {
@@ -347,7 +347,7 @@ export class Page extends DataForms {
 	 * @param title タイトル。
 	 * @param url タイトル。
 	 */
-	pushState(state: unknown, title: string, url: string): void {
+	public pushState(state: unknown, title: string, url: string): void {
 		if (this.browserBackButton == 'enabled') {
 			logger.log('poshstate=' + state);
 			history.pushState(state, title, url);
@@ -364,7 +364,7 @@ export class Page extends DataForms {
 	 * @param title タイトル。
 	 * @param url タイトル。
 	 */
-	replaceState(state: unknown, title: string, url: string): void {
+	public replaceState(state: unknown, title: string, url: string): void {
 		if (this.browserBackButton == 'enabled') {
 			logger.log('replacestate=' + state);
 			history.replaceState(state, title, url);
@@ -378,7 +378,7 @@ export class Page extends DataForms {
 	 * </pre>
 	 * @param event イベント情報。
 	 */
-	onDisabledBackButton(event: JQuery.TriggeredEvent): void {
+	protected onDisabledBackButton(event: JQuery.TriggeredEvent): void {
 		history.pushState('disableBack', 'disableBack', location.href);
 		return;
 	}
@@ -387,7 +387,7 @@ export class Page extends DataForms {
 	 * 戻るボタンの処理。
 	 * @param event イベント。
 	 */
-	onBackButton(event: JQuery.TriggeredEvent): void {
+	protected onBackButton(event: JQuery.TriggeredEvent): void {
 		logger.log('popstate=' + (event.originalEvent as PopStateEvent).state);
 		if ((event.originalEvent as PopStateEvent).state) {
 			const editForm = this.getComponent('editForm') as any;
@@ -403,7 +403,7 @@ export class Page extends DataForms {
 	/**
 	 * ブラウザの戻るボタンの設定を行います。
 	 */
-	configureBrowserBackButton(): void {
+	protected configureBrowserBackButton(): void {
 		logger.log('browserBackButton=' + this.browserBackButton);
 		if (this.browserBackButton == 'disabled') {
 			history.pushState('disableBack', 'disableBack', location.href);
@@ -422,14 +422,14 @@ export class Page extends DataForms {
 	/**
 	 * メニュー非表示モードに設定します。
 	 */
-	hideMenu(): void {
+	public hideMenu(): void {
 		$('body').addClass('hideMenu');
 	}
 
 	/**
 	 * ページの初期化処理を行います。
 	 */
-	async init(): Promise<void> {
+	public async init(): Promise<void> {
 		try {
 			super.init();
 			this.configureLogger();
@@ -488,7 +488,7 @@ export class Page extends DataForms {
 	/**
 	 * エレメントとの対応付けを行います。
 	 */
-	attach(): void {
+	public attach(): void {
 		const thisPage = this;
 		super.attach();
 		$(this.convertSelector('#showMenuButton')).click(() => {
@@ -521,7 +521,7 @@ export class Page extends DataForms {
 	/**
 	 * ページが閉じたときのイベント処理。
 	 */
-	async onPageHide(): Promise<void> {
+	public async onPageHide(): Promise<void> {
 		const url = this.contextPath + '/dataforms/api/DeleteDownloadingApi.api';
 		navigator.sendBeacon(url, null);
 	}
@@ -531,7 +531,7 @@ export class Page extends DataForms {
 	 * @param cmp 親コンポーネント。
 	 * @param func コンポーネント判定関数。
 	 */
-	setRealIdToElement(cmp: any, func: (cmp: any) => boolean): void {
+	protected setRealIdToElement(cmp: any, func: (cmp: any) => boolean): void {
 		for (const key in cmp.componentMap) {
 			const ch = cmp.componentMap[key];
 			if (func(ch)) {
@@ -551,7 +551,7 @@ export class Page extends DataForms {
 	/**
 	 * id属性の設定漏れを解決します。
 	 */
-	resolveIdAttr(): void {
+	protected resolveIdAttr(): void {
 		this.setRealIdToElement(this, (cmp) => {
 			return cmp instanceof Form;
 		});
@@ -569,7 +569,7 @@ export class Page extends DataForms {
 	/**
 	 * リサイズ時の処理を行います。
 	 */
-	onResize(): void {
+	public onResize(): void {
 		if (($(window).width() as number) >= 1024) {
 			$(this.convertSelector('div.menuDiv')).css('display', '');
 		}
@@ -587,7 +587,7 @@ export class Page extends DataForms {
 	 * Ajax呼び出し前に呼び出され、画面をロックします。
 	 * </pre>
 	 */
-	lock(): void {
+	public lock(): void {
 		if ($('#lockLayer').length == 0) {
 			const html = '<div id="lockLayer" class="lockLayer" style="display:none;"></div>';
 			$('body').append(html);
@@ -610,7 +610,7 @@ export class Page extends DataForms {
 	 * Ajax呼び出しの応答受信後に呼び出され、画面をアンロックします。
 	 * </pre>
 	 */
-	unlock(): void {
+	public unlock(): void {
 		$('#lockLayer').css({ display: 'none' });
 	}
 
@@ -618,7 +618,7 @@ export class Page extends DataForms {
 	 * ページのロック状態を取得します。
 	 * @return ロックされている場合true。
 	 */
-	isLocked(): boolean {
+	public isLocked(): boolean {
 		return $('#lockLayer').is(':visible');
 	}
 
@@ -630,7 +630,7 @@ export class Page extends DataForms {
 	 * @param func OKボタンが押された際の処理。
 	 * @returns funcがnullだった場合、trueのPromiseを返します。
 	 */
-	async alert(title: string | null, msg: string, func?: (() => void) | null): Promise<unknown> {
+	public async alert(title: string | null, msg: string, func?: (() => void) | null): Promise<unknown> {
 		const dlg = this.getComponent('alertDialog') as any;
 		if (title == null) {
 			dlg.title = MessagesUtil.getMessage('message.systemname');
@@ -664,7 +664,7 @@ export class Page extends DataForms {
 	 * @param cancelFunc キャンセルボタンのダイアログ。
 	 * @returns okFunc,calselFuncの両方がnullだった場合、true/falseのPromiseを返します。
 	 */
-	async confirm(
+	public async confirm(
 		title: string | null,
 		msg: string,
 		okFunc?: (() => void) | null,
@@ -703,7 +703,7 @@ export class Page extends DataForms {
 	/**
 	 * ブラウザタイプを取得します。
 	 */
-	getBrowserType(): string {
+	public getBrowserType(): string {
 		const ua = window.navigator.userAgent.toLowerCase();
 		logger.log('ua=' + ua);
 		if (ua.indexOf('edge') >= 0) {
@@ -729,7 +729,7 @@ export class Page extends DataForms {
 	 * OSを取得します。
 	 * @return osの名称。
 	 */
-	getPlatform(): string | undefined {
+	public getPlatform(): string | undefined {
 		try {
 			// logger.log("navigator.userAgentData=", navigator.userAgentData);
 			return (navigator as any).userAgentData.platform.toLowerCase();
@@ -748,7 +748,7 @@ export class Page extends DataForms {
 	 * 例外の情報を出力します。
 	 * @param e 例外。
 	 */
-	printStackTrace(e: any): void {
+	public printStackTrace(e: any): void {
 		if (e.stack) {
 			logger.error(e.stack);
 		} else {
@@ -760,7 +760,7 @@ export class Page extends DataForms {
 	 * 例外の情報を出力します。
 	 * @param e 例外。
 	 */
-	async reportError(e: any): Promise<void> {
+	public async reportError(e: any): Promise<void> {
 		this.printStackTrace(e);
 		await this.alert(null, e.message);
 	}

@@ -25,11 +25,11 @@ interface ComponentClassInfo {
 	id: string;
 	jsClass: string;
 	[key: string]: unknown;
-}*/
 
 interface PageRuntime {
 	contextPath: string;
 }
+}*/
 
 
 declare global {

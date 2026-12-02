@@ -35,7 +35,7 @@ export class QueryForm extends Form {
 	 * #resetButton ... 「リセット」ボタンの処理.
 	 * </pre>
 	 */
-	attach(): void {
+	public attach(): void {
 		super.attach();
 		this.get('queryButton')!.on("click", () => {
 			void this.query();
@@ -54,7 +54,7 @@ export class QueryForm extends Form {
 	/**
 	 * 問合せを行います。
 	 */
-	async query(): Promise<void> {
+	public async query(): Promise<void> {
 		try {
 			if (this.validate()) {
 				const result = await this.submit('query') as JsonResponse | null;
@@ -83,7 +83,7 @@ export class QueryForm extends Form {
 	/**
 	 * 問い合わせ結果フォームに入力された検索条件を設定し、検索を行い結果を表示します。
 	 */
-	showQueryResultForm(): void {
+	public showQueryResultForm(): void {
 		if (this.parent != null) {
 			const resultForm = this.parent.componentMap['queryResultForm'] as QueryResultForm | null;
 			if (resultForm != null) {
@@ -98,7 +98,7 @@ export class QueryForm extends Form {
 	/**
 	 * 編集フォームに入力された検索条件を設定し、対象データを編集します。
 	 */
-	showEditForm(): void {
+	public showEditForm(): void {
 		if (this.parent != null) {
 			const editForm = this.parent.componentMap['editForm'] as EditForm | null;
 			if (editForm != null) {
@@ -114,7 +114,7 @@ export class QueryForm extends Form {
 	/**
 	 * 問合せ結果をエクスポートします。
 	 */
-	async exportData(): Promise<void> {
+	public async exportData(): Promise<void> {
 		try {
 			if (this.validate()) {
 				try {
@@ -145,7 +145,7 @@ export class QueryForm extends Form {
 	/**
 	 * QueryResultFormのソート順を取得します。
 	 */
-	getSortOrder(): unknown {
+	public getSortOrder(): unknown {
 		let ret: unknown = null;
 		const qrf = currentPage.getComponent('queryResultForm');
 		if (qrf != null) {

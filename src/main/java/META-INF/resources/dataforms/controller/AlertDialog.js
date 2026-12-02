@@ -11,18 +11,24 @@ export class AlertDialog extends Dialog {
     /**
      * メッセージ。
      */
-    message;
+    #message;
+    set message(msg) {
+        this.#message = msg;
+    }
     /**
      * OKボタン押下時の処理。
      */
-    okFunc;
+    #okFunc;
+    set okFunc(okFunc) {
+        this.#okFunc = okFunc;
+    }
     /**
      * コンストラクタ。
      */
     constructor() {
         super();
-        this.message = null;
-        this.okFunc = null;
+        this.#message = null;
+        this.#okFunc = null;
     }
     /**
      * HTMLエレメントとの対応付けを行います。
@@ -31,8 +37,8 @@ export class AlertDialog extends Dialog {
         super.attach();
         this.get('alertOkButton').on("click", () => {
             this.close();
-            if (this.okFunc != null) {
-                this.okFunc.call(this);
+            if (this.#okFunc != null) {
+                this.#okFunc.call(this);
             }
             return false;
         });
@@ -43,8 +49,8 @@ export class AlertDialog extends Dialog {
      * @param p 追加プロパティ。
      */
     show(modal, p) {
-        if (this.message != null) {
-            this.get('alertMessage').html(this.message);
+        if (this.#message != null) {
+            this.get('alertMessage').html(this.#message);
             super.show(modal, p);
         }
         else {

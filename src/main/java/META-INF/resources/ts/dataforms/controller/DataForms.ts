@@ -123,7 +123,7 @@ export class DataForms extends WebComponent {
 	/**
 	 * フォームが隠れた場合のイベントを登録します。
 	 */
-	setupFormHideEvent(): void {
+	protected setupFormHideEvent(): void {
 		const observer = new IntersectionObserver((entries) => {
 			entries.forEach((entry) => {
 				// 監視対象のフォームが非表示になったとき
@@ -150,7 +150,7 @@ export class DataForms extends WebComponent {
 	/**
 	 * エラー状態をリセットする。
 	 */
-	resetErrorStatus(): void {
+	public resetErrorStatus(): void {
 		const area = this.get('errorMessages');
 		area!.html('');
 		area!.hide();
@@ -172,7 +172,7 @@ export class DataForms extends WebComponent {
 	 * </pre>
 	 * @param form エラーの発生したフォーム。
 	 */
-	setErrorInfo(errors: ValidationError[], form: Form): void {
+	public setErrorInfo(errors: ValidationError[], form: Form): void {
 		const area = this.get('errorMessages');
 		this.resetErrorStatus();
 		area!.show();
@@ -197,7 +197,7 @@ export class DataForms extends WebComponent {
 	 * </pre>
 	 * @reutrns QueryFormが存在しない場合falseを返します。
 	 */
-	toQueryMode(): boolean {
+	public toQueryMode(): boolean {
 		const qf = this.get('queryForm');
 		const qrf = this.get('queryResultForm');
 		if (qf!.length > 0 || qrf!.length > 0) {
@@ -231,7 +231,7 @@ export class DataForms extends WebComponent {
 	 * </pre>
 	 * @reutrns EditFormが存在しない場合falseを返します。
 	 */
-	toEditMode(): boolean {
+	public toEditMode(): boolean {
 		const queryForm = this.getComponent('queryForm');
 		if (queryForm != null) {
 			const qf = this.get('queryForm');
@@ -253,7 +253,7 @@ export class DataForms extends WebComponent {
 	 * @param title タイトル。
 	 * @param url タイトル。
 	 */
-	pushState(state: unknown, title: string, url: string): void {
+	protected pushState(state: unknown, title: string, url: string): void {
 	}
 
 	/**
@@ -265,20 +265,20 @@ export class DataForms extends WebComponent {
 	 * @param title タイトル。
 	 * @param url タイトル。
 	 */
-	replaceState(state: unknown, title: string, url: string): void {
+	protected replaceState(state: unknown, title: string, url: string): void {
 	}
 
 	/**
 	 * 編集モードへの画面遷移履歴を登録します。
 	 */
-	pushEditModeStatus(): void {
+	public pushEditModeStatus(): void {
 		this.pushState('editMode', 'editMode', location.href);
 	}
 
 	/**
 	 * 確認モードへの画面遷移履歴を登録します。
 	 */
-	pushConfirmModeStatus(): void {
+	public pushConfirmModeStatus(): void {
 		this.pushState('confirmMode', 'confirmMode', location.href);
 	}
 
@@ -286,7 +286,7 @@ export class DataForms extends WebComponent {
 	 * ブラウザの戻るボタンでフォームの制御を行うかどうかを返します。
 	 * @returns DataFormsクラスでは常にfalseを返します。
 	 */
-	isBrowserBackEnabled(): boolean {
+	public isBrowserBackEnabled(): boolean {
 		return false;
 	}
 }

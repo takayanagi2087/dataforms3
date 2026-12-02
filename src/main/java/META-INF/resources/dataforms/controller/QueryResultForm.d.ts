@@ -83,7 +83,7 @@ export declare class QueryResultForm extends Form {
     /**
      * ページ関連情報を制御します。
      */
-    controlPager(): void;
+    protected controlPager(): void;
     get selectedIndex(): number | null;
     get selectedData(): Record<string, unknown> | null;
     /**
@@ -94,7 +94,7 @@ export declare class QueryResultForm extends Form {
      * @param comp イベントの発生したコンポーネント。
      * @return 基本的にtrueを返す。
      */
-    setSelectedKey(comp: JQuery): boolean;
+    protected setSelectedKey(comp: JQuery): boolean;
     /**
      * 選択データを設定します。
      * @param comp イベントの発生したコンポーネント。
@@ -123,7 +123,7 @@ export declare class QueryResultForm extends Form {
     /**
      * 問合せ結果にデフォルトイベント処理を設定します。
      */
-    setQueryResultEventHandler(): void;
+    protected setQueryResultEventHandler(): void;
     /**
      * 問い合わせ結果を表示します。
      * <pre>

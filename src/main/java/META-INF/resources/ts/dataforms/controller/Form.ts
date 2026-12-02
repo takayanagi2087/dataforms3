@@ -6,20 +6,13 @@
 
 import { ValidationError } from '../validator/ValidationError.js';
 import { WebComponent } from './WebComponent.js';
+import { DataForms } from './DataForms.js';
+import { EditForm } from './EditForm.js';
 import { HtmlTable } from '../htmltable/HtmlTable.js';
 import { Field } from '../field/base/Field.js';
 
 // type FormData = Record<string, unknown>;
 
-type DataForms = WebComponent & {
-	resetErrorStatus(): void;
-	setErrorInfo(errors: ValidationError[], form: Form):void;
-	toEditMode(): void;
-}
-
-type EditForm = Form & {
-	newData(): void;
-}
 
 type ContextMenuInstance = {
 	init(): Promise<void> | void;

@@ -5,7 +5,7 @@ import jp.dataforms.fw.field.common.ImageField;
 /**
  * 画像表示フォーム。
  * @author takayanagi
- *
+ * @deprecated 利用していないので非推奨。
  */
 public class ImageForm extends Form {
 	/**

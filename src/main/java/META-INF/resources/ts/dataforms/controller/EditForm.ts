@@ -27,8 +27,8 @@ export class EditForm extends Form {
 	declare pkFieldIdList: Array<string> | null;
 	
 	
-	mode: 'edit' | 'confirm';
-	saveMode: 'new' | 'update';
+	public mode: 'edit' | 'confirm';
+	public saveMode: 'new' | 'update';
 
 	/**
 	 * コンストラクタ。
@@ -89,7 +89,7 @@ export class EditForm extends Form {
 	 * 複数レコードの場合は全レコードの編集
 	 * </pre>
 	 */
-	initWithoutQuery(): void {
+	public initWithoutQuery(): void {
 		logger.log('initWithoutQuery');
 		if (this.pkFieldId != null) {
 			if (this.singleRecord) {
@@ -109,7 +109,7 @@ export class EditForm extends Form {
 	/**
 	 * 戻るボタンのイベント処理を行います。
 	 */
-	back(): void {
+	public back(): void {
 		if (this.mode == 'edit') {
 			this.clearData();
 			const dataforms = this.parent as DataForms;
@@ -124,7 +124,7 @@ export class EditForm extends Form {
 	/**
 	 * 更新モードの時にPKをロックします。
 	 */
-	lockPkFields(): void {
+	private lockPkFields(): void {
 		let lk = false;
 		if (this.saveMode == 'new') {
 			lk = false;
@@ -147,7 +147,7 @@ export class EditForm extends Form {
 	 * 各フィールドを編集可能状態にします。
 	 * </pre>
 	 */
-	toEditMode(): void {
+	public toEditMode(): void {
 		this.mode = 'edit';
 		this.lockFields(false);
 		const cb = this.get('confirmButton');
@@ -169,7 +169,7 @@ export class EditForm extends Form {
 	 * 各フィールドを編集不可状態にします。
 	 * </pre>
 	 */
-	toConfirmMode(): void {
+	public toConfirmMode(): void {
 		this.mode = 'confirm';
 		this.lockFields(true);
 		const cb = this.get('confirmButton');
@@ -191,7 +191,7 @@ export class EditForm extends Form {
 	 * ファイルアップロードフィールドはサーバーに送信されません。
 	 * </pre>
 	 */
-	async confirm(): Promise<void> {
+	public async confirm(): Promise<void> {
 		try {
 			if (this.validate()) {
 				this.get('saveMode')!.val(this.saveMode);
@@ -219,7 +219,7 @@ export class EditForm extends Form {
 	 * 各フィールドに取得データを設定し、編集モードにします。
 	 * </pre>
 	 */
-	async newData(): Promise<void> {
+	public async newData(): Promise<void> {
 		try {
 			const title = MessagesUtil.getMessage('message.editformtitle.new');
 			this.get('editFormTitle')!.text(title);
@@ -248,7 +248,7 @@ export class EditForm extends Form {
 	 * 各フィールドに取得データを設定し、編集モードにします。
 	 * </pre>
 	 */
-	async updateData(): Promise<void> {
+	public async updateData(): Promise<void> {
 		try {
 			const title = MessagesUtil.getMessage('message.editformtitle.update');
 			this.get('editFormTitle')!.text(title);
@@ -278,7 +278,7 @@ export class EditForm extends Form {
 	 * 各フィールドに取得データを設定し、編集モードにします。
 	 * </pre>
 	 */
-	async referData(): Promise<void> {
+	public async referData(): Promise<void> {
 		try {
 			const title = MessagesUtil.getMessage('message.editformtitle.refer');
 			this.get('editFormTitle')!.text(title);
@@ -308,7 +308,7 @@ export class EditForm extends Form {
 	 * 各フィールドに取得データを設定し、参照モードにします。
 	 * </pre>
 	 */
-	async viewData(): Promise<void> {
+	public async viewData(): Promise<void> {
 		try {
 			const title = MessagesUtil.getMessage('message.editformtitle.view');
 			this.get('editFormTitle')!.text(title);
@@ -341,7 +341,7 @@ export class EditForm extends Form {
 	 * </pre>
 	 * @param data フォームデータ.
 	 */
-	setFormData(data: Record<string, unknown>): void {
+	public setFormData(data: Record<string, unknown>): void {
 		super.setFormData(data);
 		if (this.saveMode == 'new') {
 			this.get('deleteButton')!.hide();
@@ -353,7 +353,7 @@ export class EditForm extends Form {
 	/**
 	 * 保存や削除後の画面状態遷移を行います。
 	 */
-	changeStateForAfterUpdate(): void {
+	protected changeStateForAfterUpdate(): void {
 		const form = this;
 		const queryForm = form.parent!.getComponent('queryForm');
 		const resultForm = form.parent!.getComponent('queryResultForm');
@@ -379,7 +379,7 @@ export class EditForm extends Form {
 	 * ファイルアップロードフィールドもサーバーに送信されます。
 	 * </pre>
 	 */
-	async save(): Promise<void> {
+	public async save(): Promise<void> {
 		try {
 			if (this.validate()) {
 				this.get('saveMode')!.val(this.saveMode);
@@ -410,7 +410,7 @@ export class EditForm extends Form {
 	 * 対応するEditFormのdeleteメソッドを呼び出し、保存処理を行います。
 	 * </pre>
 	 */
-	async del(): Promise<void> {
+	public async del(): Promise<void> {
 		try {
 			const systemName = MessagesUtil.getMessage('message.systemname');
 			const msg = MessagesUtil.getMessage('message.deleteconfirm');

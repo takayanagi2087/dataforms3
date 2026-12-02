@@ -10,36 +10,56 @@ import { Dialog } from './Dialog.js';
  * @extends Dialog
  */
 export class ConfirmDialog extends Dialog {
-	message: string | null;
-	okFunc: (() => void) | null;
-	cancelFunc: (() => void) | null;
+	/** 
+	 * メッセージプロパティ。 
+	 */
+	#message: string | null;
+	public set message(v: string) {
+		this.#message = v;
+	}
+	
+	/** 
+	 * OK関数。
+	 */
+	#okFunc: (() => void) | null;
+	public set okFunc(v: (() => void) | null) {
+		this.#okFunc = v;
+	}
+	
+	/**
+	 * Cancel関数。
+	 */
+	#cancelFunc: (() => void) | null;
+	public set cancelFunc(v: (() => void) | null) {
+		this.#cancelFunc = v;
+	}
 
 	/**
 	 * コンストラクタ。
 	 */
-	constructor() {
+	public constructor() {
 		super();
-		this.message = null;
-		this.okFunc = null;
-		this.cancelFunc = null;
+		this.#message = null;
+		this.#okFunc = null;
+		this.#cancelFunc = null;
 	}
 
 	/**
 	 * HTMLエレメントとの対応付けを行います。
 	 */
-	attach(): void {
+	public attach(): void {
 		super.attach();
 		this.get('confirmOkButton')!.on("click", () => {
 			this.close();
-			if (this.okFunc != null) {
-				this.okFunc.call(this);
+			if (this.#okFunc != null) {
+				this.#okFunc.call(this);
 			}
 			return false;
 		});
 		this.get('confirmCancelButton')!.on("click", () => {
 			this.close();
-			if (this.cancelFunc != null) {
-				this.cancelFunc.call(this);
+			if (this.#cancelFunc != null) {
+				this.#cancelFunc.call(this);
 			}
 			return false;
 		});
@@ -50,9 +70,9 @@ export class ConfirmDialog extends Dialog {
 	 * @param modal モーダル表示の場合true。
 	 * @param p 追加プロパティ。
 	 */
-	show(modal: boolean, p?: Record<string, unknown>): void {
-		if (this.message != null) {
-			this.get('confirmMessage')!.html(this.message);
+	public show(modal: boolean, p?: Record<string, unknown>): void {
+		if (this.#message != null) {
+			this.get('confirmMessage')!.html(this.#message);
 			super.show(modal, p);
 		} else {
 			logger.error("this.message is null.");

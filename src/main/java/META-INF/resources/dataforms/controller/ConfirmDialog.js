@@ -8,17 +8,35 @@ import { Dialog } from './Dialog.js';
  * @extends Dialog
  */
 export class ConfirmDialog extends Dialog {
-    message;
-    okFunc;
-    cancelFunc;
+    /**
+     * メッセージプロパティ。
+     */
+    #message;
+    set message(v) {
+        this.#message = v;
+    }
+    /**
+     * OK関数。
+     */
+    #okFunc;
+    set okFunc(v) {
+        this.#okFunc = v;
+    }
+    /**
+     * Cancel関数。
+     */
+    #cancelFunc;
+    set cancelFunc(v) {
+        this.#cancelFunc = v;
+    }
     /**
      * コンストラクタ。
      */
     constructor() {
         super();
-        this.message = null;
-        this.okFunc = null;
-        this.cancelFunc = null;
+        this.#message = null;
+        this.#okFunc = null;
+        this.#cancelFunc = null;
     }
     /**
      * HTMLエレメントとの対応付けを行います。
@@ -27,15 +45,15 @@ export class ConfirmDialog extends Dialog {
         super.attach();
         this.get('confirmOkButton').on("click", () => {
             this.close();
-            if (this.okFunc != null) {
-                this.okFunc.call(this);
+            if (this.#okFunc != null) {
+                this.#okFunc.call(this);
             }
             return false;
         });
         this.get('confirmCancelButton').on("click", () => {
             this.close();
-            if (this.cancelFunc != null) {
-                this.cancelFunc.call(this);
+            if (this.#cancelFunc != null) {
+                this.#cancelFunc.call(this);
             }
             return false;
         });
@@ -46,8 +64,8 @@ export class ConfirmDialog extends Dialog {
      * @param p 追加プロパティ。
      */
     show(modal, p) {
-        if (this.message != null) {
-            this.get('confirmMessage').html(this.message);
+        if (this.#message != null) {
+            this.get('confirmMessage').html(this.#message);
             super.show(modal, p);
         }
         else {

@@ -8,14 +8,9 @@ import { Dialog } from './Dialog.js';
  * @extends Dialog
  */
 export declare class AlertDialog extends Dialog {
-    /**
-     * メッセージ。
-     */
-    message: string | null;
-    /**
-     * OKボタン押下時の処理。
-     */
-    okFunc: (() => void) | null;
+    #private;
+    set message(msg: string);
+    set okFunc(okFunc: (() => void));
     /**
      * コンストラクタ。
      */

@@ -47,7 +47,7 @@ export class QueryResultForm extends Form {
 	 * #nextPageButton ... 次ページボタン。
 	 * </pre>
 	 */
-	attach(): void {
+	public attach(): void {
 		super.attach();
 		this.queryResult = null;
 		this.get('linesPerPage')!.on("change", () => {
@@ -83,7 +83,7 @@ export class QueryResultForm extends Form {
 	/**
 	 * 先頭ページに遷移します。
 	 */
-	topPage(): void {
+	public topPage(): void {
 		this.get('pageNo')!.val(0);
 		void this.changePage();
 	}
@@ -91,7 +91,7 @@ export class QueryResultForm extends Form {
 	/**
 	 * 末尾ページに遷移します。
 	 */
-	bottomPage(): void {
+	public bottomPage(): void {
 		const v = this.find('#pageNo>option:last').val();
 		if (typeof v === "string") {
 			const pno = v as string;
@@ -103,7 +103,7 @@ export class QueryResultForm extends Form {
 	/**
 	 * 前ページに遷移します。
 	 */
-	prevPage(): void {
+	public prevPage(): void {
 		const v = parseInt(String(this.get('pageNo')!.val()), 10);
 		let idx = v - 1;
 		if (idx < 0) {
@@ -116,7 +116,7 @@ export class QueryResultForm extends Form {
 	/**
 	 * 次ページに遷移します。
 	 */
-	nextPage(): void {
+	public nextPage(): void {
 		const max = parseInt(String(this.find('#pageNo>option:last').val()), 10);
 		const v = parseInt(String(this.get('pageNo')!.val()), 10);
 		let idx = v + 1;
@@ -130,7 +130,7 @@ export class QueryResultForm extends Form {
 	/**
 	 * ページの更新を行います。
 	 */
-	async changePage(): Promise<void> {
+	public async changePage(): Promise<void> {
 		try {
 			const lpp = this.get('linesPerPage');
 			let lines = '';
@@ -165,7 +165,7 @@ export class QueryResultForm extends Form {
 	/**
 	 * 選択データを更新します。
 	 */
-	updateData(): void {
+	public updateData(): void {
 //		const queryResultForm = this;
 		const editForm = this.parent!.getComponent('editForm') as EditForm | null;
 		if (editForm != null) {
@@ -181,7 +181,7 @@ export class QueryResultForm extends Form {
 	/**
 	 * 選択データをコピーした新規データを登録します。
 	 */
-	referData(): void {
+	public referData(): void {
 		const editForm = this.parent!.getComponent('editForm') as EditForm | null;
 		if (editForm != null) {
 			editForm.referData();
@@ -191,7 +191,7 @@ export class QueryResultForm extends Form {
 	/**
 	 * 選択データの表示します。
 	 */
-	viewData(): void {
+	public viewData(): void {
 		const editForm = this.parent!.getComponent('editForm') as EditForm | null;
 		if (editForm != null) {
 			editForm.viewData();
@@ -201,7 +201,7 @@ export class QueryResultForm extends Form {
 	/**
 	 * 選択データの削除を行います。
 	 */
-	async deleteData(): Promise<void> {
+	public async deleteData(): Promise<void> {
 		try {
 			const systemName = MessagesUtil.getMessage('message.systemname');
 			const msg = MessagesUtil.getMessage('message.deleteconfirm');
@@ -228,7 +228,7 @@ export class QueryResultForm extends Form {
 	 * ページ関連情報を設定します。
 	 * @param queryResult 問い合わせ結果。
 	 */
-	setPagerInfo(queryResult: QueryResultData): void {
+	public setPagerInfo(queryResult: QueryResultData): void {
 		const hitCount = queryResult.hitCount;
 		const linesPerPage = queryResult.linesPerPage;
 		const pageSelector = this.find("select[id='pageNo']");
@@ -247,7 +247,7 @@ export class QueryResultForm extends Form {
 	/**
 	 * ページ関連情報を制御します。
 	 */
-	controlPager(): void {
+	protected controlPager(): void {
 		if (this.find('#queryResult>tbody>tr').length == 0) {
 			this.get('linesPerPage')!.prop('disabled', true);
 			this.get('topPageButton')!.prop('disabled', true);
@@ -281,7 +281,7 @@ export class QueryResultForm extends Form {
 	 */
 	#selectedIndex: number | null = null;
 
-	get selectedIndex(): number | null {
+	public get selectedIndex(): number | null {
 		return this, this.#selectedIndex;
 	}
 
@@ -290,7 +290,7 @@ export class QueryResultForm extends Form {
 	 */
 	#selectedData: Record<string, unknown> | null = null;
 
-	get selectedData(): Record<string, unknown> | null {
+	public get selectedData(): Record<string, unknown> | null {
 		return this.#selectedData;
 	}
 
@@ -302,7 +302,7 @@ export class QueryResultForm extends Form {
 	 * @param comp イベントの発生したコンポーネント。
 	 * @return 基本的にtrueを返す。
 	 */
-	setSelectedKey(comp: JQuery): boolean {
+	protected setSelectedKey(comp: JQuery): boolean {
 		// クリックされたボタンと同一行にあるキー項目の値を取得する.
 		this.selectedQueryString = '';
 		const tbl = this.getComponent('queryResult') as PageScrollHtmlTable;
@@ -346,7 +346,7 @@ export class QueryResultForm extends Form {
 	 * Viewボタン押下時の処理。
 	 * @param ev イベント情報。
 	 */
-	onViewButton(ev: JQuery.ClickEvent): void {
+	public onViewButton(ev: JQuery.ClickEvent): void {
 		if (this.setSelectedKey($(ev.currentTarget))) {
 			this.viewData();
 		}
@@ -356,7 +356,7 @@ export class QueryResultForm extends Form {
 	 * Updateボタン押下時の処理。
 	 * @param ev イベント情報。
 	 */
-	onUpdateButton(ev: JQuery.ClickEvent): void {
+	public onUpdateButton(ev: JQuery.ClickEvent): void {
 		if (this.setSelectedKey($(ev.currentTarget))) {
 			// データ検索ダイアログ用に選択されたデータを設定する。
 //			this.setSelectedData($(ev.currentTarget));
@@ -368,7 +368,7 @@ export class QueryResultForm extends Form {
 	 * 参照登録ボタン押下時の処理。
 	 * @param ev イベント情報。
 	 */
-	onReferButton(ev: JQuery.ClickEvent): void {
+	public onReferButton(ev: JQuery.ClickEvent): void {
 		if (this.setSelectedKey($(ev.currentTarget))) {
 			this.referData();
 		}
@@ -378,7 +378,7 @@ export class QueryResultForm extends Form {
 	 * 削除ボタン押下時の処理。
 	 * @param ev イベント情報。
 	 */
-	onDeleteButton(ev: JQuery.ClickEvent): void {
+	public onDeleteButton(ev: JQuery.ClickEvent): void {
 		if (this.setSelectedKey($(ev.currentTarget))) {
 			void this.deleteData();
 		}
@@ -387,7 +387,7 @@ export class QueryResultForm extends Form {
 	/**
 	 * 問合せ結果にデフォルトイベント処理を設定します。
 	 */
-	setQueryResultEventHandler(): void {
+	protected setQueryResultEventHandler(): void {
 		this.find("[id$='\\.viewButton']").on("click", (ev) => {
 			this.onViewButton(ev);
 		});
@@ -419,7 +419,7 @@ export class QueryResultForm extends Form {
 	 * </pre>
 	 * @param queryResult 問い合わせ結果。
 	 */
-	setQueryResult(queryResult: QueryResultData): void {
+	public setQueryResult(queryResult: QueryResultData): void {
 		// データの設定に時間がかかる場合があるのでlockする。
 		currentPage.lock();
 		setTimeout(() => {

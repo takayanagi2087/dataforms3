@@ -118,7 +118,7 @@ export declare class Page extends DataForms {
      */
     static get BROWSER_OPERA(): string;
     /**
-     * 其の他ブラウザ。
+     * その他ブラウザ。
      */
     static get BROWSER_OTHER(): string;
     /**
@@ -138,33 +138,33 @@ export declare class Page extends DataForms {
      * 基本的にjavascriptのログ出力はloggerを使用してください。
      * </pre>
      */
-    configureLogger(): void;
+    protected configureLogger(): void;
     /**
      * logレベルを設定します。
      * <pre>
      * クライアントログレベルに応じて、loggerオブジェクトのメソッドを無効化します。
      * </pre>
      */
-    configureLogLevel(): void;
+    protected configureLogLevel(): void;
     /**
      * mainDivをFrame.htmlに指定されたフレームで囲む。
      * @param frame フレームのbodyの内容のjQueryオブジェクト。
      * @param frameMainDiv フレームのmainDivのjQueryオブジェクト。
      * @param mainDiv ページのmainDivのjQueryオブジェクト。
      */
-    wrapFrame(frame: JQuery, frameMainDiv: JQuery, mainDiv: JQuery): void;
+    protected wrapFrame(frame: JQuery, frameMainDiv: JQuery, mainDiv: JQuery): void;
     /**
      * 各ブロックのレイアウトを行います。
      * <pre>
      * Frame.htmlを取得し、その内容にしたがってページをレイアウトします。
      * </pre>
      */
-    layout(): void;
+    protected layout(): void;
     /**
      * ダイアログを初期化します。
      * @param dialogList ダイアログリスト.
      */
-    initDialog(dialogList: Record<string, any>): void;
+    protected initDialog(dialogList: Record<string, any>): void;
     /**
      * トップページに遷移します。
      */
@@ -203,16 +203,16 @@ export declare class Page extends DataForms {
      * </pre>
      * @param event イベント情報。
      */
-    onDisabledBackButton(event: JQuery.TriggeredEvent): void;
+    protected onDisabledBackButton(event: JQuery.TriggeredEvent): void;
     /**
      * 戻るボタンの処理。
      * @param event イベント。
      */
-    onBackButton(event: JQuery.TriggeredEvent): void;
+    protected onBackButton(event: JQuery.TriggeredEvent): void;
     /**
      * ブラウザの戻るボタンの設定を行います。
      */
-    configureBrowserBackButton(): void;
+    protected configureBrowserBackButton(): void;
     /**
      * メニュー非表示モードに設定します。
      */
@@ -234,11 +234,11 @@ export declare class Page extends DataForms {
      * @param cmp 親コンポーネント。
      * @param func コンポーネント判定関数。
      */
-    setRealIdToElement(cmp: any, func: (cmp: any) => boolean): void;
+    protected setRealIdToElement(cmp: any, func: (cmp: any) => boolean): void;
     /**
      * id属性の設定漏れを解決します。
      */
-    resolveIdAttr(): void;
+    protected resolveIdAttr(): void;
     /**
      * リサイズ時の処理を行います。
      */
