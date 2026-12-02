@@ -2,9 +2,6 @@ package jp.dataforms.fw.validator;
 
 import java.util.Map;
 
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-
 import jakarta.servlet.http.Part;
 
 /**
@@ -16,7 +13,7 @@ public class FileSizeValidator extends FieldValidator {
 	/**
 	 * Logger。
 	 */
-	private static Logger logger = LogManager.getLogger(FileSizeValidator.class);
+//	private static Logger logger = LogManager.getLogger(FileSizeValidator.class);
 
 	/**
 	 * 最大ファイルサイズ。
