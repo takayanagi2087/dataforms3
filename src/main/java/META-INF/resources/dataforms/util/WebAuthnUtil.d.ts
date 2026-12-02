@@ -21,7 +21,7 @@ interface GetOptionsInput {
     challenge: string;
     id: string;
 }
-interface GetResult {
+export interface GetResult {
     id: string;
     rawId: string;
     authenticatorAttachment: string | null;
@@ -30,6 +30,10 @@ interface GetResult {
     clientDataJSON: string;
     signature: string;
     userHandle: string | null;
+    loginId?: string | null;
+    password?: string | null;
+    authenticatorName?: string | null;
+    keepLogin?: string;
 }
 /**
  * WebAuthn API呼び出しユーティリティクラス。
