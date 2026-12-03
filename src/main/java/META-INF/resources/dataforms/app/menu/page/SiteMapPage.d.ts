@@ -3,6 +3,8 @@
  */
 import { BasePage } from '../../base/page/BasePage.js';
 /**
+ * サイトマップページクラスです。
+ *
  * @class SiteMapPage
  *
  * @extends BasePage

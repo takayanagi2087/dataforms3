@@ -1,9 +1,10 @@
 /**
- * メニューフォーム.
+ * @fileOverview {@link SideMenuForm}クラスを記述したファイルです。
  */
 import { MenuForm } from './MenuForm.js';
 /**
- * メニューフォーム.
+ * サイトマップフォームクラスです。
+ * @extends MenuForm
  */
 export class SiteMapForm extends MenuForm {
     /**
