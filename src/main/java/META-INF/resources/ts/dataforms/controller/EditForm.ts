@@ -91,18 +91,16 @@ export class EditForm extends Form {
 	 */
 	public initWithoutQuery(): void {
 		logger.log('initWithoutQuery');
-		if (this.pkFieldId != null) {
-			if (this.singleRecord) {
-				const id = this.getQueryString()[this.pkFieldId];
-				if (id != null) {
-					this.get(this.pkFieldId)!.val(id);
-					void this.updateData();
-				} else {
-					void this.newData();
-				}
-			} else {
+		if (this.pkFieldId != null && this.singleRecord) {
+			const id = this.getQueryString()[this.pkFieldId];
+			if (id != null) {
+				this.get(this.pkFieldId)!.val(id);
 				void this.updateData();
+			} else {
+				void this.newData();
 			}
+		} else {
+			void this.updateData();
 		}
 	}
 

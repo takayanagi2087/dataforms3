@@ -3,10 +3,14 @@ package jp.dataforms.fw.app.user.page;
 import java.util.List;
 import java.util.Map;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import jp.dataforms.fw.app.user.dao.UserDao;
 import jp.dataforms.fw.app.user.dao.UserInfoTable;
 import jp.dataforms.fw.controller.EditForm;
 import jp.dataforms.fw.field.base.FieldList;
+import jp.dataforms.fw.util.JsonUtil;
 import jp.dataforms.fw.util.UserInfoTableUtil;
 import jp.dataforms.fw.validator.ValidationError;
 
@@ -18,10 +22,10 @@ import jp.dataforms.fw.validator.ValidationError;
  */
 public class UserSelfEditForm extends EditForm {
 
-    /**
-     * Logger。
-     */
-//    private static Logger log = Logger.getLogger(UserSelfEditForm.class.getName());
+	/**
+	 * Logger。
+	 */
+	private static Logger logger = LogManager.getLogger(UserSelfEditForm.class.getName());
 
 	/**
 	 * コンストラクタ。
@@ -74,6 +78,7 @@ public class UserSelfEditForm extends EditForm {
 		Map<String, Object> userInfo = this.getPage().getUserInfo();
 		UserDao dao = new UserDao(this);
 		Map<String, Object> ret = dao.getSelectedData(userInfo);
+		logger.debug("user data = " + JsonUtil.encode(ret, true));
 		return ret;
 	}
 
