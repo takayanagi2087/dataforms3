@@ -1,32 +1,28 @@
-
-'use strict';
-
-import { JsonResponse } from '../../../response/JsonResponse.js';
+/**
+ * @fileOverview {@link MenuForm}クラスを記述したファイルです。
+ */
 import { Form } from '../../../controller/Form.js';
-
 /**
  * メニューフォーム.
+ * メニューを表示するフォームの基本クラスです。
+ * @extends MenuForm
  */
 export class MenuForm extends Form {
-	/**
-	 *
-	 */
-	attach() {
-		super.attach(this);
-	}
-
-	/**
-	 * メニュー項目を更新する.
-	 */
-	async update() {
-		let thisForm = this;
-		let method = this.getWebMethod("getMenu");
-		let ret = await method.execute("");
-		if (ret.status == JsonResponse.SUCCESS) {
-			thisForm.menu.menuGroupList = ret.result.menuGroupList;
-			thisForm.menu.update();
-		}
-	}
+    /*	declare menu: {
+            menuGroupList: Record<string, unknown>[];
+            update: () => void;
+        };
+    */
+    /**
+     * コンストラクタ。
+     */
+    constructor() {
+        super();
+    }
+    /**
+     * ページの各エレメントとの対応付け.
+     */
+    attach() {
+        super.attach();
+    }
 }
-
-

@@ -1,29 +1,23 @@
 /**
- * @fileOverview {@link SiteMapPage}クラスを記述したファイルです。
+ * @fileOverview SiteMapPageクラスを記述したファイルです。
  */
-
-'use strict';
-
 import { BasePage } from '../../base/page/BasePage.js';
-
 /**
  * @class SiteMapPage
  *
  * @extends BasePage
  */
 export class SiteMapPage extends BasePage {
-	/**
-	 * コンストラクタ。
-	 */
-	constructor() {
-		super();
-	}
-
-	/**
-	 * HTMLエレメントとの対応付けを行います。
-	 */
-	attach() {
-		super.attach();
-	}
+    /**
+     * コンストラクタ。
+     */
+    constructor() {
+        super();
+    }
+    /**
+     * HTMLエレメントとの対応付けを行います。
+     */
+    attach() {
+        super.attach();
+    }
 }
-

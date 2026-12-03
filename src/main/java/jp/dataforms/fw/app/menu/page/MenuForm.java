@@ -147,7 +147,7 @@ public class MenuForm extends Form {
 	public Map<String, Object> getProperties() throws Exception {
 		Map<String, Object> ret =  super.getProperties();
 		Menu menu = this.getMenu();
-		ret.put(menu.getId(), menu.getProperties());
+		ret.put("menuInfo", menu.getProperties());
 		return ret;
 	}
 
