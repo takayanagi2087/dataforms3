@@ -107,7 +107,7 @@ export class SelectField extends Field {
         }
         else {
             if (value != null) {
-                comp.text(String(value));
+                comp.text(this.safeUnescape(String(value)));
             }
             else {
                 comp.text('');

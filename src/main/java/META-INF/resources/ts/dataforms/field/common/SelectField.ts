@@ -120,7 +120,7 @@ export class SelectField<GET_TYPE, SET_TYPE> extends Field<GET_TYPE, SET_TYPE> {
 			}
 		} else {
 			if (value != null) {
-				comp.text(String(value));
+				comp.text(this.safeUnescape(String(value)));
 			} else {
 				comp.text('');
 			}
