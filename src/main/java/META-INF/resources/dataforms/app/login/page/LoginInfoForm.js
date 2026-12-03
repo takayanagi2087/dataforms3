@@ -14,6 +14,12 @@ import { JsonResponse } from '../../../response/JsonResponse.js';
  */
 export class LoginInfoForm extends Form {
     /**
+     * コンストラクタ。
+     */
+    constructor() {
+        super();
+    }
+    /**
      * ログイン状態の更新.
      */
     async update() {

@@ -19,6 +19,10 @@ export declare class LoginForm extends Form {
      */
     static get LAST_LOGIN_INFO(): string;
     /**
+     * コンストラクタ。
+     */
+    constructor();
+    /**
      * パスワード認証を行います。
      */
     private passwordAuth;

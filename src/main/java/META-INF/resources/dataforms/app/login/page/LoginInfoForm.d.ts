@@ -12,7 +12,15 @@ import { Form } from '../../../controller/Form.js';
  * @extends Form
  */
 export declare class LoginInfoForm extends Form {
+    /**
+     * ユーザ登録ページのURL。
+     * 外部からのユーザー登録が有効な場合設定される。
+     */
     userRegistPage: string | null | undefined;
+    /**
+     * コンストラクタ。
+     */
+    constructor();
     /**
      * ログイン状態の更新.
      */

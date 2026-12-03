@@ -19,10 +19,10 @@ export declare class OnetimePasswordForm extends Form {
     /**
      * ログインを行います。
      */
-    login(): Promise<void>;
+    private login;
     /**
      * パスワード再送信。
      */
-    send(): Promise<void>;
+    private send;
 }
 //# sourceMappingURL=OnetimePasswordForm.d.ts.map

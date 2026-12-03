@@ -47,6 +47,13 @@ export class LoginForm extends Form {
 	}
 
 	/**
+	 * コンストラクタ。
+	 */
+	public constructor() {
+		super();
+	}
+
+	/**
 	 * パスワード認証を行います。
 	 */
 	private async passwordAuth(): Promise<void> {

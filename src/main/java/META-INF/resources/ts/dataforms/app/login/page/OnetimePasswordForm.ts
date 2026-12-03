@@ -17,14 +17,14 @@ export class OnetimePasswordForm extends Form {
 	/**
 	 * コンストラクタ。
 	 */
-	constructor() {
+	public constructor() {
 		super();
 	}
 
 	/**
 	 * HTMLエレメントとの対応付けを行います。
 	 */
-	attach(): void {
+	public attach(): void {
 		super.attach();
 		this.get('loginButton')!.on("click", () => {
 			void this.login();
@@ -39,7 +39,7 @@ export class OnetimePasswordForm extends Form {
 	/**
 	 * ログインを行います。
 	 */
-	async login(): Promise<void> {
+	private async login(): Promise<void> {
 		try {
 			if (this.validate()) {
 				const r = await this.submit('login') as JsonResponse || null;
@@ -61,7 +61,7 @@ export class OnetimePasswordForm extends Form {
 	/**
 	 * パスワード再送信。
 	 */
-	async send(): Promise<void> {
+	private async send(): Promise<void> {
 		try {
 			const r = await this.submit('sendOnetimePassword') as JsonResponse | null;
 			if (r != null) {

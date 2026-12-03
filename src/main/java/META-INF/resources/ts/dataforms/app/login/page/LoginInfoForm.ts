@@ -17,7 +17,18 @@ declare const currentPage: any;
  * @extends Form
  */
 export class LoginInfoForm extends Form {
+	/**
+	 * ユーザ登録ページのURL。
+	 * 外部からのユーザー登録が有効な場合設定される。
+	 */
 	declare userRegistPage: string | null | undefined;
+
+	/**
+	 * コンストラクタ。
+	 */
+	public constructor() {
+		super();
+	}
 
 	/**
 	 * ログイン状態の更新.
@@ -64,7 +75,7 @@ export class LoginInfoForm extends Form {
 	/**
 	 * ページの各エレメントとの対応付け.
 	 */
-	attach(): void {
+	public attach(): void {
 		super.attach();
 		if (this.userRegistPage != null) {
 			this.get('regUserButton')!.on("click", () => {

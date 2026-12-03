@@ -25,6 +25,12 @@ export class LoginForm extends Form {
         return 'lastLoginInfo';
     }
     /**
+     * コンストラクタ。
+     */
+    constructor() {
+        super();
+    }
+    /**
      * パスワード認証を行います。
      */
     async passwordAuth() {
