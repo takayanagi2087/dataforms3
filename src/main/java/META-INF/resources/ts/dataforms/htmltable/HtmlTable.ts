@@ -9,7 +9,7 @@ import { Field } from '../field/base/Field.js';
 import { MessagesUtil } from '../util/MessagesUtil.js';
 import { ValidationError } from '../validator/ValidationError.js';
 
-type ComponentMap = Record<string, WebComponent>;
+// type ComponentMap = Record<string, WebComponent>;
 
 type TableRowData = Record<string, any>;
 
@@ -78,7 +78,7 @@ export class HtmlTable extends WebComponent {
 	 * HtmlTableから派生したクラスかどうかを判定します。
 	 * @return HtmlTableから派生したクラスの場合true。
 	 */
-	public isHtmlTable(): boolean {
+	public override isHtmlTable(): boolean {
 		return true;
 	}
 
@@ -86,7 +86,7 @@ export class HtmlTable extends WebComponent {
 	 * HTMLテーブルを初期化します。
 	 *
 	 */
-	public init(): void {
+	public override init(): void {
 		super.init();
 		void this.initField(this.fieldList);
 	}
@@ -94,7 +94,7 @@ export class HtmlTable extends WebComponent {
 	/**
 	 * HTMLエレメントとの対応付けを行います。
 	 */
-	public attach(): void {
+	public override attach(): void {
 		// table配下のフィールドは行の追加時にattachを呼び出すので、ここではsuper.attach()は呼び出さない。
 		super.setRealId();
 		logger.log('fixedColumns=' + this.fixedColumns);
@@ -143,7 +143,7 @@ export class HtmlTable extends WebComponent {
 	 * @param id 所有オブジェクトのID。
 	 * @returns 所有オブジェクトのインスタンス。
 	 */
-	public getComponent(id: string): WebComponent | null {
+	public override getComponent(id: string): WebComponent | null {
 		const tblid = this.getHtmlTableId(id);
 		if (tblid != null) {
 			const colid = this.getHtmlTableColumnId(id);

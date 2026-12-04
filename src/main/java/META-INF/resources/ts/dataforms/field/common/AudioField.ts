@@ -28,7 +28,7 @@ export class AudioField extends StreamingField {
 	 * 削除チェックボックス、ダウンロードリンクなどの設定を行います。
 	 * </pre>
 	 */
-	public attach() {
+	public override attach() {
 		super.attach();
 	}
 }

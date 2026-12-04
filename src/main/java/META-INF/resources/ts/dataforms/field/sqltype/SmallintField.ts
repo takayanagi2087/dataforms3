@@ -17,7 +17,7 @@ export class SmallintField extends NumberField {
 	/**
 	 * コンストラクタ。
 	 */
-	constructor() {
+	public constructor() {
 		super();
 	}
 }

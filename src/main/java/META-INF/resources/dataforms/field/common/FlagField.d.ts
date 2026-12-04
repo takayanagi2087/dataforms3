@@ -12,6 +12,10 @@ import { CharField } from '../sqltype/CharField.js';
  */
 export declare class FlagField extends CharField {
     /**
+     * コンストラクタ。
+     */
+    constructor();
+    /**
      * HTMLの要素との対応付けを行います。
      */
     attach(): void;

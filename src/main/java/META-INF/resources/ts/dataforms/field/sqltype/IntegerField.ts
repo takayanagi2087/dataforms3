@@ -17,7 +17,7 @@ export class IntegerField extends NumberField {
 	/**
 	 * コンストラクタ。
 	 */
-	constructor() {
+	public constructor() {
 		super();
 	}
 }

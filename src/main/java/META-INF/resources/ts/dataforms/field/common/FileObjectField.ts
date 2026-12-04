@@ -23,7 +23,7 @@ export class FileObjectField extends FileField {
 	/**
 	 * HTMLエレメントとの対応付けを行います。
 	 */
-	public attach() {
+	public override attach() {
 		super.attach();
 	}
 

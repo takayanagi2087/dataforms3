@@ -35,7 +35,7 @@ export class NumericValidator extends FieldValidator {
 	 * @param v 値。
 	 * @returns バリデーション結果。
 	 */
-	public validate(v: string | null | undefined): boolean {
+	public override validate(v: string | null | undefined): boolean {
 		if (v == null) {
 			return true;
 		}
@@ -71,7 +71,7 @@ export class NumericValidator extends FieldValidator {
 	 * エラーメッセージを取得します。
 	 * @returns エラーメッセージ。
 	 */
-	public getMessage(dspname: string): string {
+	public override getMessage(dspname: string): string {
 		const ret = MessagesUtil.getMessage(this.messageKey, dspname, "" + this.precision, "" + this.scale);
 		if (ret == null) {
 			return "The message is not defined.";

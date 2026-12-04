@@ -23,7 +23,7 @@ export class SideMenu extends Menu {
 	/**
 	 * HTMLエレメントとの対応付けを行います。
 	 */
-	public attach(): void {
+	public override attach(): void {
 		super.attach();
 		const menu = this.get();
 		if (menu != null) {

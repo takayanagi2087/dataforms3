@@ -37,7 +37,7 @@ export class AlertDialog extends Dialog {
 	/**
 	 * HTMLエレメントとの対応付けを行います。
 	 */
-	public attach(): void {
+	public override attach(): void {
 		super.attach();
 		this.get('alertOkButton')!.on("click", () => {
 			this.close();
@@ -53,7 +53,7 @@ export class AlertDialog extends Dialog {
 	 * @param modal モーダル表示の場合true。
 	 * @param p 追加プロパティ。
 	 */
-	public show(modal: boolean, p?: Record<string, unknown>): void {
+	public override show(modal: boolean, p?: Record<string, unknown>): void {
 		if (this.#message != null) {
 			this.get('alertMessage')!.html(this.#message);
 			super.show(modal, p);

@@ -25,7 +25,7 @@ export class MfaForm extends Form {
 	/**
 	 * HTMLエレメントとの対応付けを行います。
 	 */
-	public attach(): void {
+	public override attach(): void {
 		super.attach();
 
 		this.get('registButton')!.on("click", () => {
@@ -207,7 +207,7 @@ export class MfaForm extends Form {
 	/**
 	 * 認証機の名前をチェックします。
 	 */
-	async #checkAuthenticatorName(): Promise<boolean> {
+	private async checkAuthenticatorName(): Promise<boolean> {
 		let ret = true;
 		let dup = false;
 		const an = this.get('authenticatorName')!.val();
@@ -229,7 +229,7 @@ export class MfaForm extends Form {
 	 * 認証機器削除を行います。
 	 * @param ev 削除ボタンイベント。
 	 */
-	async deleteAuthenticator(ev: any): Promise<void> {
+	private async deleteAuthenticator(ev: any): Promise<void> {
 		try {
 			const btn = $(ev.currentTarget);
 			const table = this.getComponent('authenticatorList') as HtmlTable;
@@ -258,7 +258,7 @@ export class MfaForm extends Form {
 	 * </pre>
 	 * @param data フォームデータ.
 	 */
-	setFormData(data: Record<string, unknown>): void {
+	public override setFormData(data: Record<string, unknown>): void {
 		logger.log('formData=', data);
 		super.setFormData(data);
 		this.find("[id$='\\.deleteButton']").click((ev: any) => {
@@ -269,10 +269,10 @@ export class MfaForm extends Form {
 	/**
 	 * 認証機器登録を行います。
 	 */
-	async regist(): Promise<void> {
+	private async regist(): Promise<void> {
 		try {
 			if (this.validate()) {
-				if (await this.#checkAuthenticatorName()) {
+				if (await this.checkAuthenticatorName()) {
 					const opt = await this.submit('getOption') as JsonResponse;
 					if (opt.status == JsonResponse.SUCCESS) {
 						logger.log('opt=', opt);

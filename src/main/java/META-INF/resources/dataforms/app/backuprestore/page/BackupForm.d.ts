@@ -15,6 +15,6 @@ export declare class BackupForm extends Form {
     /**
      * バックアップ処理。
      */
-    backup(): Promise<void>;
+    private backup;
 }
 //# sourceMappingURL=BackupForm.d.ts.map

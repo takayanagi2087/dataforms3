@@ -36,7 +36,7 @@ export class CheckListBoxField extends MultiSelectField {
 	 * オプションを設定します。
 	 * @param opt オプション情報。
 	 */
-	public setOptionList(opt: Array<{ value: string; name: string }> | null): void {
+	public override setOptionList(opt: Array<{ value: string; name: string }> | null): void {
 		if (opt != null) {
 			this.optionList = opt;
 		}

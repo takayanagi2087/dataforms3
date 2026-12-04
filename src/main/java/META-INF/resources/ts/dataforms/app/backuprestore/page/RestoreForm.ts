@@ -16,7 +16,7 @@ export class RestoreForm extends Form {
 	/**
 	 * HTMLエレメントとの対応付けを行います。
 	 */
-	public attach(): void {
+	public override attach(): void {
 		super.attach();
 		this.get('restoreButton')!.on("click", () => {
 			void this.restore();
@@ -27,7 +27,7 @@ export class RestoreForm extends Form {
 	/**
 	 * リストア処理を行います。
 	 */
-	public async restore(): Promise<void> {
+	private async restore(): Promise<void> {
 		try {
 			if (this.validate()) {
 				const systemname = MessagesUtil.getMessage('message.systemname');

@@ -12,6 +12,10 @@ export declare class VideoField extends StreamingField {
     playerWidth: number;
     playerHeight: number;
     /**
+     * コンストラクタ。
+     */
+    constructor();
+    /**
      * HTMLエレメントとの対応付けを行います。
      * <pre>
      * 削除チェックボックス、ダウンロードリンクなどの設定を行います。

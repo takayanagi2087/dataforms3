@@ -15,6 +15,6 @@ export declare class RestoreForm extends Form {
     /**
      * リストア処理を行います。
      */
-    restore(): Promise<void>;
+    private restore;
 }
 //# sourceMappingURL=RestoreForm.d.ts.map

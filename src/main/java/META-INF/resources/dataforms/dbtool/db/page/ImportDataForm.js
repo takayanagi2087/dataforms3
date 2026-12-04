@@ -1,11 +1,8 @@
 /**
- * @fileOverview {@link ImportDataForm}クラスを記述したファイルです。
+ * @fileOverview ImportDataFormクラスを記述したファイルです。
  */
-
 'use strict';
-
 import { Form } from '../../../controller/Form.js';
-
 /**
  * @class ImportDataForm
  * テーブル情報フォームクラス。
@@ -15,18 +12,24 @@ import { Form } from '../../../controller/Form.js';
  * @extends Form
  */
 export class ImportDataForm extends Form {
-	/**
-	 * HTMLエレメントフォームとの対応付けを行います。
-	 *
-	 */
-	attach() {
-		super.attach();
-		this.get("importButton").click(() => {
-			let rform = currentPage.getComponent("queryResultForm");
-			let path = this.getFieldValue("pathName");
-			rform.importTableData(path);
-			this.parent.close();
-		});
-	}
+    /**
+     * コンストラクタ。
+     */
+    constructor() {
+        super();
+    }
+    /**
+     * HTMLエレメントフォームとの対応付けを行います。
+     *
+     */
+    attach() {
+        super.attach();
+        this.get('importButton').on("click", () => {
+            const rform = currentPage.getComponent('queryResultForm');
+            const path = this.getFieldValue('pathName');
+            rform.importTableData(path);
+            const dialog = this.parent;
+            dialog.close();
+        });
+    }
 }
-

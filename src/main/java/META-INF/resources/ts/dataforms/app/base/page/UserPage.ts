@@ -25,7 +25,7 @@ export class UserPage extends BasePage {
 	/**
 	 * HTMLエレメントとの対応付けを行います。
 	 */
-	public attach() {
+	public override attach() {
 		super.attach();
 	}
 }

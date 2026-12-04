@@ -22,7 +22,7 @@ export class SiteMapPage extends BasePage {
 	/**
 	 * HTMLエレメントとの対応付けを行います。
 	 */
-	public attach(): void {
+	public override attach(): void {
 		super.attach();
 	}
 }

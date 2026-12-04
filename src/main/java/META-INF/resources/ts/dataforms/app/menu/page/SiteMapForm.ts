@@ -30,7 +30,7 @@ export class SiteMapForm extends MenuForm {
 	/**
 	 * ページの各エレメントとの対応付け.
 	 */
-	public attach(): void {
+	public override attach(): void {
 		super.attach();
 		this.menu = this.newInstance(this.menuInfo) as Menu;
 		this.menu.init();

@@ -27,7 +27,7 @@ export class EditableHtmlTable extends HtmlTable {
 	/**
 	 * 各エレメントとの対応付け.
 	 */
-	public attach(): void {
+	public override attach(): void {
 		super.attach();
 		if (!this.readonly) {
 			this.find("tfoot").find(this.convertSelector("[id$='\\.addButton']")).click(() => {
@@ -158,7 +158,7 @@ export class EditableHtmlTable extends HtmlTable {
 	 * @param col ソート対象カラム。
 	 * @returns 常にnull。
 	 */
-	public sortTable(col: JQuery): null {
+	public override sortTable(col: JQuery): null {
 		return null;
 	}
 
@@ -189,7 +189,7 @@ export class EditableHtmlTable extends HtmlTable {
 	 * テーブル中のフィールドのロック/アンロックを行う.
 	 * @param lk ロックする場合true.
 	 */
-	public lockFields(lk: boolean): void {
+	public override lockFields(lk: boolean): void {
 		if (this.readonly) {
 			super.lockFields(true);
 			this.lockEditButton(true);
@@ -265,7 +265,7 @@ export class EditableHtmlTable extends HtmlTable {
 	 * </pre>
 	 * @param rowid 設定する行のID('tableid[idx]'形式)。
 	 */
-	protected onAddTr(rowid: string): void {
+	protected override onAddTr(rowid: string): void {
 //		super.onAddTr(rowid);
 		this.get(rowid + ".addButton")!.on("click", (ev: JQuery.ClickEvent) => {
 			this.addRow(ev.currentTarget);
@@ -348,7 +348,7 @@ export class EditableHtmlTable extends HtmlTable {
 	 * テーブルに対するテータ設定を行います。
 	 * @param list テーブルデータ。
 	 */
-	public setTableData(list: TableRowData[] | null): void {
+	public override setTableData(list: TableRowData[] | null): void {
 		const ckid = this.id + ".sortable";
 		const ck = this.parent!.get(ckid);
 		ck!.prop("checked", false);
@@ -362,7 +362,7 @@ export class EditableHtmlTable extends HtmlTable {
 	/**
 	 * 必須マークを設定します。
 	 */
-	public setRequiredMark(): void {
+	public override setRequiredMark(): void {
 		for (let i = 0; i < this.fields.length; i++) {
 			const field = this.fields[i];
 			const el = $(this.trLine).find(this.convertSelector("#" + this.selectorEscape(this.id + "[0]." + field.id)));

@@ -30,7 +30,7 @@ export class OkCancelDialog extends Dialog {
 	/**
 	 * HTMLエレメントとの対応付けを行います。
 	 */
-	public attach(): void {
+	public override attach(): void {
 		super.attach();
 		logger.info('OkCancelDialog.attach()');
 	}
@@ -91,7 +91,7 @@ export class OkCancelDialog extends Dialog {
 	 * @param ev イベント情報。
 	 * @param ui オブジェクト。
 	 */
-	protected beforeClose(ev: JQuery.Event, ui: unknown): void {
+	protected override beforeClose(ev: JQuery.Event, ui: unknown): void {
 		super.beforeClose(ev, ui);
 		// フォームの処理結果を返します。
 		const ret = this.getFormData();

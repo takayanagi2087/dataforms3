@@ -35,7 +35,7 @@ export class UserRegistForm extends EditForm {
 	/**
 	 * HTMLエレメントとの対応付けを行います。
 	 */
-	public attach(): void {
+	public override attach(): void {
 		super.attach();
 		logger.log('config=' + JSON.stringify(this.config));
 		if (this.config.loginIdIsMail) {

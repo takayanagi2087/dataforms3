@@ -28,7 +28,7 @@ export class FieldValidator extends WebComponent {
 	/**
 	 * 初期化を行います。
 	 */
-	public init(): void {
+	public override init(): void {
 		super.init();
 	}
 

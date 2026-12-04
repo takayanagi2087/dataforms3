@@ -14,9 +14,16 @@ import { CharField } from '../sqltype/CharField.js';
  */
 export class FlagField extends CharField {
 	/**
+	 * コンストラクタ。
+	 */
+	public constructor() {
+		super();
+	}
+	
+	/**
 	 * HTMLの要素との対応付けを行います。
 	 */
-	public attach(): void {
+	public override attach(): void {
 		super.attach();
 		const lbl = this.getParentForm().find("label[for='" + this.id + "']");
 		if (lbl.length > 0) {
@@ -29,7 +36,7 @@ export class FlagField extends CharField {
 	 * @param comp 値を設定するコンポーネント。
 	 * @param value 値。
 	 */
-	public setInputValue(comp: JQuery, value: string): void {
+	public override setInputValue(comp: JQuery, value: string): void {
 		const tag = comp.prop('tagName');
 		const type = comp.prop('type');
 		if (tag === 'INPUT' && String(type).toLowerCase() === 'checkbox') {
@@ -47,7 +54,7 @@ export class FlagField extends CharField {
 	 * フィールドの値を取得します。
 	 * @return 0:チェックされていない場合、1:チェックされた場合。
 	 */
-	public getValue(): string | null {
+	public override getValue(): string | null {
 		if (this.get()!.prop('checked')) {
 			return '1';
 		} else {
@@ -59,7 +66,7 @@ export class FlagField extends CharField {
 	 * フィールドのロック/ロック解除を行ないます。
 	 * @param lk ロックする場合true。
 	 */
-	public lock(lk: boolean): void {
+	public override lock(lk: boolean): void {
 		const comp = this.get();
 		const tag = comp!.prop('tagName');
 		const type = comp!.prop('type');
@@ -83,7 +90,7 @@ export class FlagField extends CharField {
 	 * 値を設定します。
 	 * @param flg フラグ。
 	 */
-	public setValue(flg: string | null): void {
+	public override setValue(flg: string | null): void {
 		super.setValue(flg);
 		this.parent.get(this.id + '_ck').prop('checked', flg === '1' ? true : false);
 	}

@@ -26,7 +26,7 @@ export class EnumEditForm extends EditForm {
 	/**
 	 * 言語に応じた名称フィールドを追加します。
 	 */
-	remodelHtml(): void {
+	public override remodelHtml(): void {
 		const typeName = this.find('div.typeName');
 		const hhtml = String(typeName.prop('outerHTML'));
 		logger.log('hhtml=' + hhtml);
@@ -53,7 +53,7 @@ export class EnumEditForm extends EditForm {
 	/**
 	 * HTMLエレメントとの対応付けを行います。
 	 */
-	public attach(): void {
+	public override attach(): void {
 		super.attach();
 	}
 }

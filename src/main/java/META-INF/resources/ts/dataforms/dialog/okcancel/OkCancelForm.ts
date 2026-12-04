@@ -40,7 +40,7 @@ export class OkCancelForm extends Form {
 	/**
 	 * HTMLエレメントとの対応付けを行います。
 	 */
-	public attach(): void {
+	public override attach(): void {
 		super.attach();
 		console.log('OkCancelForm.attach()');
 		this.get('okButton')!.on("click", () => {

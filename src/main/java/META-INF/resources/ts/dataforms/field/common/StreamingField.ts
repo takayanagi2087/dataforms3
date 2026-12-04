@@ -28,7 +28,7 @@ export class StreamingField extends FileField {
 	 * 削除チェックボックス、ダウンロードリンクなどの設定を行います。
 	 * </pre>
 	 */
-	public attach(): void {
+	public override attach(): void {
 		super.attach();
 		const player = this.getPlayer();
 		player.on('abort', () => {
@@ -49,7 +49,7 @@ export class StreamingField extends FileField {
 	 * ファイルの選択処理。
 	 * @param fld ファイルフィールド。
 	 */
-	public selectFile(fld: JQuery): void {
+	public override selectFile(fld: JQuery): void {
 		super.selectFile(fld);
 		const player = this.getPlayer();
 		const f = fld.get()[0] as HTMLInputElement;
@@ -63,7 +63,7 @@ export class StreamingField extends FileField {
 	/**
 	 * 削除チェックボックスの処理を行います。
 	 */
-	public delFile(): void {
+	public override delFile(): void {
 		super.delFile();
 		const player = this.getPlayer();
 		player.attr('src', null);
@@ -73,7 +73,7 @@ export class StreamingField extends FileField {
 	 * ファイルフィールドに付随する各種コンポーネントを配置します。
 	 * @param comp ファイルフィールド。
 	 */
-	protected addElements(comp: JQuery): void {
+	protected override addElements(comp: JQuery): void {
 		const htmlstr = this.additionalHtmlText as string;
 		const html = htmlstr.replace(/\$\{fieldId\}/g, this.id);
 		logger.log('htmlstr=' + html);
@@ -119,7 +119,7 @@ export class StreamingField extends FileField {
 	 *
 	 * @param value 値。
 	 */
-	public setValue(value: any): void {
+	public override setValue(value: any): void {
 		super.setValue(value as any);
 		const videoid = this.id + '_player'; // プレーヤーID.
 		const video = this.parent.get(videoid);

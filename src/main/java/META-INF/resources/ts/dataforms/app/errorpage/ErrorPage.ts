@@ -30,7 +30,7 @@ export class ErrorPage extends BasePage {
 	/**
 	 * HTMLエレメントとの対応付けを行います。
 	 */
-	public attach(): void {
+	public override attach(): void {
 		super.attach();
 		const title = MessagesUtil.getMessage('errorpage.title');
 		const backButton = MessagesUtil.getMessage('errorpage.backbutton');

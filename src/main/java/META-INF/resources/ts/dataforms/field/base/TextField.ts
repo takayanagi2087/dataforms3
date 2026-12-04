@@ -16,10 +16,17 @@ import { Field } from './Field.js';
  */
 export class TextField extends Field<string | null, string | null> {
 	/**
+	 * コンストラクタ。
+	 */
+	public constructor() {
+		super();
+	}
+
+		/**
 	 * 値を設定します。
 	 * @param value 設定値。
 	 */
-	setValue(value: string | null): void {
+	public override setValue(value: string | null): void {
 		if (value == null) {
 			super.setValue("");
 		} else {

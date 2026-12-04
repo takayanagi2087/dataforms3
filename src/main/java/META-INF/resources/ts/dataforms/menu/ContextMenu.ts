@@ -39,7 +39,7 @@ export class ContextMenu extends WebComponent {
 	/**
 	 * HTMLエレメントとの対応付けを行います。
 	 */
-	public attach(): void {
+	public override attach(): void {
 		super.attach();
 		logger.log('ContextMenu:', this);
 

@@ -23,7 +23,7 @@ export class EnumQueryForm extends QueryForm {
 	/**
 	 * HTMLエレメントとの対応付けを行います。
 	 */
-	public attach(): void {
+	public override attach(): void {
 		super.attach();
 		if (currentPage.userInfo.userLevel == 'developer') {
 			this.get('exportInitDataButton')!.on("click", () => {
@@ -41,7 +41,7 @@ export class EnumQueryForm extends QueryForm {
 	/**
 	 * データのエクスポートを行います。
 	 */
-	public async exportInitData(): Promise<void> {
+	private async exportInitData(): Promise<void> {
 		try {
 			const ret = await currentPage.confirm(null, MessagesUtil.getMessage('message.exportAsInitialDataConfirm'));
 			if (ret) {
@@ -58,7 +58,7 @@ export class EnumQueryForm extends QueryForm {
 	/**
 	 * データのインポートを行います。
 	 */
-	public async importInitData(): Promise<void> {
+	private async importInitData(): Promise<void> {
 		try {
 			const ret = await currentPage.confirm(null, MessagesUtil.getMessage('message.importInitialDataConfirm'));
 			if (ret) {

@@ -22,7 +22,7 @@ export class UserQueryForm extends QueryForm {
 	/**
 	 * HTMLエレメントとの対応付けを行います。
 	 */
-	public attach(): void {
+	public override attach(): void {
 		super.attach();
 		if (currentPage.userInfo.userLevel == 'developer') {
 			this.get('exportInitDataButton')!.on("click", () => {

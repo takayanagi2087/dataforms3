@@ -17,7 +17,7 @@ export class NumericField extends NumberField {
 	/**
 	 * コンストラクタ。
 	 */
-	constructor() {
+	public constructor() {
 		super();
 	}
 }

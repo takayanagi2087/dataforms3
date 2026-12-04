@@ -201,7 +201,7 @@ export class MfaForm extends Form {
     /**
      * 認証機の名前をチェックします。
      */
-    async #checkAuthenticatorName() {
+    async checkAuthenticatorName() {
         let ret = true;
         let dup = false;
         const an = this.get('authenticatorName').val();
@@ -264,7 +264,7 @@ export class MfaForm extends Form {
     async regist() {
         try {
             if (this.validate()) {
-                if (await this.#checkAuthenticatorName()) {
+                if (await this.checkAuthenticatorName()) {
                     const opt = await this.submit('getOption');
                     if (opt.status == JsonResponse.SUCCESS) {
                         logger.log('opt=', opt);

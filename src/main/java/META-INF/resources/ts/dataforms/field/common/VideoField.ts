@@ -15,12 +15,19 @@ export class VideoField extends StreamingField {
 	declare playerHeight: number;
 	
 	/**
+	 * コンストラクタ。
+	 */
+	public constructor() {
+		super();
+	}
+
+	/**
 	 * HTMLエレメントとの対応付けを行います。
 	 * <pre>
 	 * 削除チェックボックス、ダウンロードリンクなどの設定を行います。
 	 * </pre>
 	 */
-	attach(): void {
+	public override attach(): void {
 		super.attach();
 		const player = this.getPlayer();
 		player.attr('width', this.playerWidth);

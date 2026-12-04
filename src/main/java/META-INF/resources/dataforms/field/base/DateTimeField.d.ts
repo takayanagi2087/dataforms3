@@ -28,17 +28,17 @@ export declare class DateTimeField extends Field<Date | null, Date | string | nu
      * 日付を編集フォーマットに変更します。
      * @param f テキストフィールド。
      */
-    toEditFormat(f: JQuery): void;
+    protected toEditFormat(f: JQuery): void;
     /**
      * 日付を表示フォーマットに変更します。
      * @param f テキストフィールド。
      */
-    toDisplayFormat(f: JQuery): void;
+    protected toDisplayFormat(f: JQuery): void;
     /**
      * 親フォームのonCalcメソットを呼び出します。
      * @param f フィールド。
      */
-    callOnCalc(f: JQuery): void;
+    protected callOnCalc(f: JQuery): void;
     /**
      * 値を設定します。
      * @param date Date型または日付形式の文字列。

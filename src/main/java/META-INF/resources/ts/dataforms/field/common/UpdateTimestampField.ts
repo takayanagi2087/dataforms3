@@ -15,14 +15,14 @@ export class UpdateTimestampField extends TimestampField {
 	/**
 	 * コンストラクタ。
 	 */
-	constructor() {
+	public constructor() {
 		super();
 	}
 
 	/**
 	 * HTMLエレメントとの対応付けを行います。
 	 */
-	attach() {
+	public override attach() {
 		super.attach();
 	}
 }

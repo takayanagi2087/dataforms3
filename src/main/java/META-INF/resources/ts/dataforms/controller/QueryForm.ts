@@ -35,7 +35,7 @@ export class QueryForm extends Form {
 	 * #resetButton ... 「リセット」ボタンの処理.
 	 * </pre>
 	 */
-	public attach(): void {
+	public override attach(): void {
 		super.attach();
 		this.get('queryButton')!.on("click", () => {
 			void this.query();

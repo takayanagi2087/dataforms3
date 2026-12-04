@@ -22,7 +22,7 @@ export class PropertiesSingleSelectField extends SingleSelectField {
 	/**
 	 * HTMLエレメントとの対応付けを行います。
 	 */
-	public attach() {
+	public override attach() {
 		super.attach();
 	}
 }

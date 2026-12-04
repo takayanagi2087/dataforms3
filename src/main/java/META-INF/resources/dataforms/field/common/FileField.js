@@ -108,7 +108,7 @@ export class FileField extends Field {
                 $(ev.currentTarget).hide();
                 this.delFile();
             });
-            comp.change((ev) => {
+            comp.on("change", (ev) => {
                 this.adjustIdIndex($(ev.currentTarget));
                 this.selectFile($(ev.currentTarget));
             });

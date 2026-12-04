@@ -24,7 +24,7 @@ export class SingleSelectField<GET_TYPE = string | number | null, SET_TYPE = str
 	 * @param comp 値を設定するコンポーネント。
 	 * @param value 値。
 	 */
-	setInputValue(comp: JQuery, value: string): void {
+	public override setInputValue(comp: JQuery, value: string): void {
 		const tag = comp.prop('tagName');
 		const type = comp.prop('type');
 		if ('INPUT' === tag && 'radio' === String(type)) {
@@ -42,7 +42,7 @@ export class SingleSelectField<GET_TYPE = string | number | null, SET_TYPE = str
 	 * 値を取得します。
 	 * @return 値。
 	 */
-	public getValue(): GET_TYPE {
+	public override getValue(): GET_TYPE {
 		const comp = this.get();
 		if (comp != null) {
 			const tag = comp.prop('tagName');

@@ -30,7 +30,7 @@ export class MaxLengthValidator extends FieldValidator {
 	 * @param v 値。
 	 * @returns バリデーション結果。
 	 */
-	public validate(v: string | null | undefined): boolean {
+	public override validate(v: string | null | undefined): boolean {
 		if (v == null) {
 			return true;
 		}
@@ -46,7 +46,7 @@ export class MaxLengthValidator extends FieldValidator {
 	 * @param dspname 項目名。
 	 * @returns エラーメッセージ。
 	 */
-	public getMessage(dspname: string): string {
+	public override getMessage(dspname: string): string {
 		return MessagesUtil.getMessage(this.messageKey, dspname, "" + this.length);
 	}
 }

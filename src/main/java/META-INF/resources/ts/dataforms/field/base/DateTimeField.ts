@@ -22,7 +22,7 @@ export class DateTimeField extends Field<Date | null, Date | string | null> {
 	/**
 	 * コンストラクタ。
 	 */
-	constructor() {
+	public constructor() {
 		super();
 		this.displayFormat = '';
 		this.editFormat = '';
@@ -33,7 +33,7 @@ export class DateTimeField extends Field<Date | null, Date | string | null> {
 	 * @param displayFormat 表示時のフォーマット。
 	 * @param editFormat 編集時のフォーマット。
 	 */
-	setFormat(displayFormat: string, editFormat: string): void {
+	public setFormat(displayFormat: string, editFormat: string): void {
 		this.displayFormat = displayFormat;
 		this.editFormat = editFormat;
 		this.get()!.on("focus", (ev) => {
@@ -48,7 +48,7 @@ export class DateTimeField extends Field<Date | null, Date | string | null> {
 	 * 日付を編集フォーマットに変更します。
 	 * @param f テキストフィールド。
 	 */
-	toEditFormat(f: JQuery): void {
+	protected toEditFormat(f: JQuery): void {
 		const v = f.val();
 		const fmt = new SimpleDateFormat(this.displayFormat);
 		const efmt = new SimpleDateFormat(this.editFormat);
@@ -62,7 +62,7 @@ export class DateTimeField extends Field<Date | null, Date | string | null> {
 	 * 日付を表示フォーマットに変更します。
 	 * @param f テキストフィールド。
 	 */
-	toDisplayFormat(f: JQuery): void {
+	protected toDisplayFormat(f: JQuery): void {
 		const v = f.val();
 		const fmt = new SimpleDateFormat(this.displayFormat);
 		const efmt = new SimpleDateFormat(this.editFormat);
@@ -76,7 +76,7 @@ export class DateTimeField extends Field<Date | null, Date | string | null> {
 	 * 親フォームのonCalcメソットを呼び出します。
 	 * @param f フィールド。
 	 */
-	callOnCalc(f: JQuery): void {
+	protected override callOnCalc(f: JQuery): void {
 		this.toDisplayFormat(f);
 		super.callOnCalc(f);
 	}
@@ -85,7 +85,7 @@ export class DateTimeField extends Field<Date | null, Date | string | null> {
 	 * 値を設定します。
 	 * @param date Date型または日付形式の文字列。
 	 */
-	setValue(date: Date | string | null): void {
+	public override setValue(date: Date | string | null): void {
 		if (date instanceof Date) {
 			const fmt = new SimpleDateFormat(this.displayFormat);
 			super.setValue(fmt.format(date));
@@ -98,7 +98,7 @@ export class DateTimeField extends Field<Date | null, Date | string | null> {
 	 * 値を取得します。
 	 * @returns 値(日付形式)。
 	 */
-	getValue(): Date | null {
+	public override getValue(): Date | null {
 		const v = super.getValue() as string | null;
 		if (v != null && v.length > 0) {
 			logger.log('getValue()=' + v);

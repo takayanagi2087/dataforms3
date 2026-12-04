@@ -27,7 +27,7 @@ export class MenuForm extends Form {
 	/**
 	 * ページの各エレメントとの対応付け.
 	 */
-	public attach(): void {
+	public override attach(): void {
 		super.attach();
 	}
 

@@ -24,7 +24,7 @@ export class PasswordRecenryptForm extends Form {
 	/**
 	 * HTMLエレメントとの対応付けを行います。
 	 */
-	public attach(): void {
+	public override attach(): void {
 		super.attach();
 		this.get('reencryptButton')!.on("click", () => {
 			void this.reencrypt();
@@ -34,7 +34,7 @@ export class PasswordRecenryptForm extends Form {
 	/**
 	 * フォームのバリデーション。
 	 */
-	public validateForm(): ValidationError[] {
+	public override validateForm(): ValidationError[] {
 		const list = super.validateForm() as ValidationError[];
 		if (list.length == 0) {
 			const p = this.get('cryptPassword')!.val();

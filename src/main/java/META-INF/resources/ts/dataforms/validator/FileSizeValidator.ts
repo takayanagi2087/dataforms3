@@ -35,7 +35,7 @@ export class FileSizeValidator extends FieldValidator {
 	 * @param v 値。
 	 * @returns バリデーション結果。
 	 */
-	public validate(v: UploadFile | string | null | undefined): boolean {
+	public override validate(v: UploadFile | string | null | undefined): boolean {
 		if (v === null || v === undefined) {
 			return true;
 		}
@@ -68,7 +68,7 @@ export class FileSizeValidator extends FieldValidator {
 	 * @param dspname 項目名。
 	 * @returns エラーメッセージ。
 	 */
-	public getMessage(dspname: string): string {
+	public override getMessage(dspname: string): string {
 		const maxFileSizeMB = (this.maxFileSize / 1024 / 1024) + "MB";
 		return MessagesUtil.getMessage(this.messageKey, dspname, maxFileSizeMB);
 	}

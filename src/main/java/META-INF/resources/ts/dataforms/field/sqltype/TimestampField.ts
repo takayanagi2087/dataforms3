@@ -16,7 +16,7 @@ export class TimestampField extends DateTimeField {
 	/**
 	 * コンストラクタ。
 	 */
-	constructor() {
+	public constructor() {
 		super();
 		this.displayFormat = MessagesUtil.getMessage('format.timestampfield');
 		this.editFormat = MessagesUtil.getMessage('editformat.timestampfield');
@@ -25,7 +25,7 @@ export class TimestampField extends DateTimeField {
 	/**
 	 * HTMLエレメントとの対応付けを行います。
 	 */
-	attach(): void {
+	public override attach(): void {
 		super.attach();
 		const comp = this.get();
 		if (!comp!.prop('readonly')) {

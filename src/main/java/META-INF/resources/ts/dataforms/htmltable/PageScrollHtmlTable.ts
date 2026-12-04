@@ -4,20 +4,22 @@
 
 'use strict';
 
-import { Form } from '../controller/Form.js';
+// import { Form } from '../controller/Form.js';
+import { QueryResultForm } from '../controller/QueryResultForm.js';
 import { Field } from '../field/base/Field.js';
 import { HtmlTable } from './HtmlTable.js';
 
 
-type QueryResultForm = Form & {
+/*type QueryResultForm = Form & {
 	changePage():void;
-};
+};*/
 
+/*
 type SortableField = {
 	id: string;
 	currentSortOrder: string;
 	sortOrder: string;
-};
+};*/
 
 /**
  * @class PageScrollHtmlTable
@@ -43,7 +45,7 @@ export class PageScrollHtmlTable extends HtmlTable {
 	/**
 	 * エレメントとの対応付け.
 	 */
-	attach(): void {
+	public override attach(): void {
 		this.sortOrder = '';
 		super.attach();
 
@@ -103,7 +105,7 @@ export class PageScrollHtmlTable extends HtmlTable {
 	 * @param col ソートするカラム。.
 	 *
 	 */
-	public sortTable(col: JQuery<HTMLElement>): void {
+	public override sortTable(col: JQuery<HTMLElement>): void {
 		this.changeSortMark(col);
 		this.sortOrder = this.getSortOrder();
 

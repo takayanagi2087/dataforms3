@@ -19,10 +19,10 @@ export declare class EnumQueryForm extends QueryForm {
     /**
      * データのエクスポートを行います。
      */
-    exportInitData(): Promise<void>;
+    private exportInitData;
     /**
      * データのインポートを行います。
      */
-    importInitData(): Promise<void>;
+    private importInitData;
 }
 //# sourceMappingURL=EnumQueryForm.d.ts.map

@@ -399,7 +399,7 @@ export class LoginForm extends Form {
 	 * #loginButton ... ログイン処理。
 	 * </pre>
 	 */
-	public attach(): void {
+	public override attach(): void {
 		super.attach();
 		this.find("[name='authMethod']")!.on("click", () => {
 			this.changeAuthMethod();

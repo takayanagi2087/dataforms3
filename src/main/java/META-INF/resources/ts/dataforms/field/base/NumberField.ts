@@ -27,7 +27,7 @@ export class NumberField extends Field<number | null, number | string | null> {
 	 * focus, blurイベント処理を登録し、カンマの付け外しを行います。
 	 * </pre>
 	 */
-	attach(): void {
+	public override attach(): void {
 		super.attach();
 		const el = this.get();
 		// 右寄せに設定.
@@ -60,7 +60,7 @@ export class NumberField extends Field<number | null, number | string | null> {
 	 * @param v 数値文字列。
 	 * @returns カンマを追加した文字列。
 	 */
-	addComma(v: string): string {
+	protected addComma(v: string): string {
 		return NumberUtil.addComma(v);
 	}
 
@@ -69,7 +69,7 @@ export class NumberField extends Field<number | null, number | string | null> {
 	 * @param v カンマを含む文字列。
 	 * @returns カンマを削除した文字列。
 	 */
-	delComma(v: string): string {
+	protected delComma(v: string): string {
 		return NumberUtil.delComma(v);
 	}
 
@@ -78,7 +78,7 @@ export class NumberField extends Field<number | null, number | string | null> {
 	 * @param v 値。
 	 * @return 小数点以下の桁数を調整した文字列。
 	 */
-	adjustScale(v: string | null): string {
+	protected adjustScale(v: string | null): string {
 		// 数値に変換できなければ、そのままの文字列.
 		if (v == null) {
 			return "";
@@ -111,7 +111,7 @@ export class NumberField extends Field<number | null, number | string | null> {
 	 * 値を設定します。
 	 * @param value 設定値。
 	 */
-	setValue(value: number | string | null): void {
+	public override setValue(value: number | string | null): void {
 		if (value == null) {
 			super.setValue("");
 		} else {
@@ -133,7 +133,7 @@ export class NumberField extends Field<number | null, number | string | null> {
 	 * 値を取得します。
 	 * @return 値。
 	 */
-	getValue(): number | null {
+	public override getValue(): number | null {
 		const ret = this.get()!.val();
 		const r = parseFloat(this.delComma(String(ret)));
 		if (isNaN(r)) {
@@ -149,7 +149,7 @@ export class NumberField extends Field<number | null, number | string | null> {
 	 * @param b 比較対象のマップ2。
 	 * @returns 比較結果。
 	 */
-	comp(a: Record<string, unknown>, b: Record<string, unknown>): number {
+	public override comp(a: Record<string, unknown>, b: Record<string, unknown>): number {
 		let ret = 0;
 		if (parseFloat(String(a[this.id])) < parseFloat(String(b[this.id]))) {
 			ret = -1;

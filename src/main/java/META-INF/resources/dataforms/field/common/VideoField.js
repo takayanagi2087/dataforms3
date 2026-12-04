@@ -10,6 +10,12 @@ import { StreamingField } from './StreamingField.js';
  */
 export class VideoField extends StreamingField {
     /**
+     * コンストラクタ。
+     */
+    constructor() {
+        super();
+    }
+    /**
      * HTMLエレメントとの対応付けを行います。
      * <pre>
      * 削除チェックボックス、ダウンロードリンクなどの設定を行います。

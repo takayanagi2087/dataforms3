@@ -13,9 +13,15 @@ import { Field } from './Field.js';
  */
 export class TextField extends Field {
     /**
-     * 値を設定します。
-     * @param value 設定値。
+     * コンストラクタ。
      */
+    constructor() {
+        super();
+    }
+    /**
+ * 値を設定します。
+ * @param value 設定値。
+ */
     setValue(value) {
         if (value == null) {
             super.setValue("");

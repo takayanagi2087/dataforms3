@@ -8,7 +8,6 @@ import { Form } from '../../../controller/Form.js';
  * @extends Form
  */
 export declare class MfaForm extends Form {
-    #private;
     /**
      * コンストラクタ。
      */
@@ -51,10 +50,14 @@ export declare class MfaForm extends Form {
      */
     private generateTotpQr;
     /**
+     * 認証機の名前をチェックします。
+     */
+    private checkAuthenticatorName;
+    /**
      * 認証機器削除を行います。
      * @param ev 削除ボタンイベント。
      */
-    deleteAuthenticator(ev: any): Promise<void>;
+    private deleteAuthenticator;
     /**
      * 各フィールドにデータを設定します。
      * <pre>
@@ -66,6 +69,6 @@ export declare class MfaForm extends Form {
     /**
      * 認証機器登録を行います。
      */
-    regist(): Promise<void>;
+    private regist;
 }
 //# sourceMappingURL=MfaForm.d.ts.map

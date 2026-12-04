@@ -24,7 +24,7 @@ export class PasswordCheckForm extends Form {
 	/**
 	 * HTMLエレメントとの対応付けを行います。
 	 */
-	public attach(): void {
+	public override attach(): void {
 		super.attach();
 		this.get('checkPasswordButton')!.on("click", () => {
 			void this.checkPassword();

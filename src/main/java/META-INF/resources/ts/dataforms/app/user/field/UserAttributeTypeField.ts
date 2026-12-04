@@ -26,7 +26,7 @@ export class UserAttributeTypeField extends EnumTypeSingleSelectField {
 	 * ユーザ属性を変更されたタイミングで、ユーザ属性値の選択肢を変更します。
 	 * </pre>
 	 */
-	public attach(): void {
+	public override attach(): void {
 		super.attach();
 		this.get()!.on("change", (ev: JQuery.ChangeEvent) => {
 			logger.dir(ev);
@@ -55,7 +55,7 @@ export class UserAttributeTypeField extends EnumTypeSingleSelectField {
 	 * </pre>
 	 * @param v 値。
 	 */
-	public setValue(v: string | number | null): void {
+	public override setValue(v: string | number | null): void {
 		logger.log('UserAttributeTypeField setValue=' + v);
 		super.setValue(v);
 	}

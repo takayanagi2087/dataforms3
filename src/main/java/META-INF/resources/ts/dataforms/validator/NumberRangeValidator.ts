@@ -36,7 +36,7 @@ export class NumberRangeValidator extends FieldValidator {
 	 * @param v 値。
 	 * @returns バリデーション結果。
 	 */
-	public validate(v: string | null | undefined): boolean {
+	public override validate(v: string | null | undefined): boolean {
 		if (this.isBlank(v)) {
 			return true;
 		}
@@ -54,7 +54,7 @@ export class NumberRangeValidator extends FieldValidator {
 	 * エラーメッセージを取得します。
 	 * @returns エラーメッセージ。
 	 */
-	public getMessage(dspname: string): string {
+	public override getMessage(dspname: string): string {
 		return MessagesUtil.getMessage(this.messageKey, dspname, "" + this.min, "" + this.max);
 	}
 }

@@ -65,7 +65,7 @@ export class Dialog extends DataForms {
 	 * Dialogから派生したクラスかどうかを判定します。
 	 * @return Dialogから派生したクラスの場合true。
 	 */
-	public isDialog(): boolean {
+	public override isDialog(): boolean {
 		return true;
 	}
 
@@ -74,7 +74,7 @@ export class Dialog extends DataForms {
 	 * <pre>
 	 * </pre>
 	 */
-	public init(): void {
+	public override init(): void {
 		super.init();
 		let dlgdiv = $('body').find(this.convertSelector('#' + this.selectorEscape(this.id)));
 		if (dlgdiv.length == 0) {
@@ -101,7 +101,7 @@ export class Dialog extends DataForms {
 	 * #closeButtonのイベント処理を登録します。
 	 * </pre>
 	 */
-	public attach(): void {
+	public override attach(): void {
 		super.attach();
 		this.get('closeButton')!.on("click", () => {
 			this.close();

@@ -108,7 +108,7 @@ export class FileField extends Field<any, FileFieldValue | null> {
 	 * 削除チェックボックス、ダウンロードリンクなどの設定を行います。
 	 * </pre>
 	 */
-	public attach(): void {
+	public override attach(): void {
 		const comp = this.get();
 		if (comp != null) {
 			this.addElements(comp);
@@ -125,7 +125,7 @@ export class FileField extends Field<any, FileFieldValue | null> {
 				$(ev.currentTarget).hide();
 				this.delFile();
 			});
-			comp.change((ev) => {
+			comp.on("change", (ev) => {
 				this.adjustIdIndex($(ev.currentTarget));
 				this.selectFile($(ev.currentTarget));
 			});
@@ -236,7 +236,7 @@ export class FileField extends Field<any, FileFieldValue | null> {
 	 *
 	 * @param value 値。
 	 */
-	public setValue(value: FileFieldValue | null): void {
+	public override setValue(value: FileFieldValue | null): void {
 		const comp = this.get();
 		const tag = comp!.prop('tagName');
 		const linkid = this.id + '_link';
@@ -292,7 +292,7 @@ export class FileField extends Field<any, FileFieldValue | null> {
 	 * FileField系のクラスは非推奨UploadFieldの利用を推奨。
 	 * @return 値。
 	 */
-	public getValue(): any {
+	public override getValue(): any {
 		let ret = String(this.get()!.val() ?? '');
 		if (ret.length == 0) {
 			const fnid = this.id + '_link';
@@ -309,7 +309,7 @@ export class FileField extends Field<any, FileFieldValue | null> {
 	 * </pre>
 	 * @returns 検証結果。問題が発生しなければnullを返します。
 	 */
-	public validate(): ValidationError | null {
+	public override validate(): ValidationError | null {
 		const val = this.getValue();
 		this.value = val;
 		if (this.validators != null) {

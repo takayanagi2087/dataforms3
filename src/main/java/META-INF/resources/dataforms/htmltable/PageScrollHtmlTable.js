@@ -3,6 +3,15 @@
  */
 'use strict';
 import { HtmlTable } from './HtmlTable.js';
+/*type QueryResultForm = Form & {
+    changePage():void;
+};*/
+/*
+type SortableField = {
+    id: string;
+    currentSortOrder: string;
+    sortOrder: string;
+};*/
 /**
  * @class PageScrollHtmlTable
  * ページスクロールHTMLテーブルクラス。

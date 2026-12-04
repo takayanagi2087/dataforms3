@@ -26,19 +26,19 @@ export declare class NumberField extends Field<number | null, number | string | 
      * @param v 数値文字列。
      * @returns カンマを追加した文字列。
      */
-    addComma(v: string): string;
+    protected addComma(v: string): string;
     /**
      * カンマを削除します。
      * @param v カンマを含む文字列。
      * @returns カンマを削除した文字列。
      */
-    delComma(v: string): string;
+    protected delComma(v: string): string;
     /**
      * 小数点以下の桁数を調節します。
      * @param v 値。
      * @return 小数点以下の桁数を調整した文字列。
      */
-    adjustScale(v: string | null): string;
+    protected adjustScale(v: string | null): string;
     /**
      * 値を設定します。
      * @param value 設定値。

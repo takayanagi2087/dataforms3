@@ -18,7 +18,7 @@ export class VarcharField extends TextField {
 	/**
 	 * コンストラクタ。
 	 */
-	constructor() {
+	public constructor() {
 		super();
 	}
 }

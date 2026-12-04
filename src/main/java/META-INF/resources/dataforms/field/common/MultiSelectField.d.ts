@@ -11,6 +11,10 @@ import { SelectField } from './SelectField.js';
  */
 export declare class MultiSelectField extends SelectField<Array<string | number> | null, Array<string | number> | null> {
     /**
+     * コンストラクタ。
+     */
+    constructor();
+    /**
      * 対応するコンポーネントに値を設定します。
      * <pre>
      * 対応するのは、マルチ選択可能なselectまたは同一nameを持つチェックボックスです。

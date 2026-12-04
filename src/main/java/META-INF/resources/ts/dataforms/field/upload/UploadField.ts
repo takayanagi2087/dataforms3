@@ -129,7 +129,7 @@ export class UploadField extends Field<UploadFile | null, UploadFile | null> {
 	 * 削除チェックボックス、ダウンロードリンクなどの設定を行います。
 	 * </pre>
 	 */
-	public attach(): void {
+	public override attach(): void {
 		const comp = this.get();
 		if (comp != null) {
 			this.addElements(comp);
@@ -616,7 +616,7 @@ export class UploadField extends Field<UploadFile | null, UploadFile | null> {
 	 *
 	 * @param value 値。
 	 */
-	public setValue(value: UploadFile | null): void {
+	public override setValue(value: UploadFile | null): void {
 		logger.log('UploadField value=', value);
 		const comp = this.get();
 		if (comp != null) {
@@ -694,7 +694,7 @@ export class UploadField extends Field<UploadFile | null, UploadFile | null> {
 	 * 
 	 * FIXME: 戻り値を UploadFileValue | nullにすべき。
 	 */
-	public getValue(): UploadFile | null {
+	public override getValue(): UploadFile | null {
 		let ret: UploadFile | null = null;
 		const filename = String(this.get()!.val() ?? '');
 		if (filename.length > 0) {
@@ -733,7 +733,7 @@ export class UploadField extends Field<UploadFile | null, UploadFile | null> {
 	 * </pre>
 	 * @returns 検証結果。問題が発生しなければnullを返します。
 	 */
-	public validate(): ValidationError | null {
+	public override validate(): ValidationError | null {
 		const val = this.getValue();
 		this.value = val;
 		if (this.validators != null) {

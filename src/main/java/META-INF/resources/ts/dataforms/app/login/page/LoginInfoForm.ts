@@ -75,7 +75,7 @@ export class LoginInfoForm extends Form {
 	/**
 	 * ページの各エレメントとの対応付け.
 	 */
-	public attach(): void {
+	public override attach(): void {
 		super.attach();
 		if (this.userRegistPage != null) {
 			this.get('regUserButton')!.on("click", () => {

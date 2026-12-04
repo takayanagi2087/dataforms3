@@ -12,9 +12,13 @@ import { Field } from './Field.js';
  */
 export declare class TextField extends Field<string | null, string | null> {
     /**
-     * 値を設定します。
-     * @param value 設定値。
+     * コンストラクタ。
      */
+    constructor();
+    /**
+ * 値を設定します。
+ * @param value 設定値。
+ */
     setValue(value: string | null): void;
 }
 //# sourceMappingURL=TextField.d.ts.map

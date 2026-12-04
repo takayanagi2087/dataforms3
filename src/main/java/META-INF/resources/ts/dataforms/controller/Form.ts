@@ -234,7 +234,7 @@ export class Form extends WebComponent {
 	/**
 	 * フォームを初期化します。
 	 */
-	public init(): void {
+	public override init(): void {
 		super.init();
 		this.initField(this.fieldList);
 		this.initHtmlTable(this.htmlTableList);
@@ -245,7 +245,7 @@ export class Form extends WebComponent {
 	 * Formから派生したクラスかどうかを判定します。
 	 * @return Formから派生したクラスの場合true。
 	 */
-	public isForm(): boolean {
+	public override isForm(): boolean {
 		return true;
 	}
 
@@ -265,7 +265,7 @@ export class Form extends WebComponent {
 	 * 以下のボタンが存在した場合、イベント処理を登録します。
 	 * #newButton ... 「新規登録」ボタンの処理.
 	 */
-	public attach(): void {
+	public override attach(): void {
 		if (this.htmlPath != null) {
 			const fhtml = $('<div>' + this.additionalHtmlText + '</div>').find('form').html() ?? '';
 			let obj = this.get();

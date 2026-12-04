@@ -35,7 +35,7 @@ export class DateField extends DateTimeField {
 	 * 各種フォーマットの設定と、Datapickerの設定を行います。
 	 * </pre>
 	 */
-	public attach(): void {
+	public override attach(): void {
 		super.attach();
 		const comp = this.get();
 		if (!comp!.prop('readonly')) {
@@ -142,7 +142,7 @@ export class DateField extends DateTimeField {
 	 * @param comp 値を設定するコンポーネント。
 	 * @param value 値。
 	 */
-	public setInputValue(comp: JQuery, value: string | number | null): void {
+	public override setInputValue(comp: JQuery, value: string | number | null): void {
 		const v = this.getFormatedText(value);
 		if (v != null) {
 			comp.val(v);
@@ -156,7 +156,7 @@ export class DateField extends DateTimeField {
 	 * @param comp 値を設定するコンポーネント。
 	 * @param value 値。
 	 */
-	public setTextValue(comp: JQuery, value: string | number | null): void {
+	public override setTextValue(comp: JQuery, value: string | number | null): void {
 		if (value == null) {
 			comp.text('');
 		} else {
@@ -176,7 +176,7 @@ export class DateField extends DateTimeField {
 	 * DateFieldはIDが変わると、datepickerの動作がおかしくなるため、このメソッドで、datepickerを再作成を行います。
 	 * </pre>
 	 */
-	public onIdChange(): void {
+	public override onIdChange(): void {
 		(this.get() as any).datepicker('destroy');
 		this.setDatepicker();
 	}
@@ -189,7 +189,7 @@ export class DateField extends DateTimeField {
 	 * DateFieldの場合datepickerを削除します。
 	 * </pre>
 	 */
-	public onDestroy(): void {
+	public override onDestroy(): void {
 		(this.get() as any).datepicker('destroy');
 		super.onDestroy();
 	}
@@ -200,7 +200,7 @@ export class DateField extends DateTimeField {
 	 * ボタンの表示/非表示制御を追加します。
 	 * </pre>
 	 */
-	public lock(lk: boolean): void {
+	public override lock(lk: boolean): void {
 		super.lock(lk);
 		const tbtn = this.get()!.next('.ui-datepicker-trigger:first');
 		if (lk) {

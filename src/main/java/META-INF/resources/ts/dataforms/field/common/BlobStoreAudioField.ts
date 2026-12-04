@@ -16,14 +16,14 @@ export class BlobStoreAudioField extends AudioField {
 	/**
 	 * コンストラクタ。
 	 */
-	constructor() {
+	public constructor() {
 		super();
 	}
 
 	/**
 	 * HTMLエレメントとの対応付けを行います。
 	 */
-	attach() {
+	public override attach() {
 		super.attach();
 	}
 }

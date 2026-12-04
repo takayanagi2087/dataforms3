@@ -50,7 +50,7 @@ export class EditForm extends Form {
 	 * #backButton ... 「戻る」ボタンの処理.
 	 * </pre>
 	 */
-	public attach(): void {
+	public override attach(): void {
 		super.attach();
 		this.get('confirmButton')!.on("click", () => {
 			void this.confirm();
@@ -217,7 +217,7 @@ export class EditForm extends Form {
 	 * 各フィールドに取得データを設定し、編集モードにします。
 	 * </pre>
 	 */
-	public async newData(): Promise<void> {
+	public override async newData(): Promise<void> {
 		try {
 			const title = MessagesUtil.getMessage('message.editformtitle.new');
 			this.get('editFormTitle')!.text(title);
@@ -339,7 +339,7 @@ export class EditForm extends Form {
 	 * </pre>
 	 * @param data フォームデータ.
 	 */
-	public setFormData(data: Record<string, unknown>): void {
+	public override setFormData(data: Record<string, unknown>): void {
 		super.setFormData(data);
 		if (this.saveMode == 'new') {
 			this.get('deleteButton')!.hide();

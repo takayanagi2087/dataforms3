@@ -47,7 +47,7 @@ export class QueryResultForm extends Form {
 	 * #nextPageButton ... 次ページボタン。
 	 * </pre>
 	 */
-	public attach(): void {
+	public override attach(): void {
 		super.attach();
 		this.queryResult = null;
 		this.get('linesPerPage')!.on("change", () => {

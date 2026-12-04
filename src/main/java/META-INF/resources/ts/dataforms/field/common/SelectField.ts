@@ -37,7 +37,7 @@ export class SelectField<GET_TYPE, SET_TYPE> extends Field<GET_TYPE, SET_TYPE> {
 	 * setOptionListを呼び出し、選択肢を設定します。
 	 * </pre>
 	 */
-	public attach(): void {
+	public override attach(): void {
 		super.attach();
 		this.setOptionList();
 		if (this.calcEventField) {
@@ -59,7 +59,7 @@ export class SelectField<GET_TYPE, SET_TYPE> extends Field<GET_TYPE, SET_TYPE> {
 	 * 対応するHTMLの要素を取得する.
 	 * @returns 対応するHTMLエレメント。
 	 */
-	public get(id?: string): JQuery | null {
+	public override get(id?: string): JQuery | null {
 		let el = super.get();
 		if (el != null) {
 			if (el.length === 0) {
@@ -103,7 +103,7 @@ export class SelectField<GET_TYPE, SET_TYPE> extends Field<GET_TYPE, SET_TYPE> {
 	 * @param comp コンポーネント。
 	 * @param value 値。
 	 */
-	public setTextValue(comp: JQuery, value: unknown): void {
+	public override setTextValue(comp: JQuery, value: unknown): void {
 		if (this.optionList != null) {
 			if (value == null) {
 				comp.text('');

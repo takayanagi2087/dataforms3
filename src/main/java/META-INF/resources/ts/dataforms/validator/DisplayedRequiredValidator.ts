@@ -28,7 +28,7 @@ export class DisplayedRequiredValidator extends RequiredValidator {
 	 * @param v 値。
 	 * @returns バリデーション結果。
 	 */
-	public validate(v: string | null | undefined): boolean {
+	public override validate(v: string | null | undefined): boolean {
 		const form = this.getParentForm();
 		if (form != null) {
 			const parent = form.get(this.parent.id);

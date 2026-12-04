@@ -17,7 +17,7 @@ export class BackupForm extends Form {
 	/**
 	 * HTMLエレメントとの対応付けを行います。
 	 */
-	public attach(): void {
+	public override attach(): void {
 		super.attach();
 		this.get('backupButton')!.on("click", () => {
 			void this.backup();
@@ -28,7 +28,7 @@ export class BackupForm extends Form {
 	/**
 	 * バックアップ処理。
 	 */
-	async backup(): Promise<void> {
+	private async backup(): Promise<void> {
 		try {
 			const dataforms = this.parent as DataForms;
 			dataforms.resetErrorStatus();

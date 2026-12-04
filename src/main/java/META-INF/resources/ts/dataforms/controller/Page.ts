@@ -175,7 +175,7 @@ export class Page extends DataForms {
 	 * Pagegから派生したクラスかどうかを判定します。
 	 * @return Pageから派生したクラスの場合true。
 	 */
-	public isPage(): boolean {
+	public override isPage(): boolean {
 		return true;
 	}
 
@@ -329,7 +329,7 @@ export class Page extends DataForms {
 	 * ブラウザの戻るボタンでフォームの制御を行うかどうかを返します。
 	 * @returns Pageクラスではweb.xmlの設定値を返します。
 	 */
-	public isBrowserBackEnabled(): boolean {
+	public override isBrowserBackEnabled(): boolean {
 		if (this.browserBackButton == 'disabled') {
 			return false;
 		} else {
@@ -347,7 +347,7 @@ export class Page extends DataForms {
 	 * @param title タイトル。
 	 * @param url タイトル。
 	 */
-	public pushState(state: unknown, title: string, url: string): void {
+	public override pushState(state: unknown, title: string, url: string): void {
 		if (this.browserBackButton == 'enabled') {
 			logger.log('poshstate=' + state);
 			history.pushState(state, title, url);
@@ -364,7 +364,7 @@ export class Page extends DataForms {
 	 * @param title タイトル。
 	 * @param url タイトル。
 	 */
-	public replaceState(state: unknown, title: string, url: string): void {
+	public override replaceState(state: unknown, title: string, url: string): void {
 		if (this.browserBackButton == 'enabled') {
 			logger.log('replacestate=' + state);
 			history.replaceState(state, title, url);
@@ -429,7 +429,7 @@ export class Page extends DataForms {
 	/**
 	 * ページの初期化処理を行います。
 	 */
-	public async init(): Promise<void> {
+	public override async init(): Promise<void> {
 		try {
 			super.init();
 			this.configureLogger();
@@ -488,7 +488,7 @@ export class Page extends DataForms {
 	/**
 	 * エレメントとの対応付けを行います。
 	 */
-	public attach(): void {
+	public override attach(): void {
 		const thisPage = this;
 		super.attach();
 		$(this.convertSelector('#showMenuButton')).click(() => {

@@ -34,7 +34,7 @@ export class ImageField extends FileField {
 	 * 削除チェックボックス、ダウンロードリンクなどの設定を行います。
 	 * </pre>
 	 */
-	attach(): void {
+	public override attach(): void {
 		super.attach();
 		const thisField = this;
 		const linkid = this.id + '_link';
@@ -68,7 +68,7 @@ export class ImageField extends FileField {
 	 * ファイルの選択処理。
 	 * @param fld ファイルフィールド。
 	 */
-	selectFile(fld: JQuery): void {
+	public override selectFile(fld: JQuery): void {
 		super.selectFile(fld);
 		const thumbid = this.id + '_thm'; // サムネイルID.
 		const thumb = this.parent.get(thumbid);
@@ -78,7 +78,7 @@ export class ImageField extends FileField {
 	/**
 	 * 削除チェックボックスの処理を行います。
 	 */
-	delFile(): void {
+	public override delFile(): void {
 		super.delFile();
 		// サムネイルの表示制御を追加。
 		const thumbid = this.id + '_thm'; // サムネイルID.
@@ -91,7 +91,7 @@ export class ImageField extends FileField {
 	 * @param inputFile ファイルフィールド。
 	 * @param thumb サムネイル。
 	 */
-	previewImage(inputFile: JQuery, thumb: JQuery): void {
+	public previewImage(inputFile: JQuery, thumb: JQuery): void {
 		const fileList = (inputFile.get()[0] as HTMLInputElement).files;
 		if (fileList != null && fileList.length > 0) {
 			const fileReader = new FileReader();
@@ -111,7 +111,7 @@ export class ImageField extends FileField {
 	 * 指定されたURLの画像を表示します。
 	 * @param img イメージ。
 	 */
-	showImage(img: any): void {
+	public showImage(img: any): void {
 		logger.log('img=' + JSON.stringify(img));
 		if (this.parent.id == 'imageForm') {
 			return;
@@ -142,7 +142,7 @@ export class ImageField extends FileField {
 	 * ファイルフィールドに付随する各種コンポーネントを配置します。
 	 * @param comp ファイルフィールド。
 	 */
-	addElements(comp: JQuery): void {
+	public override addElements(comp: JQuery): void {
 		let htmlstr = this.additionalHtmlText as string;
 		let html = htmlstr.replace(/\$\{fieldId\}/g, this.id);
 		html = html.replace(/\$\{width\}/g, String(this.thumbnailWidth));
@@ -164,7 +164,7 @@ export class ImageField extends FileField {
 	 *
 	 * @param value 値。
 	 */
-	setValue(value: any): void {
+	public override setValue(value: any): void {
 		super.setValue(value as any);
 		const thumbid = this.id + '_thm'; // サムネイルID.
 		const thumb = this.parent.get(thumbid);

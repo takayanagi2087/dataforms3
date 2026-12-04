@@ -29,7 +29,7 @@ export class DateTimeValidator extends FieldValidator {
 	 * @param v 値。
 	 * @returns バリデーション結果。
 	 */
-	public validate(v: string | null | undefined): boolean {
+	public override validate(v: string | null | undefined): boolean {
 		let dateFormat = MessagesUtil.getMessage(this.dateFormatKey);
 
 		if (this.isBlank(v)) {
@@ -46,7 +46,7 @@ export class DateTimeValidator extends FieldValidator {
 	 * エラーメッセージを取得します。
 	 * @returns エラーメッセージ。
 	 */
-	public getMessage(dspname: string): string {
+	public override getMessage(dspname: string): string {
 		const dateFormat = MessagesUtil.getMessage(this.dateFormatKey);
 		const ret = MessagesUtil.getMessage(this.messageKey, dspname, dateFormat);
 		return ret;

@@ -37,7 +37,7 @@ export class ZipCodeField extends CharField {
 	/**
 	 * HTMLの要素との対応付けを行います。
 	 */
-	public attach(): void {
+	public override attach(): void {
 		super.attach();
 		this.get()!.on("change", (ev) => {
 			const comp = $(ev.currentTarget);

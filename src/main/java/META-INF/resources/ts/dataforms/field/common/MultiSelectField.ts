@@ -13,6 +13,13 @@ import { SelectField } from './SelectField.js';
  */
 export class MultiSelectField extends SelectField<Array<string | number> | null, Array<string | number> | null>  {
 	/**
+	 * コンストラクタ。
+	 */
+	public constructor() {
+		super();
+	}
+
+	/**
 	 * 対応するコンポーネントに値を設定します。
 	 * <pre>
 	 * 対応するのは、マルチ選択可能なselectまたは同一nameを持つチェックボックスです。
@@ -20,7 +27,7 @@ export class MultiSelectField extends SelectField<Array<string | number> | null,
 	 * @param value 値。
 	 *
 	 */
-	public setValue(value: Array<string | number> | null): void {
+	public override setValue(value: Array<string | number> | null): void {
 		const comp = this.get();
 		if (comp != null) {
 			if (comp.length > 0) {
@@ -66,7 +73,7 @@ export class MultiSelectField extends SelectField<Array<string | number> | null,
 	 * @param comp コンポーネント。
 	 * @param value 値。
 	 */
-	public setTextValue(comp: JQuery, value: Array<string | number> | null): void {
+	public override setTextValue(comp: JQuery, value: Array<string | number> | null): void {
 		let v = '';
 		if (value != null) {
 			for (let i = 0; i < value.length; i++) {
@@ -90,7 +97,7 @@ export class MultiSelectField extends SelectField<Array<string | number> | null,
 	 * 値を取得します。
 	 * @return 値。
 	 */
-	public getValue(): Array<string | number> | null {
+	public override getValue(): Array<string | number> | null {
 		const comp = this.get();
 		if (comp != null) {
 			const tag = comp.prop('tagName');

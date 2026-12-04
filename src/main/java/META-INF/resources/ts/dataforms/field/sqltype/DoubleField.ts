@@ -15,7 +15,7 @@ export class DoubleField extends NumberField {
 	/**
 	 * コンストラクタ。
 	 */
-	constructor() {
+	public constructor() {
 		super();
 	}
 }

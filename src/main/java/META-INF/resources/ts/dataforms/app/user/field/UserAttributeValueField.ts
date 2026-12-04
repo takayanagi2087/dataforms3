@@ -28,7 +28,7 @@ export class UserAttributeValueField extends EnumOptionSingleSelectField {
 	 * </pre>
 	 * @param v 値。
 	 */
-	public setValue(v: string | number | null): void {
+	public override setValue(v: string | number | null): void {
 		logger.log('UserAttributeValueField setValue=' + v);
 		// この設定処理は選択肢がそろっていないので空振りします。
 		super.setValue(v);

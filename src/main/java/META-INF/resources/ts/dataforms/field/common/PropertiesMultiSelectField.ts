@@ -22,7 +22,7 @@ export class PropertiesMultiSelectField extends MultiSelectField {
 	/**
 	 * HTMLエレメントとの対応付けを行います。
 	 */
-	public attach() {
+	public override attach() {
 		super.attach();
 	}
 }

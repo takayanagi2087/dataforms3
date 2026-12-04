@@ -22,14 +22,14 @@ export class ImageDialog extends Dialog {
 	/**
 	 * HTMLエレメントとの対応付けを行います。
 	 */
-	public attach(): void {
+	public override attach(): void {
 		super.attach();
 	}
 
 	/**
 	 * 閉じる際に画像をクリアします。
 	 */
-	public close(): void {
+	public override close(): void {
 		const imgfld = this.getComponent('imageForm')!.getComponent('image') as Field;
 		imgfld.setValue(null);
 		super.close();

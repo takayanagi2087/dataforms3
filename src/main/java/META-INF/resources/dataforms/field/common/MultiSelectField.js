@@ -11,6 +11,12 @@ import { SelectField } from './SelectField.js';
  */
 export class MultiSelectField extends SelectField {
     /**
+     * コンストラクタ。
+     */
+    constructor() {
+        super();
+    }
+    /**
      * 対応するコンポーネントに値を設定します。
      * <pre>
      * 対応するのは、マルチ選択可能なselectまたは同一nameを持つチェックボックスです。

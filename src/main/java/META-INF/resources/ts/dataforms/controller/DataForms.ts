@@ -39,7 +39,7 @@ export class DataForms extends WebComponent {
 	 * DataFormsから派生したクラスかどうかを判定します。
 	 * @return DataFormsから派生したクラスの場合true。
 	 */
-	public isDataForms(): boolean {
+	public override isDataForms(): boolean {
 		return true;
 	}
 
@@ -58,7 +58,7 @@ export class DataForms extends WebComponent {
 	/**
 	 * 初期化処理を行います。
 	 */
-	public init(): void {
+	public override init(): void {
 		super.init();
 	}
 
@@ -68,7 +68,7 @@ export class DataForms extends WebComponent {
 	 * QueryForm,QueryResultForm,EditFormの存在をチェックし、適切適切な状態を設定します。
 	 * </pre>
 	 */
-	public attach(): void {
+	public override attach(): void {
 		let editMode = true;
 		const qf = this.get('queryForm');
 		if (qf != null && qf.length > 0) {

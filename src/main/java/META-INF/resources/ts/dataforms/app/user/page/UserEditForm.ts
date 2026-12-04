@@ -25,11 +25,11 @@ export class UserEditForm extends EditForm {
 	/**
 	 * HTMLエレメントとの対応付けを行います。
 	 */
-	public attach(): void {
+	public override attach(): void {
 		super.attach();
 	}
 
-	public toEditMode(): void {
+	public override toEditMode(): void {
 		super.toEditMode();
 		if (this.saveMode == 'new') {
 			this.find('.passwordTr').show();
@@ -46,7 +46,7 @@ export class UserEditForm extends EditForm {
 	 * データの設定。
 	 * @param data 表示データ。
 	 */
-	public setFormData(data: Record<string, unknown>): void {
+	public override setFormData(data: Record<string, unknown>): void {
 		logger.log('data=', data);
 		super.setFormData(data);
 	}
