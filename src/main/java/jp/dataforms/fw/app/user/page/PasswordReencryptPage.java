@@ -8,7 +8,8 @@ import jp.dataforms.fw.util.CryptUtil;
 
 
 /**
- * ページクラス。
+ * パスワード再暗号化ページ。
+ * TODO:不可逆パスワードへの変換に対応する。
  */
 public class PasswordReencryptPage extends AdminPage {
 	/**
