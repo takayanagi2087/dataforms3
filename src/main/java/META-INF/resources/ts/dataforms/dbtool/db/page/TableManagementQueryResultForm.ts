@@ -237,7 +237,9 @@ export class TableManagementQueryResultForm extends QueryResultForm {
 	 * 結果テーブルへイベントハンドラを設定します。
 	 * @param queryResult 検索結果。
 	 */
-	private setTableEventHandler(queryResult: any[] | null | undefined): void {
+	public setTableEventHandler(): void {
+		const tbl = this.getComponent("queryResult") as HtmlTable;
+		const queryResult = tbl.getTableData();
 		if (queryResult != null) {
 			for (let i = 0; i < queryResult.length; i++) {
 				const id = `queryResult[${i}].className`;
@@ -328,8 +330,8 @@ export class TableManagementQueryResultForm extends QueryResultForm {
 	 */
 	public override setFormData(result: any): void {
 		super.setFormData(result);
-		const queryResult = result.queryResult;
-		this.setTableEventHandler(queryResult);
+//		const queryResult = result.queryResult;
+		this.setTableEventHandler();
 	}
 
 	/**

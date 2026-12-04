@@ -33,7 +33,7 @@ export declare class TableManagementQueryResultForm extends QueryResultForm {
      * 結果テーブルへイベントハンドラを設定します。
      * @param queryResult 検索結果。
      */
-    private setTableEventHandler;
+    setTableEventHandler(): void;
     /**
      * 問い合わせフォームを表示します。
      */

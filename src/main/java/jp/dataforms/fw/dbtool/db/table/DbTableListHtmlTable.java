@@ -1,4 +1,4 @@
-package jp.dataforms.fw.devtool.db.table;
+package jp.dataforms.fw.dbtool.db.table;
 
 import jp.dataforms.fw.devtool.field.ClassNameField;
 import jp.dataforms.fw.field.common.PresenceField;

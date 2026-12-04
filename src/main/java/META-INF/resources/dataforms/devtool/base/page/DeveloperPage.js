@@ -1,11 +1,8 @@
 /**
  * @fileOverview {@link DeveloperPage}クラスを記述したファイルです。
  */
-
 'use strict';
-
 import { BasePage } from '../../../app/base/page/BasePage.js';
-
 /**
  * @class DeveloperPage
  * 開発者ページクラス。
@@ -15,6 +12,10 @@ import { BasePage } from '../../../app/base/page/BasePage.js';
  * @extends BasePage
  */
 export class DeveloperPage extends BasePage {
-
+    /**
+     * コンストラクタ。
+     */
+    constructor() {
+        super();
+    }
 }
-
