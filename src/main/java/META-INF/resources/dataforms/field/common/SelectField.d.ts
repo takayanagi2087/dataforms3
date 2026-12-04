@@ -17,7 +17,13 @@ type SelectOption = {
  *
  */
 export declare class SelectField<GET_TYPE, SET_TYPE> extends Field<GET_TYPE, SET_TYPE> {
+    /**
+     * 空白オプションあり。
+     */
     blankOption: boolean;
+    /**
+     * 選択オプション。
+     */
     optionList: SelectOption[] | null;
     /**
      * コンストラクタ。

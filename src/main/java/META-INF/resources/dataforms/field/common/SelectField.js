@@ -13,7 +13,6 @@ import { Field } from '../base/Field.js';
  *
  */
 export class SelectField extends Field {
-    optionList = null;
     /**
      * コンストラクタ。
      */
