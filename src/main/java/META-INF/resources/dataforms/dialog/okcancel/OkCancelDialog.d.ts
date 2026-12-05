@@ -2,9 +2,7 @@
  * @fileOverview {@link OkCancelDialog} クラスを記述したファイルです。
  */
 import { Dialog } from '../../controller/Dialog.js';
-type OkCancelDialogParameter = Record<string, unknown> & {
-    formData: Record<string, unknown>;
-};
+import { OkCancelForm } from './OkCancelForm.js';
 /**
  * @class AlertDialog
  *
@@ -24,7 +22,7 @@ export declare class OkCancelDialog extends Dialog {
      * OkCancelFormのインスタンスを取得します。
      * @return OkCancelFormのインスタンス。
      */
-    private getOkCancelForm;
+    protected getOkCancelForm(): OkCancelForm;
     /**
      * フォームの初期化処理を行います。
      * @param p フォームデータ。
@@ -32,12 +30,13 @@ export declare class OkCancelDialog extends Dialog {
      * p.formDataの内容をフォームに設定します。
      * </pre>
      */
-    setFormData(p: OkCancelDialogParameter): void;
+    setFormData(p: any): void;
     /**
      * モーダル表示処理。
      * @param p パラメータ。
+     * @return 入力結果。
      */
-    doModal(p: OkCancelDialogParameter): Promise<Record<string, unknown> | null>;
+    doModal(p: any): Promise<Record<string, unknown> | null>;
     /**
      * フォームの結果を取得します。
      * @return フォームの処理結果。
@@ -50,5 +49,4 @@ export declare class OkCancelDialog extends Dialog {
      */
     protected beforeClose(ev: JQuery.Event, ui: unknown): void;
 }
-export {};
 //# sourceMappingURL=OkCancelDialog.d.ts.map

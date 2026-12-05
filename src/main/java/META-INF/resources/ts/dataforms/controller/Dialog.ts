@@ -14,6 +14,7 @@ type DialogOptions = Record<string, unknown> & {
 	beforeClose: (ev: JQuery.Event, ui: unknown) => void;
 };
 
+
 /**
  * @class Dialog
  *

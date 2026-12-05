@@ -5,9 +5,6 @@
 import { Dialog } from '../../controller/Dialog.js';
 import { OkCancelForm } from './OkCancelForm.js';
 
-type OkCancelDialogParameter = Record<string, unknown> & {
-	formData: Record<string, unknown>;
-};
 
 /**
  * @class AlertDialog
@@ -39,7 +36,7 @@ export class OkCancelDialog extends Dialog {
 	 * OkCancelFormのインスタンスを取得します。
 	 * @return OkCancelFormのインスタンス。
 	 */
-	private getOkCancelForm(): OkCancelForm {
+	protected getOkCancelForm(): OkCancelForm {
 		const formId = Object.keys(this.formMap)[0];
 		logger.log('form = ' + formId);
 		const frm = this.getComponent(formId);
@@ -53,7 +50,7 @@ export class OkCancelDialog extends Dialog {
 	 * p.formDataの内容をフォームに設定します。
 	 * </pre>
 	 */
-	public setFormData(p: OkCancelDialogParameter): void {
+	public setFormData(p: any): void {
 		const frm = this.getOkCancelForm();
 		logger.log('initForm data = ', p);
 		frm.setFormData(p.formData);
@@ -62,8 +59,9 @@ export class OkCancelDialog extends Dialog {
 	/**
 	 * モーダル表示処理。
 	 * @param p パラメータ。
+	 * @return 入力結果。
 	 */
-	public async doModal(p: OkCancelDialogParameter): Promise<Record<string, unknown> | null > {
+	public async doModal(p: any): Promise<Record<string, unknown> | null > {
 		// フォームの処理結果を返すためのpromiseを作成。
 		const ret = new Promise<Record<string, unknown> | null >((resolv) => {
 			this.#resolv = resolv;

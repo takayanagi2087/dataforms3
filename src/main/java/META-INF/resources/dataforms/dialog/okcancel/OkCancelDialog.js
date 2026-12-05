@@ -50,6 +50,7 @@ export class OkCancelDialog extends Dialog {
     /**
      * モーダル表示処理。
      * @param p パラメータ。
+     * @return 入力結果。
      */
     async doModal(p) {
         // フォームの処理結果を返すためのpromiseを作成。
