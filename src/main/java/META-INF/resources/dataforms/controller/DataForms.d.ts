@@ -58,13 +58,9 @@ export declare class DataForms extends WebComponent {
     /**
      * エラー情報を表示します。
      * @param errors エラー情報の配列。
-     * <pre>
      * 配列の各要素は以下のような形式のオブジェクトです。
-     * {
      * 		message: エラーメッセージ.
      * 		fieldId: エラーの発生したフィールドID.
-     * }
-     * </pre>
      * @param form エラーの発生したフォーム。
      */
     setErrorInfo(errors: ValidationError[], form: Form): void;

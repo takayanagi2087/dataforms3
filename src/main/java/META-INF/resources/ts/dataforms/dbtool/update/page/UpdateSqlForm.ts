@@ -43,7 +43,7 @@ export class UpdateSqlForm extends Form {
 
 	/**
 	 * SQL作成用バリデーション。
-	 * @return
+	 * @return バリデーション結果。
 	 */
 	private validateForGenerateSql(): boolean {
 		const pname = this.get('packageName')!.val() as string;

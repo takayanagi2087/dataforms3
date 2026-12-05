@@ -36,16 +36,12 @@ declare function initFrame(): void;
  * </pre>
  * @extends DataForms
  * @prop userInfo ログインしているユーザ情報。形式は以下の通り。<br/>
- * <pre>
- * {
  *  "userId":1000, // ユーザID
  *  "loginId":"developer", // ログインID.
  *  "mailAddress":"", // メールアドレス
  *  "userName":"developer", // ユーザ名
  *  "userLevel":"developer", // ユーザレベル
  *   ... 以下ユーザに設定されたユーザ属性
- *  }
- * </pre>
  */
 export class Page extends DataForms {
 	/**

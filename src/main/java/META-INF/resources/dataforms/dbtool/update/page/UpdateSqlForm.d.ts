@@ -18,7 +18,7 @@ export declare class UpdateSqlForm extends Form {
     attach(): void;
     /**
      * SQL作成用バリデーション。
-     * @return
+     * @return バリデーション結果。
      */
     private validateForGenerateSql;
     /**
