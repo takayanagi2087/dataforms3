@@ -4,7 +4,6 @@
 import { WebComponent } from '../controller/WebComponent.js';
 import { Field } from '../field/base/Field.js';
 import { ValidationError } from '../validator/ValidationError.js';
-type TableRowData = Record<string, any>;
 /**
  * @class HtmlTable
  * HTMLテーブルクラス。
@@ -44,7 +43,7 @@ type TableRowData = Record<string, any>;
 export declare class HtmlTable extends WebComponent {
     fields: Field[];
     trLine: string;
-    tableData: TableRowData[] | null;
+    tableData: Record<string, any>[] | null;
     columnWidthList: number[];
     tableWidth: number;
     fieldList: any[];
@@ -196,12 +195,12 @@ export declare class HtmlTable extends WebComponent {
      * @param list ソートするリスト。
      * @returns ソート結果。
      */
-    sort<T extends TableRowData>(list: T[]): T[];
+    sort<T extends Record<string, any>>(list: T[]): T[];
     /**
      * カラムの設定に従った、ソートされたリストを取得します。
      * @returns ソートされたリスト。
      */
-    getSortedList(): TableRowData[];
+    getSortedList(): Record<string, any>[];
     /**
      * ソートを行います。
      * @param col ソートするカラム。
@@ -236,14 +235,14 @@ export declare class HtmlTable extends WebComponent {
      * @param idx 行。
      * @param line フォームデータ。
      */
-    setRowData(idx: number, line: TableRowData): void;
+    setRowData(idx: number, line: Record<string, any>): void;
     /**
      * 指定行のデータを更新する.
      * 行編集後の更新用.
      * @param line 行.
      * @param rowData 行のみのデータ.
      */
-    updateRowData(line: number, rowData: TableRowData): void;
+    updateRowData(line: number, rowData: Record<string, any>): void;
     /**
      * テーブルに対するテータ設定を行います。
      * @param formData フォームのデータ。
@@ -263,12 +262,12 @@ export declare class HtmlTable extends WebComponent {
      * テーブルに対するテータ設定を行います。
      * @param list テーブルデータ。
      */
-    setTableData(list: TableRowData[] | null): void;
+    setTableData(list: Record<string, any>[] | null): void;
     /**
      * テーブルに保存されているデータを取得します。
      * @return テーブルデータ。
      */
-    getTableData(): TableRowData[];
+    getTableData(): Record<string, any>[];
     /**
      * テーブルのバリデーションを行います。
      * @returns バリデーション結果。
@@ -324,5 +323,4 @@ export declare class HtmlTable extends WebComponent {
      */
     getRowCount(): number;
 }
-export {};
 //# sourceMappingURL=HtmlTable.d.ts.map

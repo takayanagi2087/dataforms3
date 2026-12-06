@@ -2,7 +2,6 @@
  * @fileOverview {@link EditableHtmlTable}クラスを記述したファイルです。
  */
 import { HtmlTable } from './HtmlTable.js';
-type TableRowData = Record<string, any>;
 /**
  * @class EditableHtmlTable
  * 編集可能なHTMLテーブルクラス。
@@ -96,11 +95,10 @@ export declare class EditableHtmlTable extends HtmlTable {
      * テーブルに対するテータ設定を行います。
      * @param list テーブルデータ。
      */
-    setTableData(list: TableRowData[] | null): void;
+    setTableData(list: Record<string, any>[] | null): void;
     /**
      * 必須マークを設定します。
      */
     setRequiredMark(): void;
 }
-export {};
 //# sourceMappingURL=EditableHtmlTable.d.ts.map

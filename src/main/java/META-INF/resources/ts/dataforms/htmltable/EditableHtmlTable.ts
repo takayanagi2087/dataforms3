@@ -7,7 +7,7 @@
 import { MessagesUtil } from '../util/MessagesUtil.js';
 import { HtmlTable } from './HtmlTable.js';
 
-type TableRowData = Record<string, any>;
+// type TableRowData = Record<string, any>;
 
 /**
  * @class EditableHtmlTable
@@ -348,7 +348,7 @@ export class EditableHtmlTable extends HtmlTable {
 	 * テーブルに対するテータ設定を行います。
 	 * @param list テーブルデータ。
 	 */
-	public override setTableData(list: TableRowData[] | null): void {
+	public override setTableData(list: Record<string, any>[] | null): void {
 		const ckid = this.id + ".sortable";
 		const ck = this.parent!.get(ckid);
 		ck!.prop("checked", false);

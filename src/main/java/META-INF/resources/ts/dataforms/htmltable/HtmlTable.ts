@@ -11,7 +11,7 @@ import { ValidationError } from '../validator/ValidationError.js';
 
 // type ComponentMap = Record<string, WebComponent>;
 
-type TableRowData = Record<string, any>;
+// export type TableRowData = Record<string, any>;
 
 /**
  * @class HtmlTable
@@ -52,7 +52,7 @@ type TableRowData = Record<string, any>;
 export class HtmlTable extends WebComponent {
 	fields: Field[];
 	trLine: string;
-	tableData: TableRowData[] | null;
+	tableData: Record<string, any>[] | null;
 	columnWidthList: number[];
 	tableWidth: number;
 
@@ -543,7 +543,7 @@ export class HtmlTable extends WebComponent {
 	 * @param list ソートするリスト。
 	 * @returns ソート結果。
 	 */
-	public sort<T extends TableRowData>(list: T[]): T[] {
+	public sort<T extends Record<string, any>>(list: T[]): T[] {
 		let sflg = false;
 		for (let i = 0; i < this.fields.length; i++) {
 			const field = this.fields[i] as any;
@@ -586,7 +586,7 @@ export class HtmlTable extends WebComponent {
 	 * カラムの設定に従った、ソートされたリストを取得します。
 	 * @returns ソートされたリスト。
 	 */
-	public getSortedList(): TableRowData[] {
+	public getSortedList(): Record<string, any>[] {
 		const list = (this.tableData ?? []).concat();
 		return this.sort(list);
 	}
@@ -682,7 +682,7 @@ export class HtmlTable extends WebComponent {
 	 * @param idx 行。
 	 * @param line フォームデータ。
 	 */
-	public setRowData(idx: number, line: TableRowData): void {
+	public setRowData(idx: number, line: Record<string, any>): void {
 		for (let i = 0; i < this.fields.length; i++) {
 			const orgf = this.fields[i];
 			const f = this.getRowField(idx, orgf);
@@ -696,7 +696,7 @@ export class HtmlTable extends WebComponent {
 	 * @param line 行.
 	 * @param rowData 行のみのデータ.
 	 */
-	public updateRowData(line: number, rowData: TableRowData): void {
+	public updateRowData(line: number, rowData: Record<string, any>): void {
 		for (let i = 0; i < this.fields.length; i++) {
 			const orgf = this.fields[i];
 			const f = this.getRowField(line, orgf);
@@ -752,7 +752,7 @@ export class HtmlTable extends WebComponent {
 	 * テーブルに対するテータ設定を行います。
 	 * @param list テーブルデータ。
 	 */
-	public setTableData(list: TableRowData[] | null): void {
+	public setTableData(list: Record<string, any>[] | null): void {
 		this.tableData = list;
 		if (list != null) {
 			this.find('tbody').empty();
@@ -773,10 +773,10 @@ export class HtmlTable extends WebComponent {
 	 * テーブルに保存されているデータを取得します。
 	 * @return テーブルデータ。
 	 */
-	public getTableData(): TableRowData[] {
-		const list: TableRowData[] = [];
+	public getTableData(): Record<string, any>[] {
+		const list: Record<string, any>[] = [];
 		for (let r = 0; r < this.getRowCount(); r++) {
-			const m: TableRowData = {};
+			const m: Record<string, any> = {};
 			for (let c = 0; c < this.fieldList.length; c++) {
 				const f = this.getRowField(r, this.fieldList[c].id);
 				m[this.fieldList[c].id] = f.getValue();
