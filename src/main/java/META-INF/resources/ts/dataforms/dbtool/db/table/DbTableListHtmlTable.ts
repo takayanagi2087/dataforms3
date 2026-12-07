@@ -44,7 +44,7 @@ export class DbTableListHtmlTable extends HtmlTable {
 	 * @param col ラベルのエレメント。
 	 * @return ソート結果リスト。
 	 */
-	public override sortTable(col: any): void {
+	public override sortTable(col: JQuery<HTMLElement>): void {
 		super.sortTable(col);
 		const form = this.parent as TableManagementQueryResultForm;
 		form.setTableEventHandler();

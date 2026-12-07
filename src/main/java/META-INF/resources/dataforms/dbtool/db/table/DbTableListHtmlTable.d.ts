@@ -26,6 +26,6 @@ export declare class DbTableListHtmlTable extends HtmlTable {
      * @param col ラベルのエレメント。
      * @return ソート結果リスト。
      */
-    sortTable(col: any): void;
+    sortTable(col: JQuery<HTMLElement>): void;
 }
 //# sourceMappingURL=DbTableListHtmlTable.d.ts.map
