@@ -1,4 +1,4 @@
-type ClickCallback = (ev: JQuery.Event) => void;
+type ClickCallback = (ev: JQuery.ClickEvent) => void;
 /**
  * 1つのコンポーネントでクリックとダブルクリックを分けて処理する為のクラスです。
  *

@@ -3,7 +3,7 @@
  */
 'use strict';
 
-type ClickCallback = (ev: JQuery.Event) => void;
+type ClickCallback = (ev: JQuery.ClickEvent) => void;
 
 /**
  * 1つのコンポーネントでクリックとダブルクリックを分けて処理する為のクラスです。
@@ -18,7 +18,7 @@ export class ClickHandler {
 	/**
 	 * クリックイベント。
 	 */
-	#ev: JQuery.Event | null = null;
+	#ev: JQuery.ClickEvent | null = null;
 
 	/**
 	 * クリック時のメソッド。
@@ -51,7 +51,7 @@ export class ClickHandler {
 	 * @param click クリック処理メソッド。
 	 * @param dblclick ダブルクリック処理メソッド。
 	 */
-	#handleClick(ev: JQuery.Event, click: ClickCallback, dblclick: ClickCallback): void {
+	#handleClick(ev: JQuery.ClickEvent, click: ClickCallback, dblclick: ClickCallback): void {
 		this.#ev = ev;
 
 		// 300ms後にクリック数を判定。
