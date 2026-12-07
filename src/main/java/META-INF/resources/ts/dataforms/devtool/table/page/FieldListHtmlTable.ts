@@ -14,6 +14,14 @@ import { Form } from '../../../controller/Form.js';
  */
 export class FieldListHtmlTable extends EditableHtmlTable {
 	/**
+	 * コンストラクタ。
+	 */
+	public constructor() {
+		super();
+	}
+
+	
+	/**
 	 * HTMLエレメントとの対応付けを行います。
 	 */
 	public override attach(): void {

@@ -18,6 +18,10 @@ interface TableGeneratorResult {
  */
 export declare class TableGeneratorQueryResultForm extends QueryResultForm {
     /**
+     * コンストラクタ。
+     */
+    constructor();
+    /**
      * HTMLエレメントとの対応付けを行います。
      */
     attach(): void;

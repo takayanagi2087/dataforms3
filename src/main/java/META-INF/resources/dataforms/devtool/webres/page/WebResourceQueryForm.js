@@ -1,11 +1,8 @@
 /**
  * @fileOverview {@link WebResourceQueryForm}クラスを記述したファイルです。
  */
-
 'use strict';
-
 import { QueryForm } from "../../../controller/QueryForm.js";
-
 /**
  * @class WebResourceQueryForm
  * Webリソース検索フォームクラス。
@@ -15,22 +12,21 @@ import { QueryForm } from "../../../controller/QueryForm.js";
  * @extends QueryForm
  */
 export class WebResourceQueryForm extends QueryForm {
-	/**
-	 * HTMLエレメントフォームとの対応付けを行います。
-	 *
-	 */
-	attach() {
-		super.attach();
-		this.get("checkAllTypeButton").click(() => {
-			this.find("[name='webComponentTypeList']").each((_, el) => {
-				$(el).prop("checked", true);
-			});
-		});
-		this.get("uncheckAllTypeButton").click(() => {
-			this.find("[name='webComponentTypeList']").each((_, el) => {
-				$(el).prop("checked", false);
-			});
-		});
-	}
+    /**
+     * HTMLエレメントフォームとの対応付けを行います。
+     *
+     */
+    attach() {
+        super.attach();
+        this.get("checkAllTypeButton").on("click", () => {
+            this.find("[name='webComponentTypeList']").each((_, el) => {
+                $(el).prop("checked", true);
+            });
+        });
+        this.get("uncheckAllTypeButton").on("click", () => {
+            this.find("[name='webComponentTypeList']").each((_, el) => {
+                $(el).prop("checked", false);
+            });
+        });
+    }
 }
-

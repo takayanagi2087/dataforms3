@@ -11,6 +11,12 @@ import { QueryResultForm } from '../../../controller/QueryResultForm.js';
  */
 export class TableGeneratorQueryResultForm extends QueryResultForm {
     /**
+     * コンストラクタ。
+     */
+    constructor() {
+        super();
+    }
+    /**
      * HTMLエレメントとの対応付けを行います。
      */
     attach() {

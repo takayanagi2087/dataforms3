@@ -27,6 +27,13 @@ interface TableGeneratorResult {
  */
 export class TableGeneratorQueryResultForm extends QueryResultForm {
 	/**
+	 * コンストラクタ。
+	 */
+	public constructor() {
+		super();
+	}
+
+	/**
 	 * HTMLエレメントとの対応付けを行います。
 	 */
 	public override attach(): void {

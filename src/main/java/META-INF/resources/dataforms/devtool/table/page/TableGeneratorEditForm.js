@@ -11,6 +11,12 @@ import { EditForm } from '../../../controller/EditForm.js';
  */
 export class TableGeneratorEditForm extends EditForm {
     /**
+     * コンストラクタ。
+     */
+    constructor() {
+        super();
+    }
+    /**
      * HTMLエレメントとの対応付けを行います。
      */
     attach() {

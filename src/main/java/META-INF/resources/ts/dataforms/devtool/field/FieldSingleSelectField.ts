@@ -52,7 +52,7 @@ export class FieldSingleSelectField extends VarcharSingleSelectField {
 	public getTableFieldInfo(): any {
 		const tbl = this.getParentForm().getComponent('tableFieldList') as TableFieldHtmlTable;
 		logger.log('tbl=', tbl);
-		return tbl.getTableFieldInfo(this.get()!.val());
+		return tbl.getTableFieldInfo(this.get()!.val() as string);
 	}
 
 	/**

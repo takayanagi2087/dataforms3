@@ -10,6 +10,12 @@ import { EditableHtmlTable } from '../../../htmltable/EditableHtmlTable.js';
  */
 export class FieldListHtmlTable extends EditableHtmlTable {
     /**
+     * コンストラクタ。
+     */
+    constructor() {
+        super();
+    }
+    /**
      * HTMLエレメントとの対応付けを行います。
      */
     attach() {
