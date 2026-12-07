@@ -20,7 +20,7 @@ export class QueryOrTableClassNameField extends QueryClassNameField {
      */
     attach() {
         super.attach();
-        logger.debug('QueryOrTableClassNameField');
+        logger.log('QueryOrTableClassNameField');
         logger.dir(this);
     }
     /**

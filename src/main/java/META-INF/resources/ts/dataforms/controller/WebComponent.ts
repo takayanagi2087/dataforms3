@@ -20,17 +20,6 @@ interface PageInfoComponent {
 	validatorList?: Record<string, PageInfoComponent>;
 }
 
-/*
-interface ComponentClassInfo {
-	id: string;
-	jsClass: string;
-	[key: string]: unknown;
-
-interface PageRuntime {
-	contextPath: string;
-}
-}*/
-
 
 declare global {
 

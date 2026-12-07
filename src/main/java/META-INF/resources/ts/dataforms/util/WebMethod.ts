@@ -7,15 +7,6 @@
 import { MessagesUtil } from './MessagesUtil.js';
 import { JsonResponse } from '../response/JsonResponse.js';
 
-
-interface JQueryElementCollection {
-	length: number;
-	attr(name: string): string | undefined;
-	val(): unknown;
-	each(callback: (index: number, element: Element) => void): void;
-}
-
-
 type WebMethodParam =
 	| string
 	| FormData
@@ -23,17 +14,9 @@ type WebMethodParam =
 	| null
 	| undefined;
 
-interface JsonResult {
-	key: string;
-	message: string;
-}
-
-interface JsonResponseData {
-	status?: unknown;
-	result?: JsonResult;
-	[key: string]: unknown;
-}
-
+/**
+ * HTTPリクエストの初期化情報。
+ */
 interface WebMethodInit extends RequestInit {
 	headers: Record<string, string>;
 }
@@ -73,7 +56,7 @@ export class WebMethod {
 //	private errorMessagesArea: string;
 	private contentType: string | null;
 	private init: WebMethodInit;
-	public headers?: Headers; // FIXME:Form.jsをForm.tsに変換したときエラーするはず。
+	public headers: Headers | null; // FIXME:Form.jsをForm.tsに変換したときエラーするはず。
 	private paramType?: string;
 
 	constructor(m: string) {
@@ -89,12 +72,13 @@ export class WebMethod {
 			redirect: 'follow',
 			headers: {}
 		};
+		this.headers = null;
 	}
 
 	/**
 	 * アプリケーション例外発生時の処理です。
 	 */
-	protected async onCatchApplicationException(data: JsonResponseData): Promise<never | void> {
+	protected async onCatchApplicationException(data: JsonResponse): Promise<never | void> {
 		if (data.result?.key === 'error.auth') {
 			window.location.href =
 				currentPage.contextPath
@@ -216,7 +200,7 @@ export class WebMethod {
 	 */
 	protected async getResponseObject(
 		r: Response
-	): Promise<JsonResponseData | Record<string, unknown> | string | Blob | null> {
+	): Promise<JsonResponse | Record<string, unknown> | string | Blob | null> {
 		if (r.redirected) {
 			window.location.href = r.url;
 			return null;
@@ -224,7 +208,7 @@ export class WebMethod {
 
 		if (this.contentType?.includes('application/json')) {
 			logger.log('received json');
-			const data = await r.json() as JsonResponseData;
+			const data = await r.json() as JsonResponse;
 
 			if (data.status != null) {
 				if (data.status === JsonResponse.SUCCESS || data.status === JsonResponse.INVALID) {
@@ -277,7 +261,7 @@ export class WebMethod {
 	 * 指定したformをメソッドに対してPostします。
 	 */
 	public async submit(form: JQuery): Promise<
-		JsonResponseData | Record<string, unknown> | string | Blob | null 
+		JsonResponse | Record<string, unknown> | string | Blob | null 
 		> {
 		const ff = form.find("input[type='file']");
 
@@ -292,7 +276,7 @@ export class WebMethod {
 	 * ファイルアップロードなしでPostします。
 	 */
 	public async submitWithoutFile(form: JQuery): Promise<
-		JsonResponseData | Record<string, unknown> | string | Blob | null
+		JsonResponse | Record<string, unknown> | string | Blob | null
 	> {
 		let data = form.serialize();
 
@@ -314,7 +298,7 @@ export class WebMethod {
 	 * FormData形式でPostします。
 	 */
 	public async submitWithFile(form: JQuery): Promise<
-		JsonResponseData | Record<string, unknown> | string | Blob | null
+		JsonResponse | Record<string, unknown> | string | Blob | null
 	> {
 		this.paramType = WebMethod.PARAM_TYPE_FORM_DATA;
 		const formData = new FormData(form.get(0) as HTMLFormElement);

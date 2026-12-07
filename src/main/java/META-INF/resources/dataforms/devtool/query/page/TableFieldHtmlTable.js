@@ -2,9 +2,6 @@
  * @fileOverview {@link TableFieldHtmlTable}クラスを記述したファイルです。
  */
 'use strict';
-// import { JsonResponse } from '../../../response/JsonResponse.js';
-// import { MessagesUtil } from '../../../util/MessagesUtil.js';
-// import { ValidationError } from '../../../validator/ValidationError.js';
 import { HtmlTable } from '../../../htmltable/HtmlTable.js';
 /**
  * @class TableFieldHtmlTable

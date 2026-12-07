@@ -3,6 +3,11 @@
  */
 import { SingleSelectField } from '../../../field/common/SingleSelectField.js';
 import { JsonResponse } from '../../../response/JsonResponse.js';
+/*
+type PasskeyOption = {
+    value: string | number;
+    name: string;
+};*/
 /**
  * @class PasskeySingleSelectField
  *

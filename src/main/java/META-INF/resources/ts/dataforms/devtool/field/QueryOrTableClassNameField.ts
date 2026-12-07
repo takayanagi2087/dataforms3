@@ -6,7 +6,6 @@
 
 import { QueryClassNameField } from './QueryClassNameField.js';
 
-declare const logger: any;
 
 /**
  * @class QueryOrTableClassNameField
@@ -26,7 +25,7 @@ export class QueryOrTableClassNameField extends QueryClassNameField {
 	 */
 	public override attach(): void {
 		super.attach();
-		logger.debug('QueryOrTableClassNameField');
+		logger.log('QueryOrTableClassNameField');
 		logger.dir(this);
 	}
 

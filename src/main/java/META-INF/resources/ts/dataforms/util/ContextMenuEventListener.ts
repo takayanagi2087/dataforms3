@@ -5,9 +5,11 @@
 
 import { LongTapHandler } from './LongTapHandler.js';
 
+/*
 declare const currentPage: {
 	getPlatform(): string;
 };
+*/
 
 type ContextMenuCallback = (ev: JQuery.Event) => void;
 

@@ -5,8 +5,6 @@
 import { WebComponent } from '../controller/WebComponent.js';
 import { Field } from '../field/base/Field.js';
 import { MessagesUtil } from '../util/MessagesUtil.js';
-// type ComponentMap = Record<string, WebComponent>;
-// export type TableRowData = Record<string, any>;
 /**
  * @class HtmlTable
  * HTMLテーブルクラス。

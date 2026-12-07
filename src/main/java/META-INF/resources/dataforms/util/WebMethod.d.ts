@@ -1,16 +1,8 @@
 /**
  * @fileOverview {@link WebMethod}クラスを記述したファイルです。
  */
+import { JsonResponse } from '../response/JsonResponse.js';
 type WebMethodParam = string | FormData | Record<string, unknown> | null | undefined;
-interface JsonResult {
-    key: string;
-    message: string;
-}
-interface JsonResponseData {
-    status?: unknown;
-    result?: JsonResult;
-    [key: string]: unknown;
-}
 /**
  * @class WebMethod
  *
@@ -36,13 +28,13 @@ export declare class WebMethod {
     private method;
     private contentType;
     private init;
-    headers?: Headers;
+    headers: Headers | null;
     private paramType?;
     constructor(m: string);
     /**
      * アプリケーション例外発生時の処理です。
      */
-    protected onCatchApplicationException(data: JsonResponseData): Promise<never | void>;
+    protected onCatchApplicationException(data: JsonResponse): Promise<never | void>;
     /**
      * システム例外発生時の処理を行います。
      */
@@ -58,7 +50,7 @@ export declare class WebMethod {
     /**
      * Responseに応じた適切なオブジェクトを取得します。
      */
-    protected getResponseObject(r: Response): Promise<JsonResponseData | Record<string, unknown> | string | Blob | null>;
+    protected getResponseObject(r: Response): Promise<JsonResponse | Record<string, unknown> | string | Blob | null>;
     /**
      * 非同期メソッドを呼び出します。
      */
@@ -69,15 +61,15 @@ export declare class WebMethod {
     /**
      * 指定したformをメソッドに対してPostします。
      */
-    submit(form: JQuery): Promise<JsonResponseData | Record<string, unknown> | string | Blob | null>;
+    submit(form: JQuery): Promise<JsonResponse | Record<string, unknown> | string | Blob | null>;
     /**
      * ファイルアップロードなしでPostします。
      */
-    submitWithoutFile(form: JQuery): Promise<JsonResponseData | Record<string, unknown> | string | Blob | null>;
+    submitWithoutFile(form: JQuery): Promise<JsonResponse | Record<string, unknown> | string | Blob | null>;
     /**
      * FormData形式でPostします。
      */
-    submitWithFile(form: JQuery): Promise<JsonResponseData | Record<string, unknown> | string | Blob | null>;
+    submitWithFile(form: JQuery): Promise<JsonResponse | Record<string, unknown> | string | Blob | null>;
 }
 export {};
 //# sourceMappingURL=WebMethod.d.ts.map

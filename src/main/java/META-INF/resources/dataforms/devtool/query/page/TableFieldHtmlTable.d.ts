@@ -1,14 +1,8 @@
 /**
  * @fileOverview {@link TableFieldHtmlTable}クラスを記述したファイルです。
  */
+import { SelectOption } from '../../../field/common/SelectField.js';
 import { HtmlTable } from '../../../htmltable/HtmlTable.js';
-interface FieldSelectOption {
-    value: string;
-    name: string;
-    fieldType: string;
-    fieldClassName: string;
-    tableClassName: string;
-}
 /**
  * @class TableFieldHtmlTable
  *
@@ -40,7 +34,7 @@ export declare class TableFieldHtmlTable extends HtmlTable {
      * @param fclass 関数フィールドクラス。
      * @return 選択肢リスト。
      */
-    getFieldSelectOption(fclass: string | null): FieldSelectOption[];
+    getFieldSelectOption(fclass: string | null): SelectOption[];
     /**
      * テーブル参照IDからテーブルフィールド情報を取得します。
      * @param refId 参照フィールドID。
@@ -48,5 +42,4 @@ export declare class TableFieldHtmlTable extends HtmlTable {
      */
     getTableFieldInfo(refId: string): Record<string, any> | null;
 }
-export {};
 //# sourceMappingURL=TableFieldHtmlTable.d.ts.map

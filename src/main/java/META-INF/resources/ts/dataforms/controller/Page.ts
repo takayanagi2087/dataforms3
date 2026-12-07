@@ -8,7 +8,7 @@ import { Dialog } from './Dialog.js';
 import { WebMethod } from '../util/WebMethod.js';
 import { MessagesUtil } from '../util/MessagesUtil.js';
 
-declare let currentPage: Page;
+//declare let currentPage: Page;
 declare let logger: Console & { debug?: (...args: unknown[]) => void };
 declare function initFrame(): void;
 
@@ -429,7 +429,7 @@ export class Page extends DataForms {
 		try {
 			super.init();
 			this.configureLogger();
-			logger.debug?.('queryString=' + window.location.search);
+			logger.log('queryString=' + window.location.search);
 			logger.info('language=' + this.getLanguage());
 			($.datepicker as any).setDefaults(($.datepicker as any).regional[this.getLanguage()]);
 			// ページの構造情報を取得.

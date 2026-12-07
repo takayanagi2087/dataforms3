@@ -2,10 +2,25 @@
  * @fileOverview {@link QueryResultForm}クラスを記述したファイルです。
  */
 import { Form } from './Form.js';
+/**
+ * 問い合わせ結果情報。
+ */
 type QueryResultData = {
+    /**
+     * ヒット件数。
+     */
     hitCount: number;
+    /**
+     * ページ数。
+     */
     linesPerPage: number;
+    /**
+     * 検索結果データ。
+     */
     queryResult: Array<Record<string, unknown>>;
+    /**
+     * オプションデータ。
+     */
     [key: string]: unknown;
 };
 /**

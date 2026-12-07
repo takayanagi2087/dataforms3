@@ -5,12 +5,33 @@
 import { DataForms } from './DataForms.js';
 
 
+/**
+ * 対アログオプション。
+ */
 type DialogOptions = Record<string, unknown> & {
+	/**
+	 * モーダル。
+	 */
 	modal: boolean;
+	/**
+	 * タイトル。
+	 */
 	title: string;
+	/**
+	 * 幅。
+	 */
 	width: number | string;
+	/**
+	 * 高さ。
+	 */
 	height: number | string;
+	/**
+	 * サイズ変更可能。
+	 */
 	resizable: boolean;
+	/**
+	 * クローズ前の処理。
+	 */
 	beforeClose: (ev: JQuery.Event, ui: unknown) => void;
 };
 

@@ -2,14 +2,15 @@
  * @fileOverview {@link PasskeySingleSelectField}クラスを記述したファイルです。
  */
 
+import { SelectOption } from '../../../field/common/SelectField.js';
 import { SingleSelectField } from '../../../field/common/SingleSelectField.js';
 import { JsonResponse } from '../../../response/JsonResponse.js';
 
-
+/*
 type PasskeyOption = {
 	value: string | number;
 	name: string;
-};
+};*/
 
 /**
  * @class PasskeySingleSelectField
@@ -40,7 +41,7 @@ export class PasskeySingleSelectField extends SingleSelectField {
 			const method = this.getWebMethod('getPasskeyList');
 			const r = await method.execute('loginId=' + loginId);
 			if (r.status == JsonResponse.SUCCESS) {
-				const options = r.result as PasskeyOption[];
+				const options = r.result as SelectOption[];
 				this.setOptionList(options);
 				if (options.length > 0) {
 					this.get()!.val(options[0].value);

@@ -345,7 +345,7 @@ export class Page extends DataForms {
         try {
             super.init();
             this.configureLogger();
-            logger.debug?.('queryString=' + window.location.search);
+            logger.log('queryString=' + window.location.search);
             logger.info('language=' + this.getLanguage());
             $.datepicker.setDefaults($.datepicker.regional[this.getLanguage()]);
             // ページの構造情報を取得.

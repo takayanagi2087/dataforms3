@@ -6,7 +6,6 @@ import { MessagesUtil } from '../../util/MessagesUtil.js';
 import { SimpleDateFormat } from '../../util/SimpleDateFormat.js';
 import { DateTimeField } from '../base/DateTimeField.js';
 
-declare const logger: { log: (...args: unknown[]) => void };
 
 /**
  * @class DateField

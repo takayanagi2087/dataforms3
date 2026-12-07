@@ -39,4 +39,4 @@ export declare class WebResourceQueryResultForm extends QueryResultForm {
     setFormData(result: WebResourceQueryResultData): void;
 }
 export {};
-//# sourceMappingURL=WebResourceQueryResultData.d.ts.map
+//# sourceMappingURL=WebResourceQueryResultForm.d.ts.map

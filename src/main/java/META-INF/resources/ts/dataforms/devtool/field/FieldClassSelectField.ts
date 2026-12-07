@@ -9,7 +9,6 @@
 // import { ValidationError } from '../../validator/ValidationError.js';
 import { VarcharSingleSelectField } from '../../field/common/VarcharSingleSelectField.js';
 
-declare const logger: any;
 
 /**
  * @class FieldClassSelectField

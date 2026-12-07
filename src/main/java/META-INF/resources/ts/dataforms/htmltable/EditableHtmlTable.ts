@@ -7,7 +7,6 @@
 import { MessagesUtil } from '../util/MessagesUtil.js';
 import { HtmlTable } from './HtmlTable.js';
 
-// type TableRowData = Record<string, any>;
 
 /**
  * @class EditableHtmlTable

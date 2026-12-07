@@ -3,10 +3,13 @@
  */
 
 import { Field } from '../base/Field.js';
-
-type SelectOption = {
+/**
+ * 選択肢オプション情報。
+ */
+export type SelectOption = {
+	value: string;
 	name: string;
-	value: unknown;
+	[key: string]: unknown; 
 };
 
 /**

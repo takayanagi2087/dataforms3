@@ -11,12 +11,26 @@ import { DataForms } from '../../../controller/DataForms.js';
 import { Dialog } from '../../../controller/Dialog.js';
 import { JsonResponse } from '../../../response/JsonResponse.js';
 
-
+/**
+ * 認証オプション情報。
+ */
 type AuthOptionResponse = {
 	result: {
+		/**
+		 * 多要素認証を必須にする。
+		 */
 		mfaRequired: boolean;
+		/**
+		 * TOTPを必須にする。
+		 */
 		useTotp: boolean;
+		/**
+		 * リカバリーコード利用可能フラグ。
+		 */
 		recoveryCode: boolean;
+		/**
+		 * パスワードを必須にする。
+		 */
 		passwordRequired: boolean;
 	};
 };

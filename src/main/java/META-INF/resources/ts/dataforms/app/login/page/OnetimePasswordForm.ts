@@ -6,8 +6,6 @@ import { JsonResponse } from '../../../response/JsonResponse.js';
 import { DataForms } from '../../../controller/DataForms.js';
 import { Form } from '../../../controller/Form.js';
 
-declare const currentPage: any;
-
 /**
  * @class OnetimePasswordForm
  *

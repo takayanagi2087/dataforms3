@@ -11,6 +11,7 @@
 		"skipLibCheck": true,
 		"forceConsistentCasingInFileNames": true,
 		"noImplicitOverride": true,
+		"strictFunctionTypes": true,
 		"types":["jquery", "jqueryui"]
 	},
 	"include": [

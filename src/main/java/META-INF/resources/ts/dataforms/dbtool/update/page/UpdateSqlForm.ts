@@ -10,8 +10,6 @@ import { MessagesUtil } from '../../../util/MessagesUtil.js';
 import { Form } from '../../../controller/Form.js';
 import { DataForms } from '../../../controller/DataForms.js';
 
-declare const currentPage: any;
-declare const logger: any;
 
 /**
  * @class UpdateSqlForm

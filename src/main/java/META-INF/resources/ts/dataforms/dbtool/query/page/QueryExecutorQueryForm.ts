@@ -7,7 +7,6 @@
 import { JsonResponse } from '../../../response/JsonResponse.js';
 import { QueryForm } from '../../../controller/QueryForm.js';
 
-declare const currentPage: any;
 
 /**
  * @class QueryExecutorQueryForm

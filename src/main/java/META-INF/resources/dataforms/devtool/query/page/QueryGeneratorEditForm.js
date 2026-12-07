@@ -5,15 +5,6 @@
 import { JsonResponse } from '../../../response/JsonResponse.js';
 import { MessagesUtil } from '../../../util/MessagesUtil.js';
 import { EditForm } from '../../../controller/EditForm.js';
-/*
-interface TableLike {
-    getColumnField(name: string): string;
-    getRowField(index: number, field: string): {
-        getValue(): string | null;
-        setValue(v: string): void;
-    };
-}
-*/
 /**
  * @class QueryGeneratorEditForm
  *

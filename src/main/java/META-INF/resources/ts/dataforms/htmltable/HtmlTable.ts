@@ -9,10 +9,6 @@ import { Field } from '../field/base/Field.js';
 import { MessagesUtil } from '../util/MessagesUtil.js';
 import { ValidationError } from '../validator/ValidationError.js';
 
-// type ComponentMap = Record<string, WebComponent>;
-
-// export type TableRowData = Record<string, any>;
-
 /**
  * @class HtmlTable
  * HTMLテーブルクラス。

@@ -2,9 +2,13 @@
  * @fileOverview {@link SelectField}クラスを記述したファイルです。
  */
 import { Field } from '../base/Field.js';
-type SelectOption = {
+/**
+ * 選択肢オプション情報。
+ */
+export type SelectOption = {
+    value: string;
     name: string;
-    value: unknown;
+    [key: string]: unknown;
 };
 /**
  * @class SelectField
@@ -74,5 +78,4 @@ export declare class SelectField<GET_TYPE, SET_TYPE> extends Field<GET_TYPE, SET
      */
     setOptionList(optlist?: SelectOption[] | null): void;
 }
-export {};
 //# sourceMappingURL=SelectField.d.ts.map

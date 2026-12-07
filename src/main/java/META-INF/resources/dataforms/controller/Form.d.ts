@@ -2,17 +2,12 @@
  * @fileOverview  * {@link Form}クラスを記述したファイルです。
  */
 import { ValidationError } from '../validator/ValidationError.js';
+import { WebMethod } from '../util/WebMethod.js';
 import { WebComponent } from './WebComponent.js';
 import { HtmlTable } from '../htmltable/HtmlTable.js';
 import { Field } from '../field/base/Field.js';
 type ContextMenuInstance = {
     init(): Promise<void> | void;
-};
-type WebMethod = {
-    headers: Headers;
-    submit(form: JQuery<HTMLElement>): Promise<unknown>;
-    submitWithoutFile(form: JQuery<HTMLElement>): Promise<unknown>;
-    submitWithFile(form: JQuery<HTMLElement>): Promise<unknown>;
 };
 type ValidationResponse = {
     result: Array<{

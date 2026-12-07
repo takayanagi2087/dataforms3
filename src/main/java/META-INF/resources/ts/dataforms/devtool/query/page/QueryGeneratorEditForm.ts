@@ -24,15 +24,6 @@ interface JoinConditionData {
 	joinTableList: JoinConditionRow[];
 }
 
-/*
-interface TableLike {
-	getColumnField(name: string): string;
-	getRowField(index: number, field: string): {
-		getValue(): string | null;
-		setValue(v: string): void;
-	};
-}
-*/
 /**
  * @class QueryGeneratorEditForm
  *

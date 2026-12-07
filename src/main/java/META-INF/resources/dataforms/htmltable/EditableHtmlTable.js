@@ -4,7 +4,6 @@
 'use strict';
 import { MessagesUtil } from '../util/MessagesUtil.js';
 import { HtmlTable } from './HtmlTable.js';
-// type TableRowData = Record<string, any>;
 /**
  * @class EditableHtmlTable
  * 編集可能なHTMLテーブルクラス。

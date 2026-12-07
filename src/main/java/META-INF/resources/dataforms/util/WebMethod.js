@@ -51,6 +51,7 @@ export class WebMethod {
             redirect: 'follow',
             headers: {}
         };
+        this.headers = null;
     }
     /**
      * アプリケーション例外発生時の処理です。

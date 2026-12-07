@@ -8,9 +8,18 @@ import { EditForm } from '../../../controller/EditForm.js';
  * ユーザ登録フォーム設定情報。
  */
 type UserRegistPageConfig = {
-		loginIdIsMail: boolean,
-		mailCheck: boolean,
-		sendUserEnableMail: boolean
+	/**
+	 * メールアドレスをログインIDとする。
+	 */
+	loginIdIsMail: boolean,
+	/**
+	 * メールアドレスのチェックを行う。
+	 */
+	mailCheck: boolean,
+	/**
+	 * ユーザ有効化ページのURLをメールする。
+	 */
+	sendUserEnableMail: boolean
 };
 
 /**

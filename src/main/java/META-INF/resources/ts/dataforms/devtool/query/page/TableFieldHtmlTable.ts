@@ -7,25 +7,8 @@
 // import { JsonResponse } from '../../../response/JsonResponse.js';
 // import { MessagesUtil } from '../../../util/MessagesUtil.js';
 // import { ValidationError } from '../../../validator/ValidationError.js';
+import { SelectOption } from '../../../field/common/SelectField.js';
 import { HtmlTable } from '../../../htmltable/HtmlTable.js';
-
-/*
-interface TableFieldRow {
-	fieldId: string;
-	fieldType: string;
-	tableAlias: string;
-	comment: string;
-	fieldFullClassName: string;
-	tableClassName: string;
-}
-*/
-interface FieldSelectOption {
-	value: string;
-	name: string;
-	fieldType: string;
-	fieldClassName: string;
-	tableClassName: string;
-}
 
 /**
  * @class TableFieldHtmlTable
@@ -116,10 +99,10 @@ export class TableFieldHtmlTable extends HtmlTable {
 	 * @param fclass 関数フィールドクラス。
 	 * @return 選択肢リスト。
 	 */
-	public getFieldSelectOption(fclass: string | null): FieldSelectOption[] {
+	public getFieldSelectOption(fclass: string | null): SelectOption[] {
 		logger.log("fclass = " + fclass);
 		const list = this.getTableData() as Record<string, any>[];
-		const optlist: FieldSelectOption[] = [];
+		const optlist: SelectOption[] = [];
 		logger.log("tableFieldList=", list);
 		for (let i = 0; i < list.length; i++) {
 			if (fclass != null) {
@@ -128,7 +111,7 @@ export class TableFieldHtmlTable extends HtmlTable {
 				}
 			}
 			const value = list[i].fieldId;
-			const opt: FieldSelectOption = {
+			const opt: SelectOption = {
 				value: list[i].tableAlias + "." + value,
 				name: list[i].tableAlias + "." + value + "(" + list[i].comment + ")",
 				fieldType: list[i].fieldType,

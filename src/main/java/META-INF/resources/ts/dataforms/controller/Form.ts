@@ -5,6 +5,7 @@
 'use strict';
 
 import { ValidationError } from '../validator/ValidationError.js';
+import { WebMethod } from '../util/WebMethod.js';
 import { WebComponent } from './WebComponent.js';
 import { DataForms } from './DataForms.js';
 import { EditForm } from './EditForm.js';
@@ -18,12 +19,13 @@ type ContextMenuInstance = {
 	init(): Promise<void> | void;
 };
 
+/*
 type WebMethod = {
 	headers: Headers;
 	submit(form: JQuery<HTMLElement>): Promise<unknown>;
 	submitWithoutFile(form: JQuery<HTMLElement>): Promise<unknown>;
 	submitWithFile(form: JQuery<HTMLElement>): Promise<unknown>;
-};
+};*/
 
 type ValidationResponse = {
 	result: Array<{
@@ -400,7 +402,7 @@ export class Form extends WebComponent {
 	 */
 	public downloadBlob(m: WebMethod, data: Blob): void {
 		// blobが来た場合。
-		const contentDisposition = m.headers.get('Content-Disposition');
+		const contentDisposition = m.headers!.get('Content-Disposition');
 		let filename = 'download';
 		if (contentDisposition != null && contentDisposition.length > 0) {
 			filename = decodeURIComponent(contentDisposition.replace('attachment; filename=', ''));
