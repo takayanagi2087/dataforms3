@@ -159,7 +159,7 @@ export class FileField extends Field<any, FileFieldValue | null> {
 		let filelist = '';
 		for (let i = 0; i < (el.files?.length ?? 0); i++) {
 			filelist += '<br/>';
-			filelist += el.files![i].name;
+			filelist += el.files![i]!.name;
 		}
 		selfile.html(filelist);
 

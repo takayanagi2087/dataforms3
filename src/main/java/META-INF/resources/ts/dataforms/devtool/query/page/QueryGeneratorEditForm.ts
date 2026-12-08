@@ -239,14 +239,14 @@ export class QueryGeneratorEditForm extends EditForm {
 		const ftbl = this.getComponent("fieldList") as FieldListHtmlTable;
 		const slist = ftbl.getTableData();
 		for (let i = 0; i < list.length; i++) {
-			if (list[i].sel == "1") {
+			if (list[i]!.sel == "1") {
 				const m: Record<string, unknown> = {};
-				m.fieldId = list[i].fieldId;
-				m.refFieldId = list[i].tableAlias + "." + list[i].fieldId;
+				m.fieldId = list[i]!.fieldId;
+				m.refFieldId = list[i]!.tableAlias + "." + list[i]!.fieldId;
 				m.funcFieldClassName = "1";
-				m.fieldClassName = list[i].fieldFullClassName;
-				m.tableClassName = list[i].tableClassName;
-				m.comment = list[i].comment;
+				m.fieldClassName = list[i]!.fieldFullClassName;
+				m.tableClassName = list[i]!.tableClassName;
+				m.comment = list[i]!.comment;
 				slist.push(m);
 			}
 		}
@@ -445,7 +445,7 @@ export class QueryGeneratorEditForm extends EditForm {
 				const f = table.getRowField(i, cf);
 				const v = f.getValue() as string;
 				if (v == null || v.length == 0) {
-					f.setValue(list[i].joinCondition);
+					f.setValue(list[i]!.joinCondition);
 				}
 			}
 		}

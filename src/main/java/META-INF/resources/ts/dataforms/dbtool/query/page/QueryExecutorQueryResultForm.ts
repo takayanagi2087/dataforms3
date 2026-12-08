@@ -44,10 +44,13 @@ export class QueryExecutorQueryResultForm extends QueryResultForm {
 		table.fields = [];
 		table.initField(queryResult.htmlTable.fieldList);
 		for (let i = 0; i < table.fields.length; i++) {
-			table.fields[i].realId = 'mainDiv.queryResultForm.queryResult[0].' + table.fields[i].id;
-			for (let j = 0; j < table.fields[i].validatorList.length; j++) {
-				table.fields[i].validatorList[j].realId =
-					'mainDiv.queryResultForm.queryResult[0].' + table.fields[i].validatorList[j].id;
+			const f = table.fields[i];
+			if (f !== undefined) {
+				f.realId = 'mainDiv.queryResultForm.queryResult[0].' + f.id;
+				for (let j = 0; j < f.validatorList.length; j++) {
+					f.validatorList[j].realId =
+						'mainDiv.queryResultForm.queryResult[0].' + f.validatorList[j].id;
+				}
 			}
 		}
 		table.trLine = queryResult.dataHtml;

@@ -127,7 +127,7 @@ export class TableFieldHtmlTable extends HtmlTable {
         for (let i = 0; i < list.length; i++) {
             const id = list[i].tableAlias + "." + list[i].fieldId;
             if (id == refId) {
-                ret = list[i];
+                ret = list[i] ?? {};
                 break;
             }
         }

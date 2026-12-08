@@ -37,7 +37,7 @@ export class OkCancelDialog extends Dialog {
 	 * @return OkCancelFormのインスタンス。
 	 */
 	protected getOkCancelForm(): OkCancelForm {
-		const formId = Object.keys(this.formMap)[0];
+		const formId = Object.keys(this.formMap)[0] ?? '';
 		logger.log('form = ' + formId);
 		const frm = this.getComponent(formId);
 		return frm as OkCancelForm;

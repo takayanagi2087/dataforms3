@@ -244,18 +244,21 @@ export class TableManagementQueryResultForm extends QueryResultForm {
                 });
             });
             for (let i = 0; i < queryResult.length; i++) {
-                logger.log('statusVal=' + queryResult[i].statusVal + ',differenceVal=' + queryResult[0].differenceVal);
-                if (queryResult[i].differenceVal === '1') {
-                    this.find(`#queryResult tbody tr:eq(${i})`).addClass('warnTr');
-                }
-                else {
-                    this.find(`#queryResult tbody tr:eq(${i})`).removeClass('warnTr');
-                }
-                if (queryResult[i].statusVal === '0') {
-                    this.find(`#queryResult tbody tr:eq(${i})`).addClass('errorTr');
-                }
-                else {
-                    this.find(`#queryResult tbody tr:eq(${i})`).removeClass('errorTr');
+                const qr = queryResult[i];
+                if (qr !== undefined) {
+                    logger.log('statusVal=' + qr.statusVal + ',differenceVal=' + qr.differenceVal);
+                    if (qr.differenceVal === '1') {
+                        this.find(`#queryResult tbody tr:eq(${i})`).addClass('warnTr');
+                    }
+                    else {
+                        this.find(`#queryResult tbody tr:eq(${i})`).removeClass('warnTr');
+                    }
+                    if (qr.statusVal === '0') {
+                        this.find(`#queryResult tbody tr:eq(${i})`).addClass('errorTr');
+                    }
+                    else {
+                        this.find(`#queryResult tbody tr:eq(${i})`).removeClass('errorTr');
+                    }
                 }
             }
             this.find("[id$='\\.tableName']").on('click', (ev) => {
@@ -263,19 +266,22 @@ export class TableManagementQueryResultForm extends QueryResultForm {
             });
             const tbl = this.getComponent('queryResult');
             for (let i = 0; i < queryResult.length; i++) {
-                const bkfld = tbl.getRowField(i, 'backupTable');
-                const flg = queryResult[i].backupTable;
-                if (flg === '1') {
-                    bkfld.get().next().show();
+                const qr = queryResult[i];
+                if (qr !== undefined) {
+                    const bkfld = tbl.getRowField(i, 'backupTable');
+                    const flg = qr.backupTable;
+                    if (flg === '1') {
+                        bkfld.get().next().show();
+                    }
+                    else {
+                        bkfld.get().next().hide();
+                    }
+                    const dropButton = bkfld.get().next().find('.dropButton');
+                    dropButton.data('table', qr.className);
+                    dropButton.on('click', (ev) => {
+                        void this.dropBackupTable(ev);
+                    });
                 }
-                else {
-                    bkfld.get().next().hide();
-                }
-                const dropButton = bkfld.get().next().find('.dropButton');
-                dropButton.data('table', queryResult[i].className);
-                dropButton.on('click', (ev) => {
-                    void this.dropBackupTable(ev);
-                });
             }
         }
         this.controlButton();

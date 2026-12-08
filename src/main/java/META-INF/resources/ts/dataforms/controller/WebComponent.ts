@@ -266,8 +266,10 @@ export class WebComponent {
 	
 		for (const key in map) {
 			const obj = map[key];
-			list.push(...this.#getImportJs(obj));
-			list.push(obj);
+			if (obj != undefined) {
+				list.push(...this.#getImportJs(obj));
+				list.push(obj);
+			}
 		}
 		
 		return list;
@@ -317,8 +319,11 @@ export class WebComponent {
 		const ret: T[] = [];
 		
 		for (let i = 0;i < list.length;i++) {
-			if (ret.indexOf(list[i]) < 0) {
-				ret.push(list[i]);
+			const el = list[i];
+			if (el !== undefined) {
+				if (ret.indexOf(el) < 0) {
+					ret.push(el);
+				}
 			}
 		}
 		
@@ -344,13 +349,14 @@ export class WebComponent {
 		
 		for (let i = 0;i < list.length;i++) {
 			const obj = list[i];
-			
-			if (obj.jsPath == null || obj.jsClass == null) {
-			    continue;
+			if (obj !== undefined) {
+				if (obj.jsPath == null || obj.jsClass == null) {
+					continue;
+				}
+				
+				const module = await import(currentPage.contextPath + obj.jsPath);
+				WebComponent.#moduleMap[obj.jsClass] = module;
 			}
-			
-			const module = await import(currentPage.contextPath + obj.jsPath);
-			WebComponent.#moduleMap[obj.jsClass] = module;
 		}
 		
 		if (this.menuJs != null) {
@@ -416,7 +422,7 @@ export class WebComponent {
 	public getHtmlTableId(id: string): string | null {
 		if (this.isHtmlTableElementId(id)) {
 			const sp = id.split(/[\[\]\.]/);
-			return sp[0];
+			return sp[0] ?? null;
 		}
 		return null;
 	}
@@ -431,7 +437,7 @@ export class WebComponent {
 			if (this.isHtmlTableElementId(id)) {
 				const sp = id.split(/[\[\]\.]/);
 				const lidx = sp.length - 1;
-				return lidx >= 0 ? sp[lidx] : null;
+				return lidx >= 0 ? sp[lidx] ?? null : null;
 			}
 		}
 		return null;
@@ -458,11 +464,14 @@ export class WebComponent {
 			}).fields;
 			
 			for (let i = 0;i < fields.length;i++) {
-				if (fields[i].id === colid) {
-					const field = new (fields[i].constructor as new () => WebComponent)();
-					Object.assign(field, fields[i]);
-					field.id = id;
-					return field;
+				const f = fields[i];
+				if (f !== undefined) {
+					if (f.id === colid) {
+						const field = new (f.constructor as new () => WebComponent)();
+						Object.assign(field, f);
+						field.id = id;
+						return field;
+					}
 				}
 			}
 			
@@ -534,9 +543,11 @@ export class WebComponent {
 	 */
 	public attach(): void {
 		this.setRealId();
-
 		for (const id in this.componentMap) {
-			this.componentMap[id].attach();
+			let cmp = this.componentMap[id];
+			if (cmp !== undefined) {
+				cmp.attach();
+			}
 		}
 	}
 
@@ -550,15 +561,15 @@ export class WebComponent {
 		const cookieName = name + '=';
 		const allcookies = document.cookie;
 		logger.log('getCookie():allcookies = ' + allcookies);
-
 		const sp = allcookies.split(';');
-
 		for (let i = 0; i < sp.length; i++) {
-			const c = sp[i].trim();
-
-			if (c.indexOf(cookieName) === 0) {
-				result = c.substring(cookieName.length);
-				break;
+			const e = sp[i];
+			if (e !== undefined) {
+				const c = e.trim();
+				if (c.indexOf(cookieName) === 0) {
+					result = c.substring(cookieName.length);
+					break;
+				}
 			}
 		}
 		return result == null ? null : decodeURIComponent(result);

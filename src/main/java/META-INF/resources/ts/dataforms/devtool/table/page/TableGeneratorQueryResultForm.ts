@@ -46,7 +46,7 @@ export class TableGeneratorQueryResultForm extends QueryResultForm {
 		tbl.getSortedList = () => {
 			const list = HtmlTable.prototype.getSortedList.call(tbl) as QueryResultRow[];
 			for (let i = 0; i < list.length; i++) {
-				list[i].rowNo = i + 1;
+				list[i]!.rowNo = i + 1;
 			}
 			return list;
 		};
@@ -71,11 +71,11 @@ export class TableGeneratorQueryResultForm extends QueryResultForm {
 		const queryResult = result.queryResult;
 		if (queryResult != null) {
 			for (let i = 0; i < queryResult.length; i++) {
-				logger.log("statusVal=" + queryResult[i].statusVal + ",differenceVal=" + queryResult[0].differenceVal);
-				if (queryResult[i].differenceVal == "1") {
+				logger.log("statusVal=" + queryResult[i]!.statusVal + ",differenceVal=" + queryResult[0]!.differenceVal);
+				if (queryResult[i]!.differenceVal == "1") {
 					this.find("#queryResult tbody tr:eq(" + i + ")").addClass("warnTr");
 				}
-				if (queryResult[i].statusVal == "0") {
+				if (queryResult[i]!.statusVal == "0") {
 					this.find("#queryResult tbody tr:eq(" + i + ")").addClass("errorTr");
 				}
 			}

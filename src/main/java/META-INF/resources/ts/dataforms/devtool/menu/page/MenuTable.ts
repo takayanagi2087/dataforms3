@@ -30,7 +30,7 @@ export class MenuTable extends EditableHtmlTable {
 		const r = this.find('tbody tr');
 		let cnt = 0;
 		for (let i = 3; i < this.fields.length; i++) {
-			const id = this.fields[i].id;
+			const id = this.fields[i]!.id;
 			const lang = id.replace('Name', '');
 			logger.log('lang=' + lang);
 			h.append('<th>' + MessagesUtil.getMessage('message.menuname', lang) + '</th>');
@@ -58,7 +58,7 @@ export class MenuTable extends EditableHtmlTable {
 			const path = table.getRowField(i, 'path').getValue() as string;
 			if (path.indexOf('/dataforms') === 0) {
 				for (let j = 0; j < this.fields.length; j++) {
-					const fld = table.getRowField(i, this.fields[j].id);
+					const fld = table.getRowField(i, this.fields[j]!.id);
 					fld.lock(true);
 				}
 				// table.parent.find("#" + this.selectorEscape("menuList[" + i + "].addButton")).prop("disabled", true);

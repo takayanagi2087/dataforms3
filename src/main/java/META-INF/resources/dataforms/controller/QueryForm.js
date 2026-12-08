@@ -95,8 +95,11 @@ export class QueryForm extends Form {
             const editForm = this.parent.componentMap['editForm'];
             if (editForm != null) {
                 for (let i = 0; i < this.fields.length; i++) {
-                    const f = editForm.getComponent(this.fields[i].id);
-                    f.setValue(this.getFieldValue(this.fields[i].id));
+                    const fld = this.fields[i];
+                    if (fld != undefined) {
+                        const f = editForm.getComponent(fld.id);
+                        f.setValue(this.getFieldValue(fld.id));
+                    }
                 }
                 editForm.updateData();
             }

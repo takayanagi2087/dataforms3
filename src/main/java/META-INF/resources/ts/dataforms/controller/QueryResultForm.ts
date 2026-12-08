@@ -323,18 +323,23 @@ export class QueryResultForm extends Form {
 		const tbl = this.getComponent('queryResult') as PageScrollHtmlTable;
 		const ridx = tbl.getRowIndex(comp);
 		this.#selectedIndex = ridx;
-		this.#selectedData = (this.queryResult as QueryResultData).queryResult[ridx];
+		this.#selectedData = (this.queryResult as QueryResultData).queryResult[ridx] ?? null;
 		for (let i = 0; i < this.pkFieldList.length; i++) {
 			const id = this.pkFieldList[i];
-			const v = (this.queryResult as QueryResultData).queryResult[ridx][id];
-			// 処理対象を指定するキーフィールドに値を設定する.
-			if (this.selectedQueryString.length > 0) {
-				this.selectedQueryString += '&';
-			}
-			this.selectedQueryString += id + '=' + v;
-			const editForm = this.parent!.getComponent('editForm') as EditForm;
-			if (editForm != null) {
-				editForm.setFieldValue(id, v);
+			if (id != undefined) {
+				const rec = (this.queryResult as QueryResultData).queryResult[ridx];
+				if (rec !== undefined) {
+					const v = rec[id];
+					// 処理対象を指定するキーフィールドに値を設定する.
+					if (this.selectedQueryString.length > 0) {
+						this.selectedQueryString += '&';
+					}
+					this.selectedQueryString += id + '=' + v;
+					const editForm = this.parent!.getComponent('editForm') as EditForm;
+					if (editForm != null) {
+						editForm.setFieldValue(id, v);
+					}
+				}
 			}
 		}
 		logger.log('pkFieldList=', this.pkFieldList);

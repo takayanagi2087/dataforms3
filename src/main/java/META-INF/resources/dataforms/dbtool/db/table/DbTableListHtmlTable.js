@@ -28,7 +28,10 @@ export class DbTableListHtmlTable extends HtmlTable {
     getSortedList() {
         const list = super.getSortedList();
         for (let i = 0; i < list.length; i++) {
-            list[i].rowNo = i + 1;
+            const r = list[i];
+            if (r !== undefined) {
+                r.rowNo = i + 1;
+            }
         }
         return list;
     }

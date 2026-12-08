@@ -40,7 +40,7 @@ export class FunctionSelectField extends SingleSelectField {
         if (funcname != null && funcname.length > 0) {
             for (let i = 0; i < this.packageOption.length; i++) {
                 // let packageName = funcname.replace(/\//g, ".").substr(1);
-                let packageName = this.pathPackageMap[funcname];
+                let packageName = this.pathPackageMap[funcname] ?? '';
                 if (this.packageOption[i].length > 0) {
                     packageName += '.' + this.packageOption[i];
                 }
@@ -51,7 +51,7 @@ export class FunctionSelectField extends SingleSelectField {
                     form.find('#' + this.selectorEscape(a[0] + '.' + this.packageFieldId[i])).val(packageName);
                 }
                 else {
-                    form.find('#' + this.selectorEscape(this.packageFieldId[i])).val(packageName);
+                    form.find('#' + this.selectorEscape(this.packageFieldId[i] ?? '')).val(packageName);
                 }
             }
             if (typeof this.parent.setPackageName === 'function') {

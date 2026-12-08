@@ -110,13 +110,13 @@ export class TableFieldHtmlTable extends HtmlTable {
 					continue;
 				}
 			}
-			const value = list[i].fieldId;
+			const value = list[i]!.fieldId;
 			const opt: SelectOption = {
-				value: list[i].tableAlias + "." + value,
-				name: list[i].tableAlias + "." + value + "(" + list[i].comment + ")",
-				fieldType: list[i].fieldType,
-				fieldClassName: list[i].fieldFullClassName,
-				tableClassName: list[i].tableClassName
+				value: list[i]!.tableAlias + "." + value,
+				name: list[i]!.tableAlias + "." + value + "(" + list[i]!.comment + ")",
+				fieldType: list[i]!.fieldType,
+				fieldClassName: list[i]!.fieldFullClassName,
+				tableClassName: list[i]!.tableClassName
 			};
 			optlist.push(opt);
 		}
@@ -132,9 +132,9 @@ export class TableFieldHtmlTable extends HtmlTable {
 		let ret: Record<string, any> | null = null;
 		const list = this.getTableData() as Record<string, any>[];
 		for (let i = 0; i < list.length; i++) {
-			const id = list[i].tableAlias + "." + list[i].fieldId;
+			const id = list[i]!.tableAlias + "." + list[i]!.fieldId;
 			if (id == refId) {
-				ret = list[i];
+				ret = list[i] ?? {};
 				break;
 			}
 		}
