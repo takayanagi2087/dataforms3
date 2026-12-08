@@ -120,8 +120,8 @@ export class EditForm extends Form {
             lk = true;
         }
         if (this.pkFieldIdList != null) {
-            for (let i = 0; i < this.pkFieldIdList.length; i++) {
-                const f = this.getComponent(this.pkFieldIdList[i]);
+            for (const pkf of this.pkFieldIdList) {
+                const f = this.getComponent(pkf);
                 if (f != null) {
                     f.lock(lk);
                 }

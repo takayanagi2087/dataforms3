@@ -34,14 +34,14 @@ export class EnumEditForm extends EditForm {
 		const ohhtml = String(ohName.prop('outerHTML'));
 		const tdName = this.find('#optionTable tbody td.optionName');
 		const tdhtml = String(tdName.prop('outerHTML'));
-		for (let i = 0; i < this.langList.length; i++) {
+		for (const lang of this.langList) {
 			// 各言語の列挙型名称フィールドを展開
-			let nm = hhtml.replace('default', this.langList[i]);
-			const fid = this.langList[i] + 'EnumName';
+			let nm = hhtml.replace('default', lang);
+			const fid = lang + 'EnumName';
 			nm = nm.replace(/enumName/g, fid);
 			typeName.after(nm);
 			// 各言語の列挙型選択肢名称ヘッダを展開
-			const oh = ohhtml.replace(/default/g, this.langList[i]);
+			const oh = ohhtml.replace(/default/g, lang);
 			ohName.after(oh);
 			// 各言語の列挙型選択肢名称フィールドを展開
 			const td = tdhtml.replace(/enumName/g, fid);

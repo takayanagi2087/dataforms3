@@ -639,6 +639,7 @@ export class Page extends DataForms {
 			dlg.showModal({
 				minHeight: 100
 			});
+			return;
 		} else {
 			const ret = new Promise((resolv) => {
 				dlg.okFunc = () => {
@@ -693,6 +694,7 @@ export class Page extends DataForms {
 			dlg.showModal({
 				minHeight: 100
 			});
+			return;
 		}
 	}
 

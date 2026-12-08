@@ -207,8 +207,9 @@ export class MfaForm extends Form {
         const an = this.get('authenticatorName').val();
         const table = this.getComponent('authenticatorList');
         const list = table.getTableData();
-        for (let i = 0; i < list.length; i++) {
-            if (list[i].authenticatorName == an) {
+        //		for (let i = 0; i < list.length; i++) {
+        for (const auth of list) {
+            if (auth.authenticatorName == an) {
                 dup = true;
                 break;
             }

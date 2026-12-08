@@ -44,7 +44,7 @@ export class PasskeySingleSelectField extends SingleSelectField {
 				const options = r.result as SelectOption[];
 				this.setOptionList(options);
 				if (options.length > 0) {
-					this.get()!.val(options[0].value);
+					this.get()!.val(options[0]!.value);
 				}
 			}
 			logger.dir(r);

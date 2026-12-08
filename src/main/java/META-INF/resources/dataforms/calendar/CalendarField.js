@@ -39,7 +39,10 @@ export class CalendarField extends Field {
         this.get().html(this.calendarHtml);
         this.get().append("<input type='hidden' name='" + this.id + "' />");
         for (let i = 0; i < this.weekList.length; i++) {
-            this.find(".week" + i).text(this.weekList[i]);
+            const lang = this.weekList[i];
+            if (lang !== null) {
+                this.find(".week" + i).text(lang);
+            }
         }
         this.setupTd();
         this.find(".prevMonthButton").on("click", () => {
@@ -187,9 +190,11 @@ export class CalendarField extends Field {
         this.find("table.calendarTable tbody tr").each((_, tr) => {
             $(tr).find("td").each((_, td) => {
                 const dateInfo = dateList[idx];
-                const tag = this.getDateCellHtml(idx, dateInfo);
-                $(td).html(tag);
-                $(td).attr("data-date", dateInfo.date);
+                if (dateInfo !== undefined) {
+                    const tag = this.getDateCellHtml(idx, dateInfo);
+                    $(td).html(tag);
+                    $(td).attr("data-date", dateInfo.date);
+                }
                 idx++;
             });
         });

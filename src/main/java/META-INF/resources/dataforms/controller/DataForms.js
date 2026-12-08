@@ -153,14 +153,17 @@ export class DataForms extends WebComponent {
         this.resetErrorStatus();
         area.show();
         for (let i = 0; i < errors.length; i++) {
-            area.append(errors[i].message + '<br/>');
-            const comp = form.get(this.selectorEscape(errors[i].fieldId));
-            if (comp != null) {
-                comp.addClass('errorField');
-                const tag = comp.prop('tagName');
-                const type = comp.prop('type');
-                if ('INPUT' == tag && type == 'file') {
-                    form.get(this.selectorEscape(errors[i].fieldId + '_sel')).addClass('errorField');
+            const error = errors[i];
+            if (error !== undefined) {
+                area.append(error.message + '<br/>');
+                const comp = form.get(this.selectorEscape(error.fieldId));
+                if (comp != null) {
+                    comp.addClass('errorField');
+                    const tag = comp.prop('tagName');
+                    const type = comp.prop('type');
+                    if ('INPUT' == tag && type == 'file') {
+                        form.get(this.selectorEscape(error.fieldId + '_sel')).addClass('errorField');
+                    }
                 }
             }
         }

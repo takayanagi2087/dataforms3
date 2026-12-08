@@ -12,6 +12,9 @@
 		"forceConsistentCasingInFileNames": true,
 		"noImplicitOverride": true,
 		"strictFunctionTypes": true,
+		"noUncheckedIndexedAccess": true,
+		"noImplicitReturns": true,
+		"noFallthroughCasesInSwitch": true,
 		"types":["jquery", "jqueryui"]
 	},
 	"include": [

@@ -121,18 +121,20 @@ export class Form extends WebComponent {
 		for (let i = 0; i < this.fields.length; i++) {
 			const f = this.fields[i];
 //			let o = this.find('#' + this.selectorEscape(f.id));
-			const o = f.get();
-			if (o != null) {
-				if (o.length > 0) {
-					if (f.isRequired()) {
-						const e = f.getLabelElement();
-						e?.addClass('requiredFieldLabel');
+			if (f !== undefined) {
+				const o = f.get();
+				if (o != null) {
+					if (o.length > 0) {
+						if (f.isRequired()) {
+							const e = f.getLabelElement();
+							e?.addClass('requiredFieldLabel');
+						}
 					}
 				}
 			}
 		}
-		for (let i = 0; i < this.htmlTables.length; i++) {
-			this.htmlTables[i].setRequiredMark();
+		for (const table of this.htmlTables) {
+			table.setRequiredMark();
 		}
 	}
 
@@ -144,12 +146,16 @@ export class Form extends WebComponent {
 		this.formData = formData;
 		for (let i = 0; i < this.htmlTables.length; i++) {
 			const tbl = this.htmlTables[i];
-			tbl.clear();
-			tbl.setFormData(formData);
+			if (tbl != undefined) {
+				tbl.clear();
+				tbl.setFormData(formData);
+			}
 		}
 		for (let i = 0; i < this.fields.length; i++) {
 			const field = this.fields[i];
-			field.setValue(formData[field.id]);
+			if (field !== undefined) {
+				field.setValue(formData[field.id]);
+			}
 		}
 		this.onCalc(null);
 	}
@@ -162,11 +168,15 @@ export class Form extends WebComponent {
 		const ret: Record<string, unknown> = {};
 		for (let i = 0; i < this.fields.length; i++) {
 			const field = this.fields[i];
-			ret[field.id] = field.getValue();
+			if (field !== undefined) {
+				ret[field.id] = field.getValue();
+			}
 		}
 		for (let i = 0; i < this.htmlTables.length; i++) {
 			const tbl = this.htmlTables[i];
-			ret[tbl.id] = tbl.getTableData();
+			if (tbl !== undefined) {
+				ret[tbl.id] = tbl.getTableData();
+			}
 		}
 		return ret;
 	}
@@ -284,8 +294,10 @@ export class Form extends WebComponent {
 				logger.log('cssList=', this.cssList);
 				if (this.cssList != null) {
 					for (let i = 0; i < this.cssList.length; i++) {
-						logger.log('css=' + this.cssList[i]);
-						$('head').append(this.cssList[i]);
+						const css = this.cssList[i];
+						if (css != undefined) {
+							$('head').append(css);
+						}
 					}
 				}
 			}
@@ -338,6 +350,8 @@ export class Form extends WebComponent {
 			} else {
 				return data;
 			}
+		} else {
+			return null;
 		}
 	}
 
@@ -435,15 +449,20 @@ export class Form extends WebComponent {
 		const result: ValidationError[] = [];
 		for (let i = 0; i < this.fields.length; i++) {
 			const field = this.fields[i];
-			const e = field.validate();
-			if (e != null) {
-				result.push(e);
+			if (field !== undefined) {
+				const e = field.validate();
+				if (e != null) {
+					result.push(e);
+				}
 			}
 		}
-		for (let i = 0; i < this.htmlTables.length; i++) {
-			const r = this.htmlTables[i].validate();
+		for (const table of this.htmlTables) {
+			const r = table.validate();
 			for (let n = 0; n < r.length; n++) {
-				result.push(r[n]);
+				const err = r[n];
+				if (err !== undefined) {
+					result.push(err);
+				}
 			}
 		}
 		return result;
@@ -496,10 +515,13 @@ export class Form extends WebComponent {
 	public getValidationResult(result: ValidationResponse): ValidationError[] {
 		const errors: ValidationError[] = [];
 		for (let i = 0; i < result.result.length; i++) {
-			const comp = this.getComponent(result.result[i].fieldId) as Field | null;
-			const label = comp?.label ?? result.result[i].fieldId;
-			const msg = result.result[i].message.replace('{0}', label);
-			errors.push(new ValidationError(result.result[i].fieldId, msg));
+			const e = result.result[i];
+			if (e != undefined) {
+				const comp = this.getComponent(e.fieldId) as Field | null;
+				const label = comp?.label ?? e.fieldId;
+				const msg = e.message.replace('{0}', label);
+				errors.push(new ValidationError(e.fieldId, msg));
+			}
 		}
 		return errors;
 	}
@@ -511,10 +533,15 @@ export class Form extends WebComponent {
 	public lockFields(lk: boolean): void {
 		for (let i = 0; i < this.fields.length; i++) {
 			const field = this.fields[i];
-			field.lock(lk);
+			if (field !== undefined) {
+				field.lock(lk);
+			}
 		}
 		for (let i = 0; i < this.htmlTables.length; i++) {
-			this.htmlTables[i].lockFields(lk);
+			const table = this.htmlTables[i];
+			if (table !== undefined) {
+				table.lockFields(lk);
+			}
 		}
 	}
 
@@ -548,7 +575,9 @@ export class Form extends WebComponent {
 		const data: Record<string, unknown> = {};
 		for (let i = 0; i < this.htmlTables.length; i++) {
 			const tbl = this.htmlTables[i];
-			data[tbl.id] = [];
+			if (tbl !== undefined) {
+				data[tbl.id] = [];
+			}
 		}
 		this.setFormData(data);
 	}
