@@ -109,31 +109,32 @@ interface MenuGroup {
 		for (let i = 0; i < mglist.length; i++) {
 			const mg = this.menuLayout.replace(pat, `${this.id}[${i}]`);
 			const q = $(`<div>${mg}</div>`);
-			const menu = $(q.find(this.convertSelector("[id$='\\.pageList']")).get()[0]).html() as string;
+//			const menu = $(q.find(this.convertSelector("[id$='\\.pageList']")).get()[0]).html() as string;
+			const menu = q.find(this.convertSelector("[id$='\\.pageList']")).first().html();
 			const plist = q.find(this.convertSelector("[id$='\\.pageList']"));
 
 			plist.empty();
 
-			for (let j = 0; j < mglist[i].pageList.length; j++) {
+			for (let j = 0; j < mglist[i]!.pageList.length; j++) {
 				plist.append(menu.replace(patl, `pageList[${j}]`));
 			}
 
-			q.find(this.convertSelector(`#${this.id}\\[${i}\\]\\.name`)).html(mglist[i].name);
-			q.find(this.convertSelector(`#${this.id}\\[${i}\\]\\.name`)).attr('data-menu-group-id', mglist[i].id);
+			q.find(this.convertSelector(`#${this.id}\\[${i}\\]\\.name`)).html(mglist[i]!.name);
+			q.find(this.convertSelector(`#${this.id}\\[${i}\\]\\.name`)).attr('data-menu-group-id', mglist[i]!.id);
 
-			for (let j = 0; j < mglist[i].pageList.length; j++) {
-				plist.find(this.convertSelector(`[id$='\\.pageList\\[${j}\\]\\.url']`)).attr('href', mglist[i].pageList[j].url);
+			for (let j = 0; j < mglist[i]!.pageList.length; j++) {
+				plist.find(this.convertSelector(`[id$='\\.pageList\\[${j}\\]\\.url']`)).attr('href', mglist[i]!.pageList[j]!.url);
 
-				if (mglist[i].pageList[j].menuTarget != null) {
+				if (mglist[i]!.pageList[j]!.menuTarget != null) {
 					plist
 						.find(this.convertSelector(`[id$='\\.pageList\\[${j}\\]\\.url']`))
-						.attr('target', mglist[i].pageList[j].menuTarget as string);
+						.attr('target', mglist[i]!.pageList[j]!.menuTarget as string);
 				}
 
-				plist.find(this.convertSelector(`[id$='\\.pageList\\[${j}\\]\\.name']`)).html(mglist[i].pageList[j].menuName);
+				plist.find(this.convertSelector(`[id$='\\.pageList\\[${j}\\]\\.name']`)).html(mglist[i]!.pageList[j]!.menuName);
 				plist
 					.find(this.convertSelector(`[id$='\\.pageList\\[${j}\\]\\.description']`))
-					.html(mglist[i].pageList[j].description);
+					.html(mglist[i]!.pageList[j]!.description);
 			}
 
 			ret += q.html() as string;

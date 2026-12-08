@@ -89,8 +89,8 @@ export class ContextMenu extends WebComponent {
 		let y: number;
 
 		if ('touches' in ev && ev.touches.length > 0) {
-			x = ev.touches[0].pageX;
-			y = ev.touches[0].pageY;
+			x = ev.touches[0]!.pageX;
+			y = ev.touches[0]!.pageY;
 		} else {
 			const mouseEvent = ev as MouseEvent;
 			x = mouseEvent.clientX;

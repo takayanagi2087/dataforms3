@@ -348,7 +348,10 @@ export class UploadField extends Field {
                 fileReader.onerror = () => {
                     reject(fileReader.error);
                 };
-                fileReader.readAsDataURL(fileList[0]);
+                const file = fileList[0];
+                if (file !== undefined) {
+                    fileReader.readAsDataURL(file);
+                }
             });
             thumb.attr('src', dataUri);
         }
@@ -386,9 +389,12 @@ export class UploadField extends Field {
             this.parent.get(vpid).show();
             const vp = this.parent.find('#' + this.selectorEscape(vpid) + ' video');
             const f = fld.get()[0];
-            const url = URL.createObjectURL(f.files[0]);
-            logger.log('url=' + url);
-            vp.attr('src', url);
+            const file = f.files[0];
+            if (file !== undefined) {
+                const url = URL.createObjectURL(file);
+                logger.log('url=' + url);
+                vp.attr('src', url);
+            }
         }
         else if (ct?.indexOf('audio/') == 0) {
             logger.log('audio');
@@ -396,9 +402,12 @@ export class UploadField extends Field {
             this.parent.get(vpid).show();
             const vp = this.parent.find('#' + this.selectorEscape(vpid) + ' audio');
             const f = fld.get()[0];
-            const url = URL.createObjectURL(f.files[0]);
-            logger.log('url=' + url);
-            vp.attr('src', url);
+            const file = f.files[0];
+            if (file !== undefined) {
+                const url = URL.createObjectURL(file);
+                logger.log('url=' + url);
+                vp.attr('src', url);
+            }
         }
     }
     /**

@@ -54,9 +54,12 @@ export class StreamingField extends FileField {
 		const player = this.getPlayer();
 		const f = fld.get()[0] as HTMLInputElement;
 		for (let j = 0; j < (f.files?.length ?? 0); j++) {
-			const url = URL.createObjectURL(f.files![j]);
-			logger.log('url=' + url);
-			player.attr('src', url);
+			const file = f.files![j];
+			if (file !== undefined) {
+				const url = URL.createObjectURL(file);
+				logger.log('url=' + url);
+				player.attr('src', url);
+			}
 		}
 	}
 

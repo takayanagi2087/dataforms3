@@ -236,8 +236,11 @@ export class EditableHtmlTable extends HtmlTable {
         const n = this.find("tbody>tr").length;
         for (let lidx = 0; lidx < n; lidx++) {
             for (let i = 0; i < this.fields.length; i++) {
-                const f = this.getRowField(lidx, this.fields[i]);
-                f.onIdChange();
+                const field = this.fields[i];
+                if (field !== undefined) {
+                    const f = this.getRowField(lidx, field);
+                    f.onIdChange();
+                }
             }
         }
     }
@@ -297,8 +300,11 @@ export class EditableHtmlTable extends HtmlTable {
         const thisTable = this;
         const rowIndex = thisTable.getRowIndex($(btn));
         for (let i = 0; i < this.fields.length; i++) {
-            const f = this.getRowField(rowIndex, this.fields[i]);
-            f.onDestroy();
+            const field = this.fields[i];
+            if (field !== undefined) {
+                const f = this.getRowField(rowIndex, field);
+                f.onDestroy();
+            }
         }
         thisTable.find("tbody>tr:eq(" + rowIndex + ")").remove();
         this.resetIdIndex();
@@ -340,11 +346,13 @@ export class EditableHtmlTable extends HtmlTable {
     setRequiredMark() {
         for (let i = 0; i < this.fields.length; i++) {
             const field = this.fields[i];
-            const el = $(this.trLine).find(this.convertSelector("#" + this.selectorEscape(this.id + "[0]." + field.id)));
-            if (field.isRequired(el)) {
-                const lel = this.getLabelElement(field);
-                if (lel != null) {
-                    lel.addClass("requiredFieldLabel");
+            if (field !== undefined) {
+                const el = $(this.trLine).find(this.convertSelector("#" + this.selectorEscape(this.id + "[0]." + field.id)));
+                if (field.isRequired(el)) {
+                    const lel = this.getLabelElement(field);
+                    if (lel != null) {
+                        lel.addClass("requiredFieldLabel");
+                    }
                 }
             }
         }

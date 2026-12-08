@@ -90,7 +90,10 @@ export class ImageField extends FileField {
                 //document.getElementById( "output" ).innerHTML += '<img src="' + dataUri + '">' ;
                 thumb.attr('src', dataUri);
             };
-            fileReader.readAsDataURL(fileList[0]);
+            let f = fileList[0];
+            if (f !== undefined) {
+                fileReader.readAsDataURL(f);
+            }
         }
     }
     /**

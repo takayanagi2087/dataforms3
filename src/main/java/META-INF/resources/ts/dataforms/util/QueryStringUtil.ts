@@ -20,7 +20,7 @@ export class QueryStringUtil {
 			const temp = qs.substring(sidx).split("&");
 
 			for (let i = 0; i < temp.length; i++) {
-				const params = temp[i].split("=");
+				const params = temp[i]!.split("=");
 				const key = params[0];
 
 				if (!key) continue;

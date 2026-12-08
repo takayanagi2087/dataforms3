@@ -93,10 +93,10 @@ export class SelectField<GET_TYPE, SET_TYPE> extends Field<GET_TYPE, SET_TYPE> {
 		if (value != null && this.optionList != null) {
 			for (let i = 0; i < this.optionList.length; i++) {
 				const opt = this.optionList[i];
-				const ov = opt.value == null ? '' : opt.value.toString();
+				const ov = opt!.value == null ? '' : opt!.value.toString();
 				const v = value.toString();
 				if (ov === v) {
-					ret = opt.name;
+					ret = opt!.name;
 					break;
 				}
 			}
@@ -120,10 +120,10 @@ export class SelectField<GET_TYPE, SET_TYPE> extends Field<GET_TYPE, SET_TYPE> {
 			}
 			for (let i = 0; i < this.optionList.length; i++) {
 				const opt = this.optionList[i];
-				const ov = opt.value == null ? '' : opt.value.toString();
+				const ov = opt!.value == null ? '' : opt!.value.toString();
 				const v = value.toString();
 				if (ov === v) {
-					comp.text(this.safeUnescape(opt.name));
+					comp.text(this.safeUnescape(opt!.name));
 					break;
 				}
 			}
@@ -148,7 +148,7 @@ export class SelectField<GET_TYPE, SET_TYPE> extends Field<GET_TYPE, SET_TYPE> {
 			}
 			for (let i = 0; i < (this.optionList?.length ?? 0); i++) {
 				const opt = this.optionList![i];
-				opthtml += "<option value='" + opt.value + "'>" + opt.name + '</option>';
+				opthtml += "<option value='" + opt!.value + "'>" + opt!.name + '</option>';
 			}
 			el.html(opthtml);
 		}
@@ -166,8 +166,8 @@ export class SelectField<GET_TYPE, SET_TYPE> extends Field<GET_TYPE, SET_TYPE> {
 			for (let i = 0; i < (this.optionList?.length ?? 0); i++) {
 				const opt = this.optionList![i];
 				opthtml +=
-					"<input type='radio' id='" + this.realId + '[' + i + "]' data-id='" + this.id + '[' + i + "]' name='" + this.id + "' value='" + opt.value + "'/>" +
-					"<label for='" + this.realId + '[' + i + "]'>" + opt.name + '&nbsp;</label>';
+					"<input type='radio' id='" + this.realId + '[' + i + "]' data-id='" + this.id + '[' + i + "]' name='" + this.id + "' value='" + opt!.value + "'/>" +
+					"<label for='" + this.realId + '[' + i + "]'>" + opt!.name + '&nbsp;</label>';
 			}
 			pl.html(opthtml);
 		}
@@ -185,8 +185,8 @@ export class SelectField<GET_TYPE, SET_TYPE> extends Field<GET_TYPE, SET_TYPE> {
 			for (let i = 0; i < (this.optionList?.length ?? 0); i++) {
 				const opt = this.optionList![i];
 				opthtml +=
-					"<input type='checkbox' id='" + this.realId + '[' + i + "]' data-id='" + this.id + '[' + i + "]' name='" + this.id + "' value='" + opt.value + "'/>" +
-					"<label for='" + this.realId + '[' + i + "]'>" + opt.name + '&nbsp;</label>';
+					"<input type='checkbox' id='" + this.realId + '[' + i + "]' data-id='" + this.id + '[' + i + "]' name='" + this.id + "' value='" + opt!.value + "'/>" +
+					"<label for='" + this.realId + '[' + i + "]'>" + opt!.name + '&nbsp;</label>';
 			}
 			pl.html(opthtml);
 		}

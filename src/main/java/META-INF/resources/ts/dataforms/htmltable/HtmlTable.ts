@@ -145,8 +145,8 @@ export class HtmlTable extends WebComponent {
 			const colid = this.getHtmlTableColumnId(id);
 			const tbl = this;
 			for (let i = 0; i < tbl.fields.length; i++) {
-				if (tbl.fields[i].id === colid) {
-					const tblfield = new (tbl.fields[i].constructor as { new (): Field })();
+				if (tbl.fields[i]!.id === colid) {
+					const tblfield = new (tbl.fields[i]!.constructor as { new (): Field })();
 					Object.assign(tblfield, tbl.fields[i]);
 					tblfield.id = id;
 					return tblfield;
@@ -154,7 +154,7 @@ export class HtmlTable extends WebComponent {
 			}
 			return null;
 		} else {
-			return this.componentMap[id];
+			return this.componentMap[id] ?? null;
 		}
 	}
 
@@ -179,10 +179,13 @@ export class HtmlTable extends WebComponent {
 		const tdlist = tbodyTr.children();
 		let idx = -1;
 		for (let i = 0; i < tdlist.length; i++) {
-			const comp = $(tdlist[i]).find(this.convertSelector("[id$='" + field.id + "']"));
-			if (comp.length > 0) {
-				idx = i;
-				break;
+			const td = tdlist[i];
+			if (td !== undefined) {
+				const comp = $(td).find(this.convertSelector("[id$='" + field.id + "']"));
+				if (comp.length > 0) {
+					idx = i;
+					break;
+				}
 			}
 		}
 		if (idx >= 0) {
@@ -259,15 +262,15 @@ export class HtmlTable extends WebComponent {
 			$(el).children().each((_, col) => {
 				const colspan = $(col).attr('colspan');
 				if (colspan === undefined) {
-					$(col).width(warray[i++]);
+					$(col).width(warray[i++] ?? 100);
 				} else {
 					let w = 0;
 					const cnt = parseInt(colspan, 10);
 					for (let c = 0; c < cnt; c++) {
 						if (c < (cnt - 1)) {
-							w += warrayAll[i++];
+							w += warrayAll[i++] ?? 100;
 						} else {
-							w += warray[i++];
+							w += warray[i++] ?? 100;
 						}
 					}
 					$(col).width(w);
@@ -313,7 +316,7 @@ export class HtmlTable extends WebComponent {
 					colspan = 1;
 				}
 				for (let i = 0; i < colspan; i++) {
-					pos += warray[idx++];
+					pos += (warray[idx++] ?? 100);
 				}
 				$(el).css('z-index', '3');
 			}
@@ -343,7 +346,7 @@ export class HtmlTable extends WebComponent {
 			if (idx < cols) {
 				$(el).addClass('fixedColumn');
 				$(el).css('left', pos + 'px');
-				pos += warray[idx++];
+				pos += (warray[idx++] ?? 100);
 				$(el).css('z-index', '1');
 			}
 		});
@@ -404,7 +407,7 @@ export class HtmlTable extends WebComponent {
 		let cols = 0;
 		let w = 0;
 		for (let i = 0; i < warrayAll.length; i++) {
-			w += warrayAll[i];
+			w += (warrayAll[i] ?? 100);
 			if (w > fw) {
 				break;
 			}
@@ -605,8 +608,11 @@ export class HtmlTable extends WebComponent {
 		const n = this.find('tbody>tr').length;
 		for (let lidx = 0; lidx < n; lidx++) {
 			for (let i = 0; i < this.fields.length; i++) {
-				const f = this.getRowField(lidx, this.fields[i]);
-				f.onDestroy();
+				const field = this.fields[i];
+				if (field !== undefined) {
+					const f = this.getRowField(lidx, field);
+					f.onDestroy();
+				}
 			}
 		}
 		const tbl = this.parent!.get(this.id);
@@ -622,8 +628,8 @@ export class HtmlTable extends WebComponent {
 	 */
 	public getColumnField(id: string): Field | null {
 		for (let i = 0; i < this.fields.length; i++) {
-			if (this.fields[i].id === id) {
-				return this.fields[i];
+			if (this.fields[i]!.id === id) {
+				return this.fields[i] ?? null;
 			}
 		}
 		return null;
@@ -667,8 +673,11 @@ export class HtmlTable extends WebComponent {
 			}
 		}
 		for (let i = 0; i < this.fields.length; i++) {
-			const f = this.getRowField(lidx, this.fields[i]);
-			f.attach();
+			const field = this.fields[i];
+			if (field !== undefined) {
+				const f = this.getRowField(lidx, field);
+				f.attach();
+			}
 		}
 		return lidx;
 	}
@@ -681,8 +690,10 @@ export class HtmlTable extends WebComponent {
 	public setRowData(idx: number, line: Record<string, any>): void {
 		for (let i = 0; i < this.fields.length; i++) {
 			const orgf = this.fields[i];
-			const f = this.getRowField(idx, orgf);
-			f.setValue(line[orgf.id]);
+			if (orgf != undefined) {
+				const f = this.getRowField(idx, orgf);
+				f.setValue(line[orgf.id]);
+			}
 		}
 	}
 
@@ -695,8 +706,10 @@ export class HtmlTable extends WebComponent {
 	public updateRowData(line: number, rowData: Record<string, any>): void {
 		for (let i = 0; i < this.fields.length; i++) {
 			const orgf = this.fields[i];
-			const f = this.getRowField(line, orgf);
-			f.setValue(rowData[orgf.id]);
+			if (orgf != undefined) {
+				const f = this.getRowField(line, orgf);
+				f.setValue(rowData[orgf.id]);
+			}
 		}
 	}
 
@@ -758,8 +771,11 @@ export class HtmlTable extends WebComponent {
 			}
 			// 表のデータを追加.
 			for (let i = 0; i < list.length; i++) {
-				this.setRowData(i, list[i]);
-				this.onAddTr(this.id + '[' + i + ']');
+				const e = list[i];
+				if (e !== undefined) {
+					this.setRowData(i, e);
+					this.onAddTr(this.id + '[' + i + ']');
+				}
 			}
 			this.resetBackgroundColor();
 		}
@@ -791,12 +807,15 @@ export class HtmlTable extends WebComponent {
 		for (let i = 0; ; i++) {
 			let flg = false;
 			for (let f = 0; f < this.fields.length; f++) {
-				const fld = this.getRowField(i, this.fields[f]);
-				if (fld.get()!.length > 0) {
-					flg = true;
-					const e = fld.validate();
-					if (e != null) {
-						result.push(e);
+				const field = this.fields[f];
+				if (field !== undefined) {
+					const fld = this.getRowField(i, field);
+					if (fld.get()!.length > 0) {
+						flg = true;
+						const e = fld.validate();
+						if (e != null) {
+							result.push(e);
+						}
 					}
 				}
 			}
@@ -816,10 +835,13 @@ export class HtmlTable extends WebComponent {
 	public lockRow(line: number, lk: boolean): boolean {
 		let flg = false;
 		for (let f = 0; f < this.fields.length; f++) {
-			const fld = this.getRowField(line, this.fields[f]);
-			if (fld.get()!.length > 0) {
-				flg = true;
-				fld.lock(lk);
+			const field = this.fields[f];
+			if (field !== undefined) {
+				const fld = this.getRowField(line, field);
+				if (fld.get()!.length > 0) {
+					flg = true;
+					fld.lock(lk);
+				}
 			}
 		}
 		return flg;
@@ -878,7 +900,7 @@ export class HtmlTable extends WebComponent {
 			id = str;
 		}
 		const sp = id.split(/[\[\]]/);
-		return parseInt(sp[1], 10);
+		return parseInt(sp[1] ?? '', 10);
 	}
 
 	/**
@@ -909,7 +931,7 @@ export class HtmlTable extends WebComponent {
 			let rowspan = 1;
 			let startrow = 0;
 			for (let i = 0; i < this.tableData.length; i++) {
-				const v = this.tableData[i][id];
+				const v = this.tableData[i]![id];
 				logger.log('v=' + v);
 				if (v !== v0) {
 					this.getTd(startrow, id).prop('rowspan', rowspan);

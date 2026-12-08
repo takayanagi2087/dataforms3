@@ -104,28 +104,28 @@ export class ZipCodeField extends CharField {
 			logger.log('zipcloud=', adr);
 			if (adr.status === 200 && adr.results != null) {
 				if (address2 == null && address3 == null) {
-					this.parent.get(address).val(adr.results[0].address1 + adr.results[0].address2 + adr.results[0].address3);
+					this.parent.get(address).val(adr.results[0]!.address1 + adr.results[0]!.address2 + adr.results[0]!.address3);
 				} else if (address2 != null && address3 == null) {
-					this.parent.get(address).val(adr.results[0].address1);
-					this.parent.get(address2).val(adr.results[0].address2 + adr.results[0].address3);
+					this.parent.get(address).val(adr.results[0]!.address1);
+					this.parent.get(address2).val(adr.results[0]!.address2 + adr.results[0]!.address3);
 				} else if (address2 != null && address3 != null) {
-					this.parent.get(address).val(adr.results[0].address1);
-					this.parent.get(address2).val(adr.results[0].address2);
-					this.parent.get(address3).val(adr.results[0].address3);
+					this.parent.get(address).val(adr.results[0]!.address1);
+					this.parent.get(address2).val(adr.results[0]!.address2);
+					this.parent.get(address3).val(adr.results[0]!.address3);
 				}
 				if (kanaAddress != null) {
-					adr.results[0].kana1 = StringUtil.halfToFull(adr.results[0].kana1);
-					adr.results[0].kana2 = StringUtil.halfToFull(adr.results[0].kana2);
-					adr.results[0].kana3 = StringUtil.halfToFull(adr.results[0].kana3);
+					adr.results[0]!.kana1 = StringUtil.halfToFull(adr.results[0]!.kana1);
+					adr.results[0]!.kana2 = StringUtil.halfToFull(adr.results[0]!.kana2);
+					adr.results[0]!.kana3 = StringUtil.halfToFull(adr.results[0]!.kana3);
 					if (kanaAddress2 == null && kanaAddress3 == null) {
-						this.parent.get(kanaAddress).val(adr.results[0].kana1 + adr.results[0].kana2 + adr.results[0].kana3);
+						this.parent.get(kanaAddress).val(adr.results[0]!.kana1 + adr.results[0]!.kana2 + adr.results[0]!.kana3);
 					} else if (kanaAddress2 != null && kanaAddress3 == null) {
-						this.parent.get(kanaAddress).val(adr.results[0].kana1);
-						this.parent.get(kanaAddress2).val(adr.results[0].kana2 + adr.results[0].kana3);
+						this.parent.get(kanaAddress).val(adr.results[0]!.kana1);
+						this.parent.get(kanaAddress2).val(adr.results[0]!.kana2 + adr.results[0]!.kana3);
 					} else if (kanaAddress2 != null && kanaAddress3 != null) {
-						this.parent.get(kanaAddress).val(adr.results[0].kana1);
-						this.parent.get(kanaAddress2).val(adr.results[0].kana2);
-						this.parent.get(kanaAddress3).val(adr.results[0].kana3);
+						this.parent.get(kanaAddress).val(adr.results[0]!.kana1);
+						this.parent.get(kanaAddress2).val(adr.results[0]!.kana2);
+						this.parent.get(kanaAddress3).val(adr.results[0]!.kana3);
 					}
 				}
 			}

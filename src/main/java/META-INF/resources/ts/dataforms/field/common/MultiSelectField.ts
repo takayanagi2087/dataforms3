@@ -80,10 +80,10 @@ export class MultiSelectField extends SelectField<Array<string | number> | null,
 				if (v.length > 0) {
 					v += ',';
 				}
-				let iv: string | number = value[i];
+				let iv: any = value[i];
 				for (let j = 0; j < (this.optionList?.length ?? 0); j++) {
-					if (value[i] == this.optionList![j].value) {
-						iv = this.optionList![j].name;
+					if (value[i] == this.optionList![j]!.value) {
+						iv = this.optionList![j]!.name;
 						break;
 					}
 				}

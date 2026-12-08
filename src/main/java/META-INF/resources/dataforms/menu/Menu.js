@@ -82,7 +82,8 @@ export class Menu extends WebComponent {
         for (let i = 0; i < mglist.length; i++) {
             const mg = this.menuLayout.replace(pat, `${this.id}[${i}]`);
             const q = $(`<div>${mg}</div>`);
-            const menu = $(q.find(this.convertSelector("[id$='\\.pageList']")).get()[0]).html();
+            //			const menu = $(q.find(this.convertSelector("[id$='\\.pageList']")).get()[0]).html() as string;
+            const menu = q.find(this.convertSelector("[id$='\\.pageList']")).first().html();
             const plist = q.find(this.convertSelector("[id$='\\.pageList']"));
             plist.empty();
             for (let j = 0; j < mglist[i].pageList.length; j++) {

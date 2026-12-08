@@ -380,7 +380,10 @@ export class UploadField extends Field<UploadFile | null, UploadFile | null> {
 				fileReader.onerror = () => {
 					reject(fileReader.error);
 				};
-				fileReader.readAsDataURL(fileList[0]);
+				const file = fileList[0];
+				if (file !== undefined) {
+					fileReader.readAsDataURL(file);
+				}
 			});
 			thumb.attr('src', dataUri as string);
 		}
@@ -419,18 +422,24 @@ export class UploadField extends Field<UploadFile | null, UploadFile | null> {
 			this.parent.get(vpid).show();
 			const vp = this.parent.find('#' + this.selectorEscape(vpid) + ' video');
 			const f = fld.get()[0] as HTMLInputElement;
-			const url = URL.createObjectURL(f.files![0]);
-			logger.log('url=' + url);
-			vp.attr('src', url);
+			const file = f.files![0];
+			if (file !== undefined) {
+				const url = URL.createObjectURL(file);
+				logger.log('url=' + url);
+				vp.attr('src', url);
+			}
 		} else if (ct?.indexOf('audio/') == 0) {
 			logger.log('audio');
 			const vpid = this.id + '_ap'; // サムネイルID.
 			this.parent.get(vpid).show();
 			const vp = this.parent.find('#' + this.selectorEscape(vpid) + ' audio');
 			const f = fld.get()[0] as HTMLInputElement;
-			const url = URL.createObjectURL(f.files![0]);
-			logger.log('url=' + url);
-			vp.attr('src', url);
+			const file = f.files![0];
+			if (file !== undefined) {
+				const url = URL.createObjectURL(file);
+				logger.log('url=' + url);
+				vp.attr('src', url);
+			}
 		}
 	}
 
@@ -531,7 +540,7 @@ export class UploadField extends Field<UploadFile | null, UploadFile | null> {
 			const el = comp.get()[0] as HTMLInputElement;
 			let filename = '';
 			if (el.files != null && el.files.length > 0) {
-				filename = el.files[0].name;
+				filename = el.files[0]!.name;
 			}
 			selfile.html(filename);
 
@@ -563,10 +572,10 @@ export class UploadField extends Field<UploadFile | null, UploadFile | null> {
 		const contentTypeList = this.contentTypeList as ContentTypeItem[] | null;
 		if (contentTypeList != null) {
 			for (let i = 0; i < contentTypeList.length; i++) {
-				const pat = contentTypeList[i].fnPattern.replace('(?i)', ''); // (?i) はjavascriptでエラーする。
+				const pat = contentTypeList[i]!.fnPattern.replace('(?i)', ''); // (?i) はjavascriptでエラーする。
 				const regexp = new RegExp(pat, 'i');
 				if (regexp.test(fn)) {
-					ret = contentTypeList[i].contentType;
+					ret = contentTypeList[i]!.contentType;
 					break;
 				}
 			}
@@ -681,7 +690,7 @@ export class UploadField extends Field<UploadFile | null, UploadFile | null> {
 			const fileInput = p[0] as HTMLInputElement;
 			if (fileInput != null) {
 				if (fileInput.files && fileInput.files.length > 0) {
-					ret = fileInput.files[0].size;
+					ret = fileInput.files[0]!.size;
 				}
 			}
 		}

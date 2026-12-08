@@ -50,7 +50,7 @@ export class FileSizeValidator extends FieldValidator {
 				const fileInput = p[0] as HTMLInputElement;
 				if (fileInput != null) {
 					if (fileInput.files && fileInput.files.length > 0) {
-						const size = fileInput.files[0].size;
+						const size = fileInput.files[0]!.size;
 						return size <= this.maxFileSize;
 					}
 				}

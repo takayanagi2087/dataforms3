@@ -52,7 +52,10 @@ export class MessagesUtil {
 			for (let i = 0; i < args.length; i++) {
 				const rex = new RegExp('\\{' + i + '\\}');
 				if (rex.test(msg)) {
-					msg = msg.replace(rex, args[i]);
+					const arg = args[i];
+					if (arg !== undefined) {
+						msg = msg.replace(rex, arg);
+					}
 				}
 			}
 		} else {

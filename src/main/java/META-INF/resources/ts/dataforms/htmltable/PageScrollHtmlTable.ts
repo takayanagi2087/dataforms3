@@ -83,7 +83,7 @@ export class PageScrollHtmlTable extends HtmlTable {
 			}
 
 			const f = flist[i];
-			sortOrder += f.id + ':' + f.currentSortOrder;
+			sortOrder += f!.id + ':' + f!.currentSortOrder;
 		}
 
 		return sortOrder;
@@ -100,7 +100,7 @@ export class PageScrollHtmlTable extends HtmlTable {
 
 		for (let i = 0; i < this.fields.length; i++) {
 			const f = this.fields[i];
-			f.sortOrder = f.currentSortOrder;
+			f!.sortOrder = f!.currentSortOrder;
 		}
 
 		if (this.parent != null) {
