@@ -3,6 +3,7 @@ package jp.dataforms.fw.devtool.webres.gen;
 import java.util.ArrayList;
 import java.util.List;
 
+import jp.dataforms.fw.calendar.CalendarField;
 import jp.dataforms.fw.controller.Form;
 import jp.dataforms.fw.controller.Page;
 import jp.dataforms.fw.controller.WebComponent;
@@ -292,6 +293,8 @@ public class FormHtmlGenerator extends HtmlGenerator {
 					sb.append(gen.getFileFieldHtml(field, tabs));
 				} else if (c instanceof DateField) {
 					sb.append(gen.getDateFieldHtml(field, tabs));
+				} else if (c instanceof CalendarField) {
+					sb.append(gen.getCalendarFieldHtml(field, tabs));
 				} else {
 					// 通常はテキストボックス。
 					sb.append(gen.getTextFieldHtml(field, tabs));

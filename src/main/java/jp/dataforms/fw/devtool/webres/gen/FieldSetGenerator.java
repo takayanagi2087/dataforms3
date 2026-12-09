@@ -89,6 +89,17 @@ public abstract class FieldSetGenerator {
 	}
 
 	/**
+	 * カレンダーフィールドのHTMLを作成します。
+	 * @param field フィールド。
+	 * @param tabs 段付けようのtab。
+	 * @return 日付フィールドのHTML。
+	 */
+	public String getCalendarFieldHtml(final Field<?> field, final String tabs) {
+		String fieldTag = "<div id=\"" + field.getId() + "\"></div>";
+		return this.getFieldDiv(field, tabs, fieldTag);
+	}
+
+	/**
 	 * SelectフィールドのHTMLを作成します。
 	 * @param field フィールド。
 	 * @param tabs 段付けようのtab。
