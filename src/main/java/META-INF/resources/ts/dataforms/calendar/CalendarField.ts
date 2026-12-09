@@ -33,12 +33,17 @@ export class CalendarField extends Field<Date | null, Date | string | null> {
 	declare calendarHtml: string;
 
 	/**
-	 * 日付フォーマット。
+	 * 日付フォーマットのメッセージキー。
 	 */
 	declare dateFormat: string;
+	
+	/**
+	 * 日付フォーマット文字列。
+	 */
+	#dateFormat: string  = 'yyyy/MM/dd';
 
 	/**
-	 * 日付フォーマット。
+	 * 曜日の文字列リスト。
 	 */
 	declare weekList: string[];
 
@@ -62,7 +67,6 @@ export class CalendarField extends Field<Date | null, Date | string | null> {
 	 */
 	public constructor() {
 		super();
-		this.dateFormat = MessagesUtil.getMessage("format.datefield");
 	}
 
 	/**
@@ -70,6 +74,7 @@ export class CalendarField extends Field<Date | null, Date | string | null> {
 	 */
 	public override attach(): void {
 		super.attach();
+		this.#dateFormat = MessagesUtil.getMessage(this.dateFormat);
 		this.get()!.html(this.calendarHtml);
 		this.get()!.append("<input type='hidden' name='" + this.id + "' />");
 		for (let i = 0; i < this.weekList.length; i++) {
@@ -153,7 +158,7 @@ export class CalendarField extends Field<Date | null, Date | string | null> {
 		if (this.dateValue == null) {
 			return;
 		}
-		const fmt = new SimpleDateFormat(this.dateFormat);
+		const fmt = new SimpleDateFormat(this.#dateFormat);
 		const d = fmt.parse(this.dateValue);
 		if (d != null) {
 			d.setMonth(d.getMonth() - 1);
@@ -168,7 +173,7 @@ export class CalendarField extends Field<Date | null, Date | string | null> {
 		if (this.dateValue == null) {
 			return;
 		}
-		const fmt = new SimpleDateFormat(this.dateFormat);
+		const fmt = new SimpleDateFormat(this.#dateFormat);
 		const d = fmt.parse(this.dateValue);
 		if (d != null) {
 			d.setMonth(d.getMonth() + 1);
@@ -194,7 +199,7 @@ export class CalendarField extends Field<Date | null, Date | string | null> {
 	 * @param dateInfo 日付情報。
 	 */
 	protected getDateCellHtml(idx: number, dateInfo: CalendarDateInfo): string {
-		const fmt = new SimpleDateFormat(this.dateFormat);
+		const fmt = new SimpleDateFormat(this.#dateFormat);
 		const selectDate = fmt.parse(this.dateValue as string) ?? new Date();
 		const d = fmt.parse(dateInfo.date) ?? new Date();
 		let tag = "";
@@ -252,9 +257,9 @@ export class CalendarField extends Field<Date | null, Date | string | null> {
 	 * @param v 日付。
 	 */
 	public override async setValue(v: Date | string | null): Promise<void> {
-		logger.log("this.dateFormat=" + this.dateFormat);
+		logger.log("this.dateFormat=" + this.#dateFormat);
 		if (v instanceof Date) {
-			const fmt = new SimpleDateFormat(this.dateFormat);
+			const fmt = new SimpleDateFormat(this.#dateFormat);
 			this.dateValue = fmt.format(v);
 		} else {
 			this.dateValue = v;
@@ -277,7 +282,7 @@ export class CalendarField extends Field<Date | null, Date | string | null> {
 	 */
 	public override getValue(): Date | null {
 		if (this.dateValue != null) {
-			const fmt = new SimpleDateFormat(this.dateFormat);
+			const fmt = new SimpleDateFormat(this.#dateFormat);
 			return fmt.parse(this.dateValue);
 		} else {
 			return null;

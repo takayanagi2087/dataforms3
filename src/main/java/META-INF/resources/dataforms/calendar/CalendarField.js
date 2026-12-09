@@ -14,6 +14,10 @@ import { ClickHandler } from '../util/ClickHandler.js';
  */
 export class CalendarField extends Field {
     /**
+     * 日付フォーマット文字列。
+     */
+    #dateFormat = 'yyyy/MM/dd';
+    /**
      * 年月日。
      */
     dateValue = null;
@@ -29,13 +33,13 @@ export class CalendarField extends Field {
      */
     constructor() {
         super();
-        this.dateFormat = MessagesUtil.getMessage("format.datefield");
     }
     /**
      * HTMLエレメントとの対応付けを行います。
      */
     attach() {
         super.attach();
+        this.#dateFormat = MessagesUtil.getMessage(this.dateFormat);
         this.get().html(this.calendarHtml);
         this.get().append("<input type='hidden' name='" + this.id + "' />");
         for (let i = 0; i < this.weekList.length; i++) {
@@ -111,7 +115,7 @@ export class CalendarField extends Field {
         if (this.dateValue == null) {
             return;
         }
-        const fmt = new SimpleDateFormat(this.dateFormat);
+        const fmt = new SimpleDateFormat(this.#dateFormat);
         const d = fmt.parse(this.dateValue);
         if (d != null) {
             d.setMonth(d.getMonth() - 1);
@@ -125,7 +129,7 @@ export class CalendarField extends Field {
         if (this.dateValue == null) {
             return;
         }
-        const fmt = new SimpleDateFormat(this.dateFormat);
+        const fmt = new SimpleDateFormat(this.#dateFormat);
         const d = fmt.parse(this.dateValue);
         if (d != null) {
             d.setMonth(d.getMonth() + 1);
@@ -149,7 +153,7 @@ export class CalendarField extends Field {
      * @param dateInfo 日付情報。
      */
     getDateCellHtml(idx, dateInfo) {
-        const fmt = new SimpleDateFormat(this.dateFormat);
+        const fmt = new SimpleDateFormat(this.#dateFormat);
         const selectDate = fmt.parse(this.dateValue) ?? new Date();
         const d = fmt.parse(dateInfo.date) ?? new Date();
         let tag = "";
@@ -204,9 +208,9 @@ export class CalendarField extends Field {
      * @param v 日付。
      */
     async setValue(v) {
-        logger.log("this.dateFormat=" + this.dateFormat);
+        logger.log("this.dateFormat=" + this.#dateFormat);
         if (v instanceof Date) {
-            const fmt = new SimpleDateFormat(this.dateFormat);
+            const fmt = new SimpleDateFormat(this.#dateFormat);
             this.dateValue = fmt.format(v);
         }
         else {
@@ -229,7 +233,7 @@ export class CalendarField extends Field {
      */
     getValue() {
         if (this.dateValue != null) {
-            const fmt = new SimpleDateFormat(this.dateFormat);
+            const fmt = new SimpleDateFormat(this.#dateFormat);
             return fmt.parse(this.dateValue);
         }
         else {

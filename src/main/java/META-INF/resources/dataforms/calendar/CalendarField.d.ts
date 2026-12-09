@@ -17,16 +17,17 @@ interface CalendarInfo {
  * @extends Field
  */
 export declare class CalendarField extends Field<Date | null, Date | string | null> {
+    #private;
     /**
      * カレンダーのHTML。
      */
     calendarHtml: string;
     /**
-     * 日付フォーマット。
+     * 日付フォーマットのメッセージキー。
      */
     dateFormat: string;
     /**
-     * 日付フォーマット。
+     * 曜日の文字列リスト。
      */
     weekList: string[];
     /**
