@@ -40,17 +40,29 @@ public class EnumEditForm extends EditForm {
 	public EnumEditForm(final String id) {
 		super(id);
 		List<String> langList = DataFormsServlet.getSupportLanguage();
-		EnumTable table = new EnumTable();
-		table.getEnumCodeField().addValidator(new RequiredValidator());
-		FieldList flist = new FieldList();
-		flist.addAll(table.getFieldList());
-		flist.addField(new EnumNameField()).addValidator(new RequiredValidator());
-		for (String lang: langList) {
-			flist.addField(new EnumNameField(lang + "EnumName"));
+		{
+			EnumTable table = new EnumTable();
+			table.getEnumCodeField().addValidator(new RequiredValidator());
+			FieldList flist = new FieldList();
+			flist.addAll(table.getFieldList());
+			flist.addField(new EnumNameField()).addValidator(new RequiredValidator());
+			for (String lang: langList) {
+				flist.addField(new EnumNameField(lang + "EnumName"));
+			}
+			this.addFieldList(flist);
 		}
-		this.addFieldList(flist);
-		EditableHtmlTable optionTable = new EditableHtmlTable(ID_OPTION_TABLE, flist);
-		this.addHtmlTable(optionTable);
+		{
+			EnumTable table = new EnumTable();
+			table.getEnumCodeField().addValidator(new RequiredValidator());
+			FieldList flist = new FieldList();
+			flist.addAll(table.getFieldList());
+			flist.addField(new EnumNameField()).addValidator(new RequiredValidator());
+			for (String lang: langList) {
+				flist.addField(new EnumNameField(lang + "EnumName"));
+			}
+			EditableHtmlTable optionTable = new EditableHtmlTable(ID_OPTION_TABLE, flist);
+			this.addHtmlTable(optionTable);
+		}
 	}
 
 	@Override
