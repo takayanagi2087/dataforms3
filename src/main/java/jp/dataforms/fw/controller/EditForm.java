@@ -13,6 +13,7 @@ import jp.dataforms.fw.field.base.Field;
 import jp.dataforms.fw.field.base.FieldList;
 import jp.dataforms.fw.field.base.TextField;
 import jp.dataforms.fw.field.common.FileField;
+import jp.dataforms.fw.field.upload.UploadField;
 import jp.dataforms.fw.htmltable.EditableHtmlTable;
 import jp.dataforms.fw.htmltable.HtmlTable;
 import jp.dataforms.fw.response.JsonResponse;
@@ -261,7 +262,7 @@ public abstract class EditForm extends Form {
 		Query query = dao.getSingleRecordQuery();
 		if (query != null) {
 			for (Field<?> f: query.getFieldList()) {
-				if (f instanceof FileField) {
+				if (f instanceof FileField || f instanceof UploadField) {
 					data.remove(f.getId());
 				}
 			}
@@ -280,7 +281,7 @@ public abstract class EditForm extends Form {
 						m.remove(f.getId());
 					}
 					for (Field<?> f: t.getFieldList()) {
-						if (f instanceof FileField) {
+						if (f instanceof FileField || f instanceof UploadField) {
 							m.remove(f.getId());
 						}
 					}

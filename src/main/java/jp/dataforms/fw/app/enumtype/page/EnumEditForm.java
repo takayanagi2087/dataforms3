@@ -12,6 +12,7 @@ import jp.dataforms.fw.dao.Table;
 import jp.dataforms.fw.field.base.Field;
 import jp.dataforms.fw.field.base.FieldList;
 import jp.dataforms.fw.field.common.FileField;
+import jp.dataforms.fw.field.upload.UploadField;
 import jp.dataforms.fw.htmltable.EditableHtmlTable;
 import jp.dataforms.fw.servlet.DataFormsServlet;
 import jp.dataforms.fw.validator.RequiredValidator;
@@ -115,7 +116,7 @@ public class EnumEditForm extends EditForm {
 			ret.remove(f.getId());
 		}
 		for (Field<?> f: table.getFieldList()) {
-			if (f instanceof FileField) {
+			if (f instanceof FileField || f instanceof UploadField ) {
 				ret.remove(f.getId());
 			}
 		}
