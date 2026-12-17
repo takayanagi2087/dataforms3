@@ -16,7 +16,7 @@ import jp.dataforms.fw.dao.file.FileObject;
  * MultiFileUploadField#getPartListメソッドにPostされたパラメータを渡すと、
  * アップロードされたファイルのリストを取得することができます。
  * </pre>
- * @deprecated jp.dataforms.fw.field.upload.UploadFieldに移行してください。
+ * @deprecated jp.dataforms.fw.field.upload.MultiUploadFieldに移行してください。
  */
 public class MultiFileUploadField extends FileObjectField {
 	/**

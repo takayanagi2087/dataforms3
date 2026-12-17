@@ -104,17 +104,17 @@ export class UploadField extends Field {
             super.attach();
             const selid = this.id + '_sel'; // 選択ボタンID.
             const delid = this.id + '_del'; // ファイル削除のチェックボックス.
-            this.parent.get(selid).click((ev) => {
+            this.parent.get(selid).on("click", (ev) => {
                 const inpid = String($(ev.currentTarget).attr(this.getIdAttribute())).replace('_sel', '');
                 this.id = inpid;
                 this.parent.get(inpid).click();
             });
-            this.parent.get(delid).click((ev) => {
+            this.parent.get(delid).on("click", (ev) => {
                 this.id = String($(ev.currentTarget).attr(this.getIdAttribute())).replace('_del', '');
                 $(ev.currentTarget).hide();
                 this.delFile();
             });
-            comp.change((ev) => {
+            comp.on("change", (ev) => {
                 this.adjustIdIndex($(ev.currentTarget));
                 this.selectFile($(ev.currentTarget));
             });
