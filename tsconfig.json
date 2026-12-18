@@ -8,7 +8,7 @@
 		"declarationMap": true,
 		"strict": true,
 		"esModuleInterop": true,
-		"skipLibCheck": true,
+		"skipLibCheck": false,
 		"forceConsistentCasingInFileNames": true,
 		"noImplicitOverride": true,
 		"strictFunctionTypes": true,

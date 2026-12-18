@@ -4,6 +4,17 @@
 import { DataForms } from './DataForms.js';
 import { Dialog } from './Dialog.js';
 /**
+ * ユーザー情報。
+ */
+export type UserInfo = {
+    userId: number;
+    loginId: string;
+    mailAddress?: string | null;
+    userName: string;
+    userLevel: string;
+    [key: string]: unknown;
+};
+/**
  * 現在のページインスタンスです。
  */
 /**
@@ -83,6 +94,14 @@ export declare class Page extends DataForms {
      * Cookieチェックフラグ。
      */
     cookieCheck: boolean;
+    /**
+     * ユーザー情報。
+     */
+    userInfo: UserInfo;
+    /**
+     * CSRF対策token。
+     */
+    csrfToken: string | null;
     /**
      * Microsoft EDGE。
      * dataforms3ではカラム固定テープはサポートされません。
@@ -275,7 +294,7 @@ export declare class Page extends DataForms {
      * @param cancelFunc キャンセルボタンのダイアログ。
      * @returns okFunc,calselFuncの両方がnullだった場合、true/falseのPromiseを返します。
      */
-    confirm(title: string | null, msg: string, okFunc?: (() => void) | null, cancelFunc?: (() => void) | null): Promise<unknown>;
+    confirm(title: string | null, msg: string, okFunc?: (() => void) | null, cancelFunc?: (() => void) | null): Promise<boolean>;
     /**
      * ブラウザタイプを取得します。
      */

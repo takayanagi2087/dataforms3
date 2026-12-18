@@ -2,6 +2,8 @@
  * まだTypescript化されていないクラスのとりあえずの型設定。
  */
 
+import { Page } from './dataforms/controller/Page.js';
+
 interface Logger {
 	log(message: string, ...values: unknown[]): void;
 	info(message: string, ...values: unknown[]): void;
@@ -10,8 +12,20 @@ interface Logger {
 	dir(obj: any): void;
 }
 
+
+
 declare global {
-	
+	const logger: Logger;
+	const currentPage: Page;
+
+	type UploadFile = {
+		fileName: string;
+		size: string | number;
+		downloadParameter: string | null;
+		url?: string | null;
+	};
+		
+	/*
 	interface Window {
 		currentPage: Page;
 		logger: Logger;
@@ -25,12 +39,7 @@ declare global {
 		downloadParameter: string;
 	};
 
-	type UploadFile = {
-		fileName: string;
-		size: string | number;
-		downloadParameter: string | null;
-		url?: string | null;
-	};
+*/
 }
 
 

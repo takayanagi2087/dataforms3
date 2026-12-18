@@ -5,6 +5,7 @@
 import { JsonResponse } from '../response/JsonResponse.js';
 import { DataForms } from './DataForms.js';
 import { Field } from '../field/base/Field.js';
+import { PageScrollHtmlTable } from '../htmltable/PageScrollHtmlTable.js';
 import { Form } from './Form.js';
 import { QueryResultForm } from './QueryResultForm.js';
 import { EditForm } from './EditForm.js';
@@ -148,11 +149,11 @@ export class QueryForm extends Form {
 	/**
 	 * QueryResultFormのソート順を取得します。
 	 */
-	public getSortOrder(): unknown {
-		let ret: unknown = null;
-		const qrf = currentPage.getComponent('queryResultForm');
+	public getSortOrder(): string | null {
+		let ret: string | null = null;
+		const qrf = currentPage.getComponent('queryResultForm') as QueryResultForm;
 		if (qrf != null) {
-			const list = qrf.getComponent('queryResult');
+			const list = qrf.getComponent('queryResult') as PageScrollHtmlTable;
 			if (list != null) {
 				ret = list.sortOrder;
 			}

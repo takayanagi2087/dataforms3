@@ -44,6 +44,6 @@ export declare class QueryForm extends Form {
     /**
      * QueryResultFormのソート順を取得します。
      */
-    getSortOrder(): unknown;
+    getSortOrder(): string | null;
 }
 //# sourceMappingURL=QueryForm.d.ts.map

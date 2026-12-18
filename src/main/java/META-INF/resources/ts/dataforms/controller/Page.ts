@@ -5,12 +5,26 @@
 import { DataForms } from './DataForms.js';
 import { Form } from './Form.js';
 import { Dialog } from './Dialog.js';
+import { AlertDialog } from './AlertDialog.js';
+import { ConfirmDialog } from './ConfirmDialog.js';
 import { WebMethod } from '../util/WebMethod.js';
 import { MessagesUtil } from '../util/MessagesUtil.js';
 
 //declare let currentPage: Page;
 declare let logger: Console & { debug?: (...args: unknown[]) => void };
 declare function initFrame(): void;
+
+/**
+ * ユーザー情報。
+ */
+export type UserInfo = {
+	userId: number;		// ユーザID
+	loginId: string;	// ログインID
+	mailAddress?: string | null;	// メールアドレス（省略可能）
+	userName: string;	// ユーザ名
+	userLevel: string;	// ユーザレベル
+	[key: string]: unknown;	// その他オプション
+};
 
 /**
  * 現在のページインスタンスです。
@@ -101,6 +115,17 @@ export class Page extends DataForms {
 	 * Cookieチェックフラグ。
 	 */
 	declare cookieCheck: boolean;
+	
+	/**
+	 * ユーザー情報。
+	 */
+	declare userInfo: UserInfo;
+	
+	/**
+	 * CSRF対策token。
+	 */
+	public csrfToken: string | null;
+	
 	/**
 	 * Microsoft EDGE。
 	 * dataforms3ではカラム固定テープはサポートされません。
@@ -165,6 +190,7 @@ export class Page extends DataForms {
 	public constructor() {
 		super();
 		this.id = 'mainDiv';
+		this.csrfToken = null;
 	}
 
 	/**
@@ -627,7 +653,7 @@ export class Page extends DataForms {
 	 * @returns funcがnullだった場合、trueのPromiseを返します。
 	 */
 	public async alert(title: string | null, msg: string, func?: (() => void) | null): Promise<unknown> {
-		const dlg = this.getComponent('alertDialog') as any;
+		const dlg = this.getComponent('alertDialog') as AlertDialog;
 		if (title == null) {
 			dlg.title = MessagesUtil.getMessage('message.systemname');
 		} else {
@@ -666,36 +692,32 @@ export class Page extends DataForms {
 		msg: string,
 		okFunc?: (() => void) | null,
 		cancelFunc?: (() => void) | null
-	): Promise<unknown> {
-		const dlg = this.getComponent('confirmDialog') as any;
+	): Promise<boolean> {
+		const dlg = this.getComponent('confirmDialog') as ConfirmDialog;
 		if (title == null) {
 			dlg.title = MessagesUtil.getMessage('message.systemname');
 		} else {
 			dlg.title = title;
 		}
-		if (okFunc == null && cancelFunc == null) {
-			const ret = new Promise((resolv) => {
-				dlg.message = msg;
-				dlg.okFunc = () => {
-					resolv(true);
-				};
-				dlg.cancelFunc = () => {
-					resolv(false);
-				};
-				dlg.showModal({
-					minHeight: 100
-				});
-			});
-			return ret;
-		} else {
+		// コールバックの有無に関わらず Promise<boolean> を返すように統一
+		return new Promise<boolean>((resolve) => {
 			dlg.message = msg;
-			dlg.okFunc = okFunc;
-			dlg.cancelFunc = cancelFunc;
+			dlg.okFunc = () => {
+				if (okFunc != null) {
+					okFunc();
+				}
+				resolve(true);
+			};
+			dlg.cancelFunc = () => {
+				if (cancelFunc != null) {
+					cancelFunc();
+				}
+				resolve(false);
+			};
 			dlg.showModal({
 				minHeight: 100
 			});
-			return;
-		}
+		});
 	}
 
 	/**

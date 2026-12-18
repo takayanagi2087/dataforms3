@@ -4,6 +4,7 @@
 
 import { JsonResponse } from '../../../response/JsonResponse.js';
 import { QueryForm } from '../../../controller/QueryForm.js';
+import { Page } from '../../../controller/Page.js';
 import { MessagesUtil } from '../../../util/MessagesUtil.js';
 
 

@@ -8,6 +8,7 @@ import { Field } from '../../../field/base/Field.js';
 import { PasskeySingleSelectField } from '../field/PasskeySingleSelectField.js';
 import { Form } from '../../../controller/Form.js';
 import { DataForms } from '../../../controller/DataForms.js';
+import { ValidationError } from '../../../validator/ValidationError.js';
 import { Dialog } from '../../../controller/Dialog.js';
 import { JsonResponse } from '../../../response/JsonResponse.js';
 
@@ -398,7 +399,7 @@ export class LoginForm extends Form {
 		const err = loginIdField!.validate();
 		logger.log('err=', err);
 		if (err != null) {
-			const errlist: unknown[] = [];
+			const errlist: ValidationError[] = [];
 			errlist.push(err);
 			currentPage.setErrorInfo(errlist, this);
 			return false;

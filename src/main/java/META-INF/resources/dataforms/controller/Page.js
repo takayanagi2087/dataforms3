@@ -37,6 +37,10 @@ import { MessagesUtil } from '../util/MessagesUtil.js';
  */
 export class Page extends DataForms {
     /**
+     * CSRF対策token。
+     */
+    csrfToken;
+    /**
      * Microsoft EDGE。
      * dataforms3ではカラム固定テープはサポートされません。
      */
@@ -92,6 +96,7 @@ export class Page extends DataForms {
     constructor() {
         super();
         this.id = 'mainDiv';
+        this.csrfToken = null;
     }
     /**
      * Pagegから派生したクラスかどうかを判定します。
@@ -580,30 +585,25 @@ export class Page extends DataForms {
         else {
             dlg.title = title;
         }
-        if (okFunc == null && cancelFunc == null) {
-            const ret = new Promise((resolv) => {
-                dlg.message = msg;
-                dlg.okFunc = () => {
-                    resolv(true);
-                };
-                dlg.cancelFunc = () => {
-                    resolv(false);
-                };
-                dlg.showModal({
-                    minHeight: 100
-                });
-            });
-            return ret;
-        }
-        else {
+        // コールバックの有無に関わらず Promise<boolean> を返すように統一
+        return new Promise((resolve) => {
             dlg.message = msg;
-            dlg.okFunc = okFunc;
-            dlg.cancelFunc = cancelFunc;
+            dlg.okFunc = () => {
+                if (okFunc != null) {
+                    okFunc();
+                }
+                resolve(true);
+            };
+            dlg.cancelFunc = () => {
+                if (cancelFunc != null) {
+                    cancelFunc();
+                }
+                resolve(false);
+            };
             dlg.showModal({
                 minHeight: 100
             });
-            return;
-        }
+        });
     }
     /**
      * ブラウザタイプを取得します。
