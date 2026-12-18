@@ -24,22 +24,16 @@ declare global {
 		downloadParameter: string | null;
 		url?: string | null;
 	};
-		
-	/*
 	interface Window {
 		currentPage: Page;
 		logger: Logger;
 	}
-	const currentPage: Page;
-	const logger: Logger;
-	
+
 	type FileFieldValue = {
 		fileName: string;
 		size: string | number;
 		downloadParameter: string;
 	};
-
-*/
 }
 
 

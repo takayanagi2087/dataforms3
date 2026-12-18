@@ -4,7 +4,7 @@
 import { Dialog } from '../../controller/Dialog.js';
 import { OkCancelForm } from './OkCancelForm.js';
 /**
- * @class AlertDialog
+ * @class OkCancelDialog
  *
  * @extends Dialog
  */

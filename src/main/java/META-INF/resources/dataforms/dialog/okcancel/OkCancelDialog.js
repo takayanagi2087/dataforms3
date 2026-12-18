@@ -3,7 +3,7 @@
  */
 import { Dialog } from '../../controller/Dialog.js';
 /**
- * @class AlertDialog
+ * @class OkCancelDialog
  *
  * @extends Dialog
  */

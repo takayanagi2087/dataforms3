@@ -51,6 +51,10 @@ export declare class Page extends DataForms {
      */
     pageTitle: string;
     /**
+     * エラーページ。
+     */
+    errorPage: string;
+    /**
      * バージョン情報。
      */
     dataformsVersion: string;

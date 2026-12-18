@@ -6,6 +6,8 @@
 
 import { HtmlTable } from '../../../htmltable/HtmlTable.js';
 import { QueryResultForm } from '../../../controller/QueryResultForm.js';
+import { Form } from '../../../controller/Form.js';
+import { Dialog } from '../../../controller/Dialog.js';
 
 interface WebResourceQueryResultRow {
 	className: string;
@@ -73,8 +75,8 @@ export class WebResourceQueryResultForm extends QueryResultForm {
 					data.javascriptStatus = javascriptStatus;
 					data.javascriptClass = javascriptClass;
 
-					const dlg = currentPage.getComponent("webResourceDialog");
-					const f = dlg.getComponent("webResourceForm");
+					const dlg = currentPage.getComponent("webResourceDialog") as Dialog;
+					const f = dlg.getComponent("webResourceForm") as Form;
 					data.fieldLayout = f.getFieldValue("fieldLayout");
 					data.webSourcePath = f.getFieldValue("webSourcePath");
 					f.setFormData(data);

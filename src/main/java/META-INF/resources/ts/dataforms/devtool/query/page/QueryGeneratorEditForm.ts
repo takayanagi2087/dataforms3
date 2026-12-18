@@ -11,6 +11,7 @@ import { TableFieldHtmlTable } from './TableFieldHtmlTable.js';
 import { FieldListHtmlTable } from './FieldListHtmlTable.js';
 import { EditForm } from '../../../controller/EditForm.js';
 import { DataForms } from '../../../controller/DataForms.js';
+import { OkCancelDialog } from '../../../dialog/okcancel/OkCancelDialog.js';
 import { Field } from '../../../field/base/Field.js';
 import { FieldSingleSelectField } from '../../field/FieldSingleSelectField.js';
 import { FieldClassSelectField } from '../../field/FieldClassSelectField.js';
@@ -137,7 +138,7 @@ export class QueryGeneratorEditForm extends EditForm {
 	 * @param fclass フィールドクラス。
 	 */
 	private async doDateFunctionFieldDialog(rowIndex: number, fclass: string): Promise<Record<string, unknown> | null> {
-		const dlg = currentPage.getComponent("dateFunctionFieldDialog");
+		const dlg = currentPage.getComponent("dateFunctionFieldDialog") as OkCancelDialog;
 		const tbl = this.getComponent("fieldList") as FieldListHtmlTable;
 
 		const fieldId = tbl.getRowField(rowIndex, "fieldId").getValue();
@@ -179,7 +180,7 @@ export class QueryGeneratorEditForm extends EditForm {
 	 * @param rowIndex 行インデックス。
 	 */
 	private async doSqlFieldDialog(rowIndex: number): Promise<Record<string, unknown> | null> {
-		const dlg = currentPage.getComponent("sqlFieldDialog");
+		const dlg = currentPage.getComponent("sqlFieldDialog") as OkCancelDialog;
 		const tbl = this.getComponent("fieldList") as FieldListHtmlTable;
 		const p: Record<string, unknown> = { width: 660 };
 		const fieldId = tbl.getRowField(rowIndex, "fieldId").getValue();

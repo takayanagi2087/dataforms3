@@ -2,7 +2,10 @@
  * @fileOverview {@link ImageField}クラスを記述したファイルです。
  */
 
+import { Field } from '../base/Field.js';
 import { FileField } from './FileField.js';
+import { Dialog } from '../../controller/Dialog.js';
+import { Form } from '../../controller/Form.js';
 
 /**
  * @class ImageField
@@ -119,7 +122,7 @@ export class ImageField extends FileField {
 		if (this.parent.id == 'imageForm') {
 			return;
 		}
-		const dlg = currentPage.getComponent('imageDialog');
+		const dlg = currentPage.getComponent('imageDialog') as Dialog;
 		if (dlg == null) {
 			if (img != null) {
 				if (img.url != null) {
@@ -133,8 +136,8 @@ export class ImageField extends FileField {
 				}
 			}
 		} else {
-			const imgfrm = dlg.getComponent('imageForm');
-			const imgfld = imgfrm.getComponent('image');
+			const imgfrm = dlg.getComponent('imageForm') as Form;
+			const imgfld = imgfrm.getComponent('image') as Field;
 			logger.dir(imgfld);
 			imgfld.setValue(img);
 			dlg.showModal();

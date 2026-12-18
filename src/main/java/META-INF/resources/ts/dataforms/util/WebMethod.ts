@@ -6,6 +6,7 @@
 
 import { MessagesUtil } from './MessagesUtil.js';
 import { JsonResponse } from '../response/JsonResponse.js';
+import { Page } from '../controller/Page.js';
 
 type WebMethodParam =
 	| string

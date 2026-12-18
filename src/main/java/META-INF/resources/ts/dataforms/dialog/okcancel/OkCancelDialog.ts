@@ -7,7 +7,7 @@ import { OkCancelForm } from './OkCancelForm.js';
 
 
 /**
- * @class AlertDialog
+ * @class OkCancelDialog
  *
  * @extends Dialog
  */
