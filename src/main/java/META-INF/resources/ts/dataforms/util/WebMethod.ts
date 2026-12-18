@@ -147,8 +147,8 @@ export class WebMethod {
 	 * サーバー上のメソッドをfetch APIを使用して呼び出します。
 	 */
 	protected async callMethod(method: string, param: WebMethodParam): Promise<Response | undefined> {
-		if (window.currentPage != null) {
-			window.currentPage.lock();
+		if (currentPage != null) {
+			currentPage.lock();
 		}
 
 		if (param == null) {
@@ -172,9 +172,9 @@ export class WebMethod {
 			this.contentType = response.headers.get('Content-Type');
 			this.headers = response.headers;
 
-			if (window.currentPage != null) {
-				window.currentPage.unlock();
-		 }
+			if (currentPage != null) {
+				currentPage.unlock();
+			}
 
 			return response;
 		} catch (err: unknown) {
@@ -183,12 +183,12 @@ export class WebMethod {
 					logger.error(err.stack);
 				}
 				logger.error(err.message, err);
-		 } else {
+			} else {
 				logger.error(String(err), err);
 			}
 
-			if (window.currentPage != null) {
-				window.currentPage.unlock();
+			if (currentPage != null) {
+				currentPage.unlock();
 			}
 
 			errorfunc.call(this);

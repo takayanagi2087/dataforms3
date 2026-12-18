@@ -24,10 +24,6 @@ declare global {
 		downloadParameter: string | null;
 		url?: string | null;
 	};
-	interface Window {
-		currentPage: Page;
-		logger: Logger;
-	}
 
 	type FileFieldValue = {
 		fileName: string;
