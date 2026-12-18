@@ -233,9 +233,11 @@ public class MailSender {
 		InternetAddress[] bcclist = this.getAddressList(templ.getBccList());
 		MimeMessage msg = new MimeMessage(session);
 		msg.setFrom(new InternetAddress(templ.getFrom(), templ.getFromPersonal(), "UTF-8"));
-		InternetAddress[] replyTo = new InternetAddress[1];
-		replyTo[0] = new InternetAddress(templ.getReplyTo());
-		msg.setReplyTo(replyTo);
+		if (templ.getReplyTo() != null) {
+			InternetAddress[] replyTo = new InternetAddress[1];
+			replyTo[0] = new InternetAddress(templ.getReplyTo());
+			msg.setReplyTo(replyTo);
+		}
 		msg.setRecipients(Message.RecipientType.TO, tolist);
 		if (cclist != null) {
 			msg.setRecipients(Message.RecipientType.CC, cclist);
