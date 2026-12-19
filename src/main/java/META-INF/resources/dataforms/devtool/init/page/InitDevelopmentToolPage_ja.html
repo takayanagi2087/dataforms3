@@ -37,10 +37,16 @@
 								<td>必要最小限のweb.xmlを作成します。</td>
 							</tr>
 							<tr>
-								<th>/src/webapp/META-INF/context.xml</th>
-								<td>JNDIを使う場合のコメントアウトされた設定例を出力します。</td>
 								<th>/src/webapp/WEB-INF/dataforms.conf.jsonc</th>
 								<td>dataforms3.jarの設定ファイルを作成します。</td>
+								<th>/tsconfig.json</th>
+								<td>TypeScriptの設定ファイルです。</td>
+							</tr>
+							<tr>
+								<th>/src/webapp/META-INF/context.xml</th>
+								<td>JNDIを使う場合のコメントアウトされた設定例を出力します。</td>
+								<th></th>
+								<td></td>
 							</tr>
 						</tbody>
 					</table>
@@ -59,6 +65,12 @@
 						<div class="label"><label for="javaSrcPath">Javaソースパス</label></div>
 						<div class="field">
 							<input type="text" id="javaSrcPath" class="confField" />
+						</div>
+					</div>
+					<div class="fieldDiv">
+						<div class="label"><label for="typescriptSrcPath">TypeScriptソースパス</label></div>
+						<div class="field">
+							<input type="text" id="typescriptSrcPath" class="confField" />
 						</div>
 					</div>
 					<div class="fieldDiv">
@@ -87,7 +99,13 @@
 					</div>
 				</div>
 				<div id="nextMessage" style="display: none; font-weight: bold; margin-top: 10px; margin-bottom: 10px;">
-					プロジェクトが初期化されました。Eclipseでプロジェクトのクリーンビルドした後、Tomcatを再起動して、
+					プロジェクトが初期化されました。
+					TypeScriptでクライアントを記述する場合、プロジェクトのパスで以下のコマンドを実行してください。<br/>
+					<div style=" font-weight: normal; padding-left: 40px; margin: 10px;">
+						npm init -y<br/>
+						npm install -D typescript @types/jquery @types/jqueryui<br/>
+					</div>
+					Eclipseでプロジェクトのクリーンビルドした後、Tomcatを再起動して、
 					<a href="../../../../" style="color:red;">テータベース初期化</a>に進んでください。
 				</div>
 				<div id="buttonDiv">

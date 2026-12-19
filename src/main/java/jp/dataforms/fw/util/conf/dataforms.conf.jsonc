@@ -10,6 +10,9 @@
 		// javaのソースパス
 		// javaのソースパス 開発ツールがJavaソースファイルを出力するフォルダを指定します。 プロジェクト初期化画面が適切に設定します。
 		, "javaSourcePath": null
+		// TypeScriptのソースパス
+		// TypeScriptのソースパス 開発ツールがTypeScriptソースファイルを出力するフォルダを指定します。 プロジェクト初期化画面が適切に設定します。
+		, "typescriptSourcePath": null
 		// HTML,jsのソースパス
 		// HTML,jsのソースパス 開発ツールがhtml,javascript等のWEBリソースを出力するフォルダを指定します。 プロジェクト初期化画面が適切に設定します。
 		, "webSourcePath": null

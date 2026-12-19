@@ -37,10 +37,16 @@
 								<td>Create a minimal web.xml.</td>
 							</tr>
 							<tr>
-								<th>/src/webapp/META-INF/context.xml</th>
-								<td>This outputs a commented-out example of the configuration when using JNDI.</td>
 								<th>/src/webapp/WEB-INF/dataforms.conf.jsonc</th>
 								<td>Create a configuration file for dataforms3.jar.</td>
+								<th>/tsconfig.json</th>
+								<td>TypeScript configuration file.</td>
+							</tr>
+							<tr>
+								<th>/src/webapp/META-INF/context.xml</th>
+								<td>This outputs a commented-out example of the configuration when using JNDI.</td>
+								<th></th>
+								<td></td>
 							</tr>
 						</tbody>
 					</table>
@@ -59,6 +65,12 @@
 						<div class="label"><label for="javaSrcPath">Java Source Path</label></div>
 						<div class="field">
 							<input type="text" id="javaSrcPath" class="confField" />
+						</div>
+					</div>
+					<div class="fieldDiv">
+						<div class="label"><label for="typescriptSrcPath">TypeScript Source Path</label></div>
+						<div class="field">
+							<input type="text" id="typescriptSrcPath" class="confField" />
 						</div>
 					</div>
 					<div class="fieldDiv">
@@ -87,7 +99,13 @@
 					</div>
 				</div>
 				<div id="nextMessage" style="display: none; font-weight: bold; margin-top: 10px; margin-bottom: 10px;">
-					The project has been initialized. After cleaning and building the project in Eclipse, restart Tomcat and proceed to	
+					The project has been initialized. 
+					When writing a client in TypeScript, please execute the following command from the project path.<br/>
+					<div style=" font-weight: normal; padding-left: 40px; margin: 10px;">
+						npm init -y<br/>
+						npm install -D typescript @types/jquery @types/jqueryui<br/>
+					</div>
+					After cleaning and building the project in Eclipse, restart Tomcat and proceed to	
 					<a href="../../../../" style="color:red;">Initialize database</a>.
 				</div>
 				<div id="buttonDiv">

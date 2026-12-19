@@ -49,6 +49,10 @@ public class ConfUtil {
 		 */
 		private String javaSourcePath = null;
 		/**
+		 * TypeScriptソースパス。
+		 */
+		private String typescriptSourcePath = null;
+		/**
 		 * HTML, jsのソースパス。
 		 */
 		private String webSourcePath = null;
@@ -876,8 +880,8 @@ public class ConfUtil {
 	}
 	
 	/**
-	 * デフォルトのweb.xmlを取得します。
-	 * @return web.xmlの内容。
+	 * デフォルトのfop.xconfを取得します。
+	 * @return fop.xconfの内容。
 	 * @throws Exception 例外。
 	 */
 	public String getFopXconf() throws Exception {
@@ -885,6 +889,20 @@ public class ConfUtil {
 		InputStream is = cls.getResourceAsStream("./conf/fop.xconf");
 		String ret = new String(FileUtil.readInputStream(is), "utf-8");
 		logger.debug("*** デフォルトfop.xconf = \n" + ret);
+		return ret;
+	}
+	
+
+	/**
+	 * デフォルトのtsconfig.jsonを取得します。
+	 * @return tsconfig.jsonの内容。
+	 * @throws Exception 例外。
+	 */
+	public String getTsConfigJson() throws Exception {
+		Class<?> cls = this.getClass();
+		InputStream is = cls.getResourceAsStream("./conf/tsconfig.json");
+		String ret = new String(FileUtil.readInputStream(is), "utf-8");
+		logger.debug("*** デフォルトtsconfig.json = \n" + ret);
 		return ret;
 	}
 	

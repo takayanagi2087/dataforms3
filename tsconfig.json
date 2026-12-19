@@ -7,7 +7,6 @@
 		"declaration": true,
 		"declarationMap": true,
 		"strict": true,
-		"esModuleInterop": true,
 		"skipLibCheck": false,
 		"forceConsistentCasingInFileNames": true,
 		"noImplicitOverride": true,
@@ -19,7 +18,6 @@
 	},
 	"include": [
 		"src/main/java/META-INF/resources/ts/**/*.ts"
-		, "src/main/java/META-INF/resources/ts/**/*.d.ts"
 	],
 	"exclude": ["node_modules", "dist", "build"]
 }
