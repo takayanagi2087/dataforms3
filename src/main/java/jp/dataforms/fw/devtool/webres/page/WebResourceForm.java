@@ -134,9 +134,9 @@ public class WebResourceForm extends Form {
 	 * @throws Exception 例外。
 	 */
 	private String getDataformsHtml(final String className, final String sourcePath, final String outputFormHtml, final String fieldLayout) throws Exception {
-		String src = this.getStringResourse("template/Page.html.template");
+		String src = this.getStringResourse("template/html/Page.html.template");
 		if (Pattern.matches(".+Dialog$", className)) {
-			src = this.getStringResourse("template/Dialog.html.template");
+			src = this.getStringResourse("template/html/Dialog.html.template");
 		}
 		Class<?> pageClass = Class.forName(className);
 		DataForms page = (DataForms) pageClass.getDeclaredConstructor().newInstance();
@@ -177,7 +177,7 @@ public class WebResourceForm extends Form {
 	 * @throws Exception 例外。
 	 */
 	private String outputFormHtml(final Form f, final String sourcePath, final String forceOverwrite, final String fieldLayout) throws Exception {
-		String src = this.getStringResourse("template/Form.html.template");
+		String src = this.getStringResourse("template/html/Form.html.template");
 		FormHtmlGenerator gen = FormHtmlGenerator.newFormHtmlGenerator(f, 2, fieldLayout);
 		StringBuilder sb = new StringBuilder();
 		sb.append(gen.generateFormHtml("0"));
@@ -330,7 +330,7 @@ public class WebResourceForm extends Form {
 		while (true) {
 			String classname = superClass.getSimpleName();
 			logger.debug(() -> "template class=" + classname);
-			String src = this.getTemplate("template/" + classname + ".js.template");
+			String src = this.getTemplate("template/js/" + classname + ".js.template");
 			logger.debug(() -> "src=" + src);
 			if (!StringUtil.isBlank(src)) {
 				template = src;
@@ -408,11 +408,11 @@ public class WebResourceForm extends Form {
 	 *
 	 */
 	private String generateJavascriptFile(final Map<String, Object> data) throws Exception {
-		String setFormData = this.getTemplate("template/setFormData.js.template");
-		String validateForm = this.getTemplate("template/validateForm.js.template");
-		String buttonHandler = this.getTemplate("template/buttonHandler.js.template");
-		String callWebMethod = this.getTemplate("template/callWebMethod.js.template");
-		String onCalc = this.getTemplate("template/onCalc.js.template");
+		String setFormData = this.getTemplate("template/js/setFormData.js.template");
+		String validateForm = this.getTemplate("template/js/validateForm.js.template");
+		String buttonHandler = this.getTemplate("template/js/buttonHandler.js.template");
+		String callWebMethod = this.getTemplate("template/js/callWebMethod.js.template");
+		String onCalc = this.getTemplate("template/js/onCalc.js.template");
 
 		String forceOverwrite = (String) data.get("forceOverwrite");
 		String sourcePath = (String) data.get("webSourcePath");
