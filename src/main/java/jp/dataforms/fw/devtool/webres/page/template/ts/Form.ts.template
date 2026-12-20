@@ -15,14 +15,14 @@ export class ${className} extends ${superClassName} {
 	/**
 	 * コンストラクタ。
 	 */
-	constructor() {
+	public constructor() {
 		super();
 	}
 
 	/**
 	 * HTMLエレメントとの対応付けを行います。
 	 */
-	attach() {
+	public override attach(): void {
 		super.attach();
 ${buttonHandler}
 	}

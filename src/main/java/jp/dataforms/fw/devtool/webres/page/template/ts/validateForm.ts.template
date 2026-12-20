@@ -6,7 +6,7 @@
 	 * </pre>
 	 */
 /*
-	validateForm() {
+	public override validateForm(): void {
 		let list = super.validateForm();
 		if (list.length == 0) {
 			if (エラー判定) {

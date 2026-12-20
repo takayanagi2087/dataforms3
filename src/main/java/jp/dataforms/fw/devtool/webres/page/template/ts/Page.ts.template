@@ -15,14 +15,14 @@ export class ${className} extends ${superClassName} {
 	/**
 	 * コンストラクタ。
 	 */
-	constructor() {
+	public constructor() {
 		super();
 	}
 
 	/**
 	 * HTMLエレメントとの対応付けを行います。
 	 */
-	attach() {
+	public override attach():void {
 		super.attach();
 	}
 
@@ -32,7 +32,7 @@ export class ${className} extends ${superClassName} {
 	 *
 	 */
 /*
-	async callWebMethod() {
+	private async callWebMethod(): Promise<void> {
 		try {
 			let method = this.getWebMethod("webMethod");
 			let r = await method.execute("p1=v1&p2=v2");
@@ -55,7 +55,7 @@ export class ${className} extends ${superClassName} {
 	 * @reutrns {Boolean} QueryFormが存在しない場合falseを返します。
 	 */
 /*
-	toQueryMode() {
+	public override toQueryMode():boolean {
 		// TODO:必要に応じて前処理を実装します。
 		let ret = super.toQueryMode();
 		// TODO:必要に応じて後処理を実装します。
@@ -71,7 +71,7 @@ export class ${className} extends ${superClassName} {
 	 * @reutrns {Boolean} EditFormが存在しない場合falseを返します。
 	 */
 /*
-	toEditMode() {
+	public override toEditMode(): boolean {
 		// TODO:必要に応じて前処理を実装します。
 		let ret = super.toEditMode();
 		// TODO:必要に応じて後処理を実装します。
@@ -83,7 +83,7 @@ export class ${className} extends ${superClassName} {
 	 * ウインドウリサイズ時の処理。
 	 */
 /*
-	onResize() {
+	public override onResize():void {
 		super.onResize();
 		// TODO:ウインドウのリサイズ時の処理を記述してください。
 	}

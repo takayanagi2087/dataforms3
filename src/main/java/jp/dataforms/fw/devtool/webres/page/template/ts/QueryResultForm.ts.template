@@ -15,14 +15,14 @@ export class ${className} extends ${superClassName} {
 	/**
 	 * コンストラクタ。
 	 */
-	constructor() {
+	public constructor() {
 		super();
 	}
 
 	/**
 	 * HTMLエレメントとの対応付けを行います。
 	 */
-	attach() {
+	public override attach(): {
 		super.attach();
 ${buttonHandler}
 	}
@@ -38,7 +38,7 @@ ${onCalc}
 	 * 問合せ結果にデフォルトイベント処理を設定します。
 	 */
 /*
-	setQueryResultEventHandler() {
+	public setQueryResultEventHandler(): void {
 		super.setQueryResultEventHandler();
 		// リスト中のボタンに対してイベント処理を追加。
 		this.find("[id$='\.hogeButton']").click((ev) => {
@@ -60,7 +60,7 @@ ${setFormData}
 	 * @param {Object} queryResult 問い合わせ結果。
 	 */
 /*
-	setQueryResult(queryResult) {
+	public override setQueryResult(queryResult): void {
 		super.setQueryResult(queryResult);
 	}
 */
@@ -69,7 +69,7 @@ ${setFormData}
 	 * 先頭ページに遷移します。
 	 */
 /*
-	topPage() {
+	public override topPage(): void {
 		super.topPage();
 	}
 */
@@ -77,7 +77,7 @@ ${setFormData}
 	 * 末尾ページに遷移します。
 	 */
 /*
-	bottomPage() {
+	public override bottomPage(): void {
 		super.bottomPage();
 	}
 */
@@ -86,7 +86,7 @@ ${setFormData}
 	 * 前ページに遷移します。
 	 */
 /*
-	prevPage() {
+	public override prevPage(): void {
 		super.prevPage();
 	}
 */
@@ -94,7 +94,7 @@ ${setFormData}
 	 * 次ページに遷移します。
 	 */
 /*
-	nextPage() {
+	public override nextPage(): void {
 		super.nextPage();
 	}
 */
@@ -103,7 +103,7 @@ ${setFormData}
 	 * ページの更新を行います。
 	 */
 /*
-	async changePage() {
+	public override async changePage(): Promise<void> {
 		await super.changePage();
 	}
 */
@@ -112,7 +112,7 @@ ${setFormData}
 	 * 選択データを更新します。
 	 */
 /*
-	updateData() {
+	public override updateData(): void {
 		super.updateData();
 	}
 */
@@ -121,7 +121,7 @@ ${setFormData}
 	 * 選択データをコピーした新規データを登録します。
 	 */
 /*
-	referData() {
+	public override referData(): void {
 		super.referData();
 	}
 */
@@ -129,7 +129,7 @@ ${setFormData}
 	 * 選択データの削除を行います。
 	 */
 /*
-	async deleteData() {
+	public override rasync deleteData(): Promise<void> {
 		await super.deleteData();
 	}
 */
@@ -139,7 +139,7 @@ ${setFormData}
 	 * @param {Object} queryResult 問い合わせ結果。
 	 */
 /*
-	setPagerInfo(queryResult) {
+	public override setPagerInfo(queryResult): void {
 		super.setPagerInfo(queryResult);
 	}
 */
@@ -148,7 +148,7 @@ ${setFormData}
 	 * ページ関連情報を制御します。
 	 */
 /*
-	controlPager() {
+	public override controlPager(): void {
 		super.controlPager();
 	}
 */

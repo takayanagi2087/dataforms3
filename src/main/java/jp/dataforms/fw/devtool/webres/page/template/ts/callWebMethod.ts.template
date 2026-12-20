@@ -4,7 +4,7 @@
 	 *
 	 */
 /*
-	async callWebMethod() {
+	private async callWebMethod(): Promise<void> {
 		try {
 			if (this.validate()) {
 				let r = await this.submit("webMethod");

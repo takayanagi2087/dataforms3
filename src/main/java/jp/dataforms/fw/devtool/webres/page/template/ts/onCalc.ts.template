@@ -9,6 +9,6 @@
 	 *
 	 */
 /*
-	onCalc(element) {
+	public override onCalc(element): void {
 	}
 */

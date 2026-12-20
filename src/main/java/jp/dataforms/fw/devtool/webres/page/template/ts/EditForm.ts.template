@@ -15,14 +15,14 @@ export class ${className} extends ${superClassName} {
 	/**
 	 * コンストラクタ。
 	 */
-	constructor() {
+	public constructor() {
 		super();
 	}
 
 	/**
 	 * HTMLエレメントとの対応付けを行います。
 	 */
-	attach() {
+	public override attach():void {
 		super.attach();
 ${buttonHandler}
 	}
@@ -44,7 +44,7 @@ ${setFormData}
 	 * </pre>
 	 */
 /*
-	toEditMode() {
+	public override toEditMode(): void {
 		super.toEditMode();
 	}
 */
@@ -56,7 +56,7 @@ ${setFormData}
 	 * </pre>
 	 */
 /*
-	toConfirmMode() {
+	public override toConfirmMode(): void {
 		super.toConfirmMode();
 	}
 */
@@ -69,7 +69,7 @@ ${setFormData}
 	 * </pre>
 	 */
 /*
-	async confirm() {
+	public override async confirm(): Promise<void> {
 		await super.confirm();
 	}
 */
@@ -81,7 +81,7 @@ ${setFormData}
 	 * </pre>
 	 */
 /*
-	async newData() {
+	public override async newData(): Promise<void> {
 		await super.newData();
 	}
 */
@@ -94,7 +94,7 @@ ${setFormData}
 	 * </pre>
 	 */
 /*
-	async updateData() {
+	public override async updateData(): Promise<void> {
 		await super.updateData();
 	}
 */
@@ -108,7 +108,7 @@ ${setFormData}
 	 *
 	 */
 /*
-	async referData() {
+	public override async referData(): Promise<void> {
 		await super.referData();
 	}
 */
@@ -120,7 +120,7 @@ ${setFormData}
 	 * </pre>
 	 */
 /*
-	async viewData() {
+	public override async viewData(): Promise<void> {
 		await super.viewData();
 	}
 */
@@ -129,7 +129,7 @@ ${setFormData}
 	 * 保存や削除後の画面状態遷移を行います。
 	 */
 /*
-	changeStateForAfterUpdate() {
+	public override changeStateForAfterUpdate():void {
 		super.changeStateForAfterUpdate();
 	}
 */
@@ -142,7 +142,7 @@ ${setFormData}
 	 * </pre>
 	 */
 /*
-	async save() {
+	public override async save(): Promise<void> {
 		await super.save();
 	}
 */
@@ -154,7 +154,7 @@ ${setFormData}
 	 * </pre>
 	 */
 /*
-	async del() {
+	public override async del(): Promise<void> {
 		await super.del();
 	}
 */

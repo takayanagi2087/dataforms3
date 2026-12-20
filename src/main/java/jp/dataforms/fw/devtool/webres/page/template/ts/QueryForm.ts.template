@@ -22,7 +22,7 @@ export class ${className} extends ${superClassName} {
 	/**
 	 * HTMLエレメントとの対応付けを行います。
 	 */
-	attach() {
+	public override attach():void {
 		super.attach();
 ${buttonHandler}
 	}
@@ -41,7 +41,7 @@ ${setFormData}
 	 * 問合せを行います。
 	 */
 /*
-	async query() {
+	public override async query(): Promise<void> {
 		// TODO:問合せの前処理を実装してください。
 		await super.query();
 	}
@@ -51,7 +51,7 @@ ${setFormData}
 	 * リセットを行います。
 	 */
 /*
-	reset() {
+	public override reset():void {
 		// TODO:リセットの前処理を実装してください。
 		super.reset();
 	}
@@ -62,7 +62,7 @@ ${setFormData}
 	 * エクスポートを行います。
 	 */
 /*
-	async exportData() {
+	public override async exportData(): Promise<void> {
 		// TODO:エクスポートの前処理を実装してください。
 		await super.exportData();
 	}

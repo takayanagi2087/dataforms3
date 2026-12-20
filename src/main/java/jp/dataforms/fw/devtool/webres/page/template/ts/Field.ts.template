@@ -15,14 +15,14 @@ export class ${className} extends ${superClassName} {
 	/**
 	 * コンストラクタ。
 	 */
-	constructor() {
+	public constructor() {
 		super();
 	}
 
 	/**
 	 * HTMLエレメントとの対応付けを行います。
 	 */
-	attach() {
+	public override attach():void {
 		super.attach();
 //
 // フィールドのイベント処理
@@ -31,14 +31,14 @@ export class ${className} extends ${superClassName} {
 //
 // 変更時のイベント処理
 /*
-		this.get().change(() => {
+		this.get().on("change", () => {
 			// TODO:必要な処理を実装してください。
 		});
 */
 
 // クリック時のイベント処理
 /*
-		this.get().click(() => {
+		this.get().on("click", () => {
 			// TODO:必要な処理を実装してください。
 		});
 */
@@ -50,7 +50,7 @@ export class ${className} extends ${superClassName} {
 	 *
 	 */
 /*
-	async callWebMethod() {
+	private async callWebMethod(): Promise<void> {
 		try {
 			let method = this.getWebMethod("webMethod");
 			let r = await method.execute(this.id + "=" + this.getValue());
@@ -67,7 +67,7 @@ export class ${className} extends ${superClassName} {
 	 * autocompleteの選択時の処理を記述します。
 	 */
 /*
-	onAutocompleteSelected() {
+	public override onAutocompleteSelected() {
 		super.onAutocompleteSelected();
 	}
 */
@@ -77,7 +77,7 @@ export class ${className} extends ${superClassName} {
 	 * @param {Object} data 関連データ。
 	 */
 /*
-	onUpdateRelationField(data) {
+	public override onUpdateRelationField(data) {
 		super.onUpdateRelationField(data);
 		// このフィールドが配置されたフォームのメソッドを呼び出す場合は以下の様にします。
 		let form = this.getParentForm();
