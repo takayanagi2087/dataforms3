@@ -7,6 +7,8 @@
 		// 初期化済フラグ
 		// このフラグは開発ツールが初期化されていることを示します。
 		"initialized": false
+		// プロジェクトパス。
+		, "projectPath": null
 		// javaのソースパス
 		// javaのソースパス 開発ツールがJavaソースファイルを出力するフォルダを指定します。 プロジェクト初期化画面が適切に設定します。
 		, "javaSourcePath": null

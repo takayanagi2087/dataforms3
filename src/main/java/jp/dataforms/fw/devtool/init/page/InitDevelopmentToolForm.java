@@ -255,6 +255,7 @@ public class InitDevelopmentToolForm extends EditForm {
 	
 	/**
 	 * 設定ファイルを作成します。
+	 * @param projectPath プロジェクトパス。
 	 * @param webSrcPath webソースパス。
 	 * @param javaSrcPath javaソースパス。
 	 * @param typescriptSrcPath javaソースパス。
@@ -265,6 +266,7 @@ public class InitDevelopmentToolForm extends EditForm {
 	 * @throws Exception 例外。
 	 */
 	private void copyConfFile(
+			final String projectPath, 
 			final String webSrcPath, 
 			final String javaSrcPath, 
 			final String typescriptSrcPath, 
@@ -280,6 +282,7 @@ public class InitDevelopmentToolForm extends EditForm {
 		String context = this.getPage().getRequest().getContextPath();
 		conf = conf.replaceAll("/etc/context/dataforms.conf.jsonc", "/etc" + context + "/dataforms.conf.jsonc");
 		conf = conf.replaceAll("/etc/context/log4j2.xml", "/etc" + context + "/log4j2.xml");
+		conf = conf.replaceAll("\"projectPath\": null", "\"projectPath\": \"" + projectPath + "\"");
 		conf = conf.replaceAll("\"javaSourcePath\": null", "\"javaSourcePath\": \"" + javaSrcPath + "\"");
 		conf = conf.replaceAll("\"typescriptSourcePath\": null", "\"typescriptSourcePath\": \"" + typescriptSrcPath + "\"");
 		conf = conf.replaceAll("\"webSourcePath\": null", "\"webSourcePath\": \"" + webSrcPath + "\"");
@@ -389,7 +392,7 @@ public class InitDevelopmentToolForm extends EditForm {
 
 		this.copyLog4j2XML(javaSrcPath);
 		this.copyContextXML(webSrcPath, dataSource, derbyDbPath);
-		this.copyConfFile(webSrcPath, javaSrcPath, typescriptSrcPath, jndiPrefix, dataSource, derbyDbPath, projectName);
+		this.copyConfFile(projectPath, webSrcPath, javaSrcPath, typescriptSrcPath, jndiPrefix, dataSource, derbyDbPath, projectName);
 
 		this.copyApacheFopXconf(webSrcPath);
 		this.copyDbScript(webSrcPath);

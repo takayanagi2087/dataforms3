@@ -15,6 +15,10 @@ interface WebResourceFormData {
  */
 export declare class WebResourceForm extends Form {
     /**
+     * TypeScriptフラグ。
+     */
+    isTypeScript: boolean;
+    /**
      * コンストラクタ。
      */
     constructor();

@@ -39,6 +39,8 @@ export class WebResourceForm extends Form {
      * @param data 表示データ。
      */
     setFormData(data) {
+        logger.log("this.isTypeScript = " + this.isTypeScript);
+        data.typescriptFlag = this.isTypeScript ? "1" : "0";
         this.get("generateHtml").prop("checked", false);
         this.get("generateJavascript").prop("checked", false);
         super.setFormData(data);

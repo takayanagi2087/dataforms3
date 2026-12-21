@@ -45,6 +45,10 @@ public class ConfUtil {
 		 */
 		private Boolean initialized = null;
 		/**
+		 * プロジェクトパス。
+		 */
+		private String projectPath = null;
+		/**
 		 * Javaのソースパス。
 		 */
 		private String javaSourcePath = null;

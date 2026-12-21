@@ -25,6 +25,7 @@ import jp.dataforms.fw.devtool.field.PathNameField;
 import jp.dataforms.fw.devtool.field.WebComponentTypeField;
 import jp.dataforms.fw.devtool.field.WebSourcePathField;
 import jp.dataforms.fw.devtool.webres.gen.FormHtmlGenerator;
+import jp.dataforms.fw.field.base.TextField;
 import jp.dataforms.fw.field.common.FlagField;
 import jp.dataforms.fw.field.common.PresenceField;
 import jp.dataforms.fw.menu.FunctionMap;
@@ -79,6 +80,7 @@ public class WebResourceForm extends Form {
 	public WebResourceForm() {
 		super(null);
 		this.addField(new FieldLayoutSelectField("fieldLayout"));
+		this.addField(new TextField("typescriptFlag")).setHidden(true);
 		this.addField(new WebSourcePathField());
 		this.addField(new ClassNameField()).setReadonly(true);
 		this.addField(new WebComponentTypeField()).setReadonly(true);
@@ -90,10 +92,29 @@ public class WebResourceForm extends Form {
 		this.addField(new JavascriptClassField()).setReadonly(true);
 		this.addField(new FlagField("forceOverwrite"));
 	}
+	
+	/**
+	 * TypeScriptモードを判定します。
+	 * @return TypeScriptモードの場合true。
+	 * @throws Exception 例外。
+	 */
+	private boolean isTypeScript() throws Exception {
+		String prjPath = DataFormsServlet.getConf().getDevelopmentTool().getProjectPath();
+		File file = new File(prjPath + "/tsconfig.json");
+		return file.exists();
+	}
+
+	@Override
+	public Map<String, Object> getProperties() throws Exception {
+		Map<String, Object> prop = super.getProperties();
+		prop.put("isTypeScript", this.isTypeScript());
+		return prop;
+	}
 
 	@Override
 	public void init() throws Exception {
 		super.init();
+		this.setFormData("typescriptFlag", this.isTypeScript() ? "1" : "0");
 		this.setFormData("fieldLayout", WebResourceForm.getFieldLayout());
 		this.setFormData("webSourcePath", DeveloperPage.getWebSourcePath());
 	}
@@ -271,7 +292,6 @@ public class WebResourceForm extends Form {
 		return null;
 	}
 
-
 	/**
 	 * Javascriptを作成します。
 	 * @param p パラメータ。
@@ -281,9 +301,10 @@ public class WebResourceForm extends Form {
 	@WebMethod
 	public JsonResponse generateJavascript(final Map<String, Object> p) throws Exception {
 		Map<String, Object> data = this.convertToServerData(p);
+		String tsFlag = (String) data.get("typescriptFlag");
 		String message = "";
 		List<ValidationError> errlist = new ArrayList<ValidationError>();
-		String srcpath = generateJavascriptFile(data);
+		String srcpath = generateJavascriptFile(data, "1".equals(tsFlag));
 		if (srcpath != null) {
 			message = MessagesUtil.getMessage(this.getPage(), "message.javascriptgenerated", srcpath);
 		} else {
@@ -321,16 +342,17 @@ public class WebResourceForm extends Form {
 	/**
 	 * Javascriptのソーステンプレートを取得します。
 	 * @param cls Javaクラス。
+	 * @param script スクリプト拡張拡張子。
 	 * @return テンプレートの文字列。
 	 * @throws Exception 例外。
 	 */
-	private String getTemplate(final Class<?> cls) throws Exception {
+	private String getTemplate(final Class<?> cls, final String script) throws Exception {
 		String template = null;
 		Class<?> superClass = cls.getSuperclass();
 		while (true) {
 			String classname = superClass.getSimpleName();
 			logger.debug(() -> "template class=" + classname);
-			String src = this.getTemplate("template/js/" + classname + ".js.template");
+			String src = this.getTemplate("template/" + script + "/" + classname + "." + script + ".template");
 			logger.debug(() -> "src=" + src);
 			if (!StringUtil.isBlank(src)) {
 				template = src;
@@ -403,16 +425,21 @@ public class WebResourceForm extends Form {
 	/**
 	 * javascriptファイルを作成します。
 	 * @param data データ。
+	 * @param ts TypeScript生成フラグ。
 	 * @return 出力されたファイル。
 	 * @throws Exception 例外。
 	 *
 	 */
-	private String generateJavascriptFile(final Map<String, Object> data) throws Exception {
-		String setFormData = this.getTemplate("template/js/setFormData.js.template");
-		String validateForm = this.getTemplate("template/js/validateForm.js.template");
-		String buttonHandler = this.getTemplate("template/js/buttonHandler.js.template");
-		String callWebMethod = this.getTemplate("template/js/callWebMethod.js.template");
-		String onCalc = this.getTemplate("template/js/onCalc.js.template");
+	private String generateJavascriptFile(final Map<String, Object> data, final boolean ts) throws Exception {
+		String script = "js";
+		if (ts) {
+			script = "ts";
+		}
+		String setFormData = this.getTemplate("template/" + script + "/setFormData." + script + ".template");
+		String validateForm = this.getTemplate("template/" + script + "/validateForm." + script + ".template");
+		String buttonHandler = this.getTemplate("template/" + script + "/buttonHandler." + script + ".template");
+		String callWebMethod = this.getTemplate("template/" + script + "/callWebMethod." + script + ".template");
+		String onCalc = this.getTemplate("template/" + script + "/onCalc." + script + ".template");
 
 		String forceOverwrite = (String) data.get("forceOverwrite");
 		String sourcePath = (String) data.get("webSourcePath");
@@ -422,7 +449,7 @@ public class WebResourceForm extends Form {
 		cls.getSuperclass().getSimpleName();
 		String superClassName = cls.getSuperclass().getSimpleName();
 		String className = ClassNameUtil.getSimpleClassName(fullClassName);
-		String src = this.getTemplate(cls);
+		String src = this.getTemplate(cls, script);
 		String gensrc = src.replaceAll("\\$\\{className\\}", className);
 		String moduleName = this.getImportModule(cls);
 		gensrc = gensrc.replaceAll("\\$\\{importModule\\}", moduleName);
@@ -433,6 +460,11 @@ public class WebResourceForm extends Form {
 		gensrc = gensrc.replaceAll("\\$\\{callWebMethod\\}", callWebMethod);
 		gensrc = gensrc.replaceAll("\\$\\{onCalc\\}", onCalc);
 		String srcpath = sourcePath + javascriptPath;
+		if (ts) {
+			// typescript対応。
+			String tspath = DataFormsServlet.getConf().getDevelopmentTool().getTypescriptSourcePath();
+			srcpath = (tspath + javascriptPath).replaceAll("\\.js$", ".ts");
+		}
 		File f = new File(srcpath);
 		if ((!f.exists()) || "1".equals(forceOverwrite)) {
 			if (!f.getParentFile().exists()) {

@@ -24,6 +24,11 @@ interface WebResourceFormData {
  */
 export class WebResourceForm extends Form {
 	/**
+	 * TypeScriptフラグ。
+	 */
+	declare isTypeScript: boolean;
+	
+	/**
 	 * コンストラクタ。
 	 */
 	public constructor() {
@@ -53,6 +58,8 @@ export class WebResourceForm extends Form {
 	 * @param data 表示データ。
 	 */
 	public override setFormData(data: WebResourceFormData): void {
+		logger.log("this.isTypeScript = " + this.isTypeScript);
+		data.typescriptFlag = this.isTypeScript ? "1" : "0";
 		this.get("generateHtml")!.prop("checked", false);
 		this.get("generateJavascript")!.prop("checked", false);
 		super.setFormData(data);
