@@ -4,8 +4,6 @@
 import { MessagesUtil } from '../../util/MessagesUtil.js';
 import { ValidationError } from '../../validator/ValidationError.js';
 import { Field } from '../base/Field.js';
-// declare const logger: { log: (...args: unknown[]) => void };
-// declare const currentPage: { csrfToken: string | null };
 /**
  * @class FileReceiver
  * ファイルDrag&Drop受付領域。

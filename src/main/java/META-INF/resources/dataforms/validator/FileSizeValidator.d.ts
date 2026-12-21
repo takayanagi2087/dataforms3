@@ -2,6 +2,7 @@
  * @fileoverview {@link FileSizeValidator}クラスを記述したファイルです。
  */
 import { WebComponent } from "../controller/WebComponent.js";
+import { UploadFile } from "../field/upload/UploadField.js";
 import { FieldValidator } from "./FieldValidator.js";
 /**
  * 最大ファイルサイズバリデータクラス。

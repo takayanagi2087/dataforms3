@@ -3,6 +3,11 @@
  */
 import { ValidationError } from '../../validator/ValidationError.js';
 import { Field } from '../base/Field.js';
+export type FileFieldValue = {
+    fileName: string;
+    size: string | number;
+    downloadParameter: string;
+};
 /**
  * @class FileReceiver
  * ファイルDrag&Drop受付領域。

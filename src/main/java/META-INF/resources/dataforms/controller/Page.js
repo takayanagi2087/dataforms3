@@ -7,18 +7,6 @@ import { Dialog } from './Dialog.js';
 import { WebMethod } from '../util/WebMethod.js';
 import { MessagesUtil } from '../util/MessagesUtil.js';
 /**
- * 現在のページインスタンスです。
- */
-//var currentPage = null;
-/**
- * consoleのコピーです。
- * <pre>
- * javascriptのログ出力はconsoleでなくloggerを使用してください。
- * loggerを使用すると、web.xmlのclient-log-levelの設定で、ログレベルの変更が可能です。
- * </pre>
- */
-//var logger = null;
-/**
  * @class Page
  *
  * ページクラス。

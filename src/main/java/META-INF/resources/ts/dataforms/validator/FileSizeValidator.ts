@@ -3,6 +3,7 @@
  */
 
 import { WebComponent } from "../controller/WebComponent.js";
+import { UploadFile } from "../field/upload/UploadField.js";
 import { MessagesUtil } from "../util/MessagesUtil.js";
 import { FieldValidator } from "./FieldValidator.js";
 

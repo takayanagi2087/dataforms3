@@ -3,6 +3,12 @@
  */
 import { ValidationError } from '../../validator/ValidationError.js';
 import { Field } from '../base/Field.js';
+export type UploadFile = {
+    fileName: string;
+    size: string | number;
+    downloadParameter: string | null;
+    url?: string | null;
+};
 /**
  * @class UploadField
  * ファイルフィールドクラス。

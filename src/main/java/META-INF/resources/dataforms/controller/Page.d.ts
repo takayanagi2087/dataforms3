@@ -24,6 +24,17 @@ export type UserInfo = {
  * loggerを使用すると、web.xmlのclient-log-levelの設定で、ログレベルの変更が可能です。
  * </pre>
  */
+interface Logger {
+    log(message: string, ...values: unknown[]): void;
+    info(message: string, ...values: unknown[]): void;
+    warn(message: string, ...values: unknown[]): void;
+    error(message: string, ...values: unknown[]): void;
+    dir(obj: any): void;
+}
+declare global {
+    var logger: Logger;
+    var currentPage: Page;
+}
 /**
  * @class Page
  *
@@ -319,4 +330,5 @@ export declare class Page extends DataForms {
      */
     reportError(e: any): Promise<void>;
 }
+export {};
 //# sourceMappingURL=Page.d.ts.map

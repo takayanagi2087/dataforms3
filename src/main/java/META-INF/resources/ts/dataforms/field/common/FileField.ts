@@ -9,6 +9,12 @@ import { Field } from '../base/Field.js';
 // declare const logger: { log: (...args: unknown[]) => void };
 // declare const currentPage: { csrfToken: string | null };
 
+export type FileFieldValue = {
+	fileName: string;
+	size: string | number;
+	downloadParameter: string;
+};
+
 /**
  * @class FileReceiver
  * ファイルDrag&Drop受付領域。

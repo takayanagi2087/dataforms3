@@ -11,6 +11,14 @@ type ContentTypeItem = {
 	contentType: string;
 };
 
+export type UploadFile = {
+	fileName: string;
+	size: string | number;
+	downloadParameter: string | null;
+	url?: string | null;
+};
+
+
 /**
  * @class FileReceiver
  * ファイルDrag&Drop受付領域。
