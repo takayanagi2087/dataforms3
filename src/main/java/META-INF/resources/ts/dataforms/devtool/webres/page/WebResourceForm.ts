@@ -58,8 +58,19 @@ export class WebResourceForm extends Form {
 	 * @param data 表示データ。
 	 */
 	public override setFormData(data: WebResourceFormData): void {
+		logger.log("setFormData data = ", data);
 		logger.log("this.isTypeScript = " + this.isTypeScript);
 		data.typescriptFlag = this.isTypeScript ? "1" : "0";
+		if (this.isTypeScript) {
+			this.find("label[for='javascriptPath']").text("TypeScript");
+			const jspath = data.javascriptPath as string | null;
+			if (jspath != null) {
+				data.javascriptPath = jspath.replace(/\.js$/, ".ts")
+			}
+		} else {
+			this.find("label[for='javascriptPath']").text("JavaScript");
+		}
+		
 		this.get("generateHtml")!.prop("checked", false);
 		this.get("generateJavascript")!.prop("checked", false);
 		super.setFormData(data);
