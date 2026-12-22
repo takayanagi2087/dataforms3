@@ -74,6 +74,12 @@
 						</div>
 					</div>
 					<div class="fieldDiv">
+						<div class="label"><label for="typescriptLibPath">TypeScript Library Path</label></div>
+						<div class="field">
+							<input type="text" id="typescriptLibPath" class="confField" />
+						</div>
+					</div>
+					<div class="fieldDiv">
 						<div class="label"><label for="webSrcPath">Web Source Path</label></div>
 						<div class="field">
 							<input type="text" id="webSrcPath" class="confField" />
@@ -99,12 +105,14 @@
 					</div>
 				</div>
 				<div id="nextMessage" style="display: none; font-weight: bold; margin-top: 10px; margin-bottom: 10px;">
-					The project has been initialized. 
+					The project has been initialized. <br/>
 					When writing a client in TypeScript, please execute the following command from the project path.<br/>
 					<div style=" font-weight: normal; padding-left: 40px; margin: 10px;">
 						npm init -y<br/>
 						npm install -D typescript @types/jquery @types/jqueryui<br/>
 					</div>
+					If you are writing the client-side code in JavaScript, please delete `tsconfig.json`.<br/>
+					In this case, the TypeScript libraries are also unnecessary.<br/>
 					After cleaning and building the project in Eclipse, restart Tomcat and proceed to	
 					<a href="../../../../" style="color:red;">Initialize database</a>.
 				</div>

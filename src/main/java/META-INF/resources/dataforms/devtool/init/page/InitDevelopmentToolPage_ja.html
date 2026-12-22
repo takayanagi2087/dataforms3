@@ -74,6 +74,12 @@
 						</div>
 					</div>
 					<div class="fieldDiv">
+						<div class="label"><label for="typescriptLibPath">TypeScriptライブラリパス</label></div>
+						<div class="field">
+							<input type="text" id="typescriptLibPath" class="confField" />
+						</div>
+					</div>
+					<div class="fieldDiv">
 						<div class="label"><label for="webSrcPath">Webソースパス</label></div>
 						<div class="field">
 							<input type="text" id="webSrcPath" class="confField" />
@@ -99,12 +105,14 @@
 					</div>
 				</div>
 				<div id="nextMessage" style="display: none; font-weight: bold; margin-top: 10px; margin-bottom: 10px;">
-					プロジェクトが初期化されました。
+					プロジェクトが初期化されました。<br/>
 					TypeScriptでクライアントを記述する場合、プロジェクトのパスで以下のコマンドを実行してください。<br/>
 					<div style=" font-weight: normal; padding-left: 40px; margin: 10px;">
 						npm init -y<br/>
 						npm install -D typescript @types/jquery @types/jqueryui<br/>
 					</div>
+					JavaScriptでクライアントを記述する場合、tsconfig.jsonを削除してください。<br/>
+					この場合TypeScriptライブラリも不要です。<br/>
 					Eclipseでプロジェクトのクリーンビルドした後、Tomcatを再起動して、
 					<a href="../../../../" style="color:red;">テータベース初期化</a>に進んでください。
 				</div>

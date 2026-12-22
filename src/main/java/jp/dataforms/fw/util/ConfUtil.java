@@ -57,6 +57,10 @@ public class ConfUtil {
 		 */
 		private String typescriptSourcePath = null;
 		/**
+		 * TypeScriptライブラリパス。
+		 */
+		private String typescriptLibraryPath = null;
+		/**
 		 * HTML, jsのソースパス。
 		 */
 		private String webSourcePath = null;

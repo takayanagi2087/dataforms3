@@ -19,6 +19,7 @@ import jp.dataforms.fw.util.ConfUtil;
 import jp.dataforms.fw.util.ConfUtil.JndiDataSource;
 import jp.dataforms.fw.util.FileUtil;
 import jp.dataforms.fw.util.MessagesUtil;
+import jp.dataforms.fw.util.TypeScriptExportUtil;
 import jp.dataforms.fw.validator.RequiredValidator;
 import jp.dataforms.fw.validator.ValidationError;
 
@@ -38,6 +39,10 @@ public class InitDevelopmentToolForm extends EditForm {
 	 * TypeScriptソースパス。
 	 */
 	private static final String ID_TYPESCRIPT_SRC_PATH = "typescriptSrcPath";
+	/**
+	 * TypeScriptソースパス。
+	 */
+	private static final String ID_TYPESCRIPT_LIB_PATH = "typescriptLibPath";
 	/**
 	 * Webソースパス。
 	 */
@@ -67,6 +72,7 @@ public class InitDevelopmentToolForm extends EditForm {
 		this.addField(new TextField(ID_PROJECT_PATH)).addValidator(new RequiredValidator());
 		this.addField(new TextField(ID_JAVA_SRC_PATH)).addValidator(new RequiredValidator());
 		this.addField(new TextField(ID_TYPESCRIPT_SRC_PATH)).addValidator(new RequiredValidator());
+		this.addField(new TextField(ID_TYPESCRIPT_LIB_PATH)).addValidator(new RequiredValidator());
 		this.addField(new TextField(ID_WEB_SRC_PATH)).addValidator(new RequiredValidator());
 		this.addField(new TextField(ID_JNDI_PREFIX)).addValidator(new RequiredValidator());
 		this.addField(new TextField(ID_DATA_SOURCE)).addValidator(new RequiredValidator());
@@ -107,6 +113,7 @@ public class InitDevelopmentToolForm extends EditForm {
 		ret.put(ID_PROJECT_PATH, path);
 		ret.put(ID_JAVA_SRC_PATH, path + "/src/main/java");
 		ret.put(ID_TYPESCRIPT_SRC_PATH, path + "/src/main/ts");
+		ret.put(ID_TYPESCRIPT_LIB_PATH, path + "/tslib");
 		ret.put(ID_WEB_SRC_PATH, path + "/src/main/webapp");
 
 		JndiDataSource ds = DataFormsServlet.getConf().getApplication().getJndiDataSource();
@@ -270,6 +277,7 @@ public class InitDevelopmentToolForm extends EditForm {
 			final String webSrcPath, 
 			final String javaSrcPath, 
 			final String typescriptSrcPath, 
+			final String typescriptLibraryPath, 
 			final String jndiPrefix, 
 			final String dataSource,
 			final String derbyDbPath,
@@ -285,6 +293,7 @@ public class InitDevelopmentToolForm extends EditForm {
 		conf = conf.replaceAll("\"projectPath\": null", "\"projectPath\": \"" + projectPath + "\"");
 		conf = conf.replaceAll("\"javaSourcePath\": null", "\"javaSourcePath\": \"" + javaSrcPath + "\"");
 		conf = conf.replaceAll("\"typescriptSourcePath\": null", "\"typescriptSourcePath\": \"" + typescriptSrcPath + "\"");
+		conf = conf.replaceAll("\"typescriptLibraryPath\": null", "\"typescriptLibraryPath\": \"" + typescriptLibraryPath + "\"");
 		conf = conf.replaceAll("\"webSourcePath\": null", "\"webSourcePath\": \"" + webSrcPath + "\"");
 		conf = conf.replaceAll("\"jndiPrefix\": \"java:/comp/env/\"", "\"jndiPrefix\": \"" + jndiPrefix + "\"");
 		conf = conf.replaceAll("\"dataSource\": null", "\"dataSource\": \"" + dataSource + "\"");
@@ -370,6 +379,15 @@ public class InitDevelopmentToolForm extends EditForm {
 		FileUtil.writeTextFile(projectPath + "/tsconfig.json", tsconfig, "utf-8");
 	}
 	
+	/**
+	 * TypeScriptライブラリをエクスポートします。
+	 * @param tslib タイプスクリプトライブラリのパス。
+	 */
+	private void exportTypeScriptLib(final String tslib) throws Exception {
+		TypeScriptExportUtil.exportTypeScriptSrc(tslib);
+	}
+	
+	
 	@Override
 	protected void insertData(final Map<String, Object> data) throws Exception {
 		String projectPath = (String) data.get(ID_PROJECT_PATH);
@@ -382,6 +400,7 @@ public class InitDevelopmentToolForm extends EditForm {
 		String javaSrcPath = (String) data.get(ID_JAVA_SRC_PATH);
 		String webSrcPath = (String) data.get(ID_WEB_SRC_PATH);
 		String typescriptSrcPath = (String) data.get(ID_TYPESCRIPT_SRC_PATH);
+		String typescriptLibPath = (String) data.get(ID_TYPESCRIPT_LIB_PATH);
 		String jndiPrefix = (String) data.get(ID_JNDI_PREFIX);
 		String dataSource = (String) data.get(ID_DATA_SOURCE);
 		String derbyDbPath = (String) data.get(ID_DERBY_DB_PATH);
@@ -392,11 +411,12 @@ public class InitDevelopmentToolForm extends EditForm {
 
 		this.copyLog4j2XML(javaSrcPath);
 		this.copyContextXML(webSrcPath, dataSource, derbyDbPath);
-		this.copyConfFile(projectPath, webSrcPath, javaSrcPath, typescriptSrcPath, jndiPrefix, dataSource, derbyDbPath, projectName);
+		this.copyConfFile(projectPath, webSrcPath, javaSrcPath, typescriptSrcPath, typescriptLibPath, jndiPrefix, dataSource, derbyDbPath, projectName);
 
 		this.copyApacheFopXconf(webSrcPath);
 		this.copyDbScript(webSrcPath);
 		this.copyTsConfig(projectPath);
+		this.exportTypeScriptLib(typescriptLibPath);
 	}
 	
 	@Override

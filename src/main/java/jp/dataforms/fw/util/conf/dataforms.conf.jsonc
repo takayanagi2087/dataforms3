@@ -15,6 +15,9 @@
 		// TypeScriptのソースパス
 		// TypeScriptのソースパス 開発ツールがTypeScriptソースファイルを出力するフォルダを指定します。 プロジェクト初期化画面が適切に設定します。
 		, "typescriptSourcePath": null
+		// TypeScriptのライブラリパス
+		// TypeScriptのライブラリパス dataforms.jar中のTypeScriptのソースを展開するフォルダを指定します。 プロジェクト初期化画面が適切に設定します。
+		, "typescriptLibraryPath": null
 		// HTML,jsのソースパス
 		// HTML,jsのソースパス 開発ツールがhtml,javascript等のWEBリソースを出力するフォルダを指定します。 プロジェクト初期化画面が適切に設定します。
 		, "webSourcePath": null
