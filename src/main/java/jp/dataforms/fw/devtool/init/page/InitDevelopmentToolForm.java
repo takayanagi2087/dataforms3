@@ -265,7 +265,8 @@ public class InitDevelopmentToolForm extends EditForm {
 	 * @param projectPath プロジェクトパス。
 	 * @param webSrcPath webソースパス。
 	 * @param javaSrcPath javaソースパス。
-	 * @param typescriptSrcPath javaソースパス。
+	 * @param typescriptSrcPath TypeScriptソースパス。
+	 * @param typescriptLibraryPath TypeScriptライブラリパス。
 	 * @param jndiPrefix JNDI接頭辞
 	 * @param dataSource データソース。
 	 * @param derbyDbPath derbyのDBパス。
@@ -411,6 +412,10 @@ public class InitDevelopmentToolForm extends EditForm {
 
 		this.copyLog4j2XML(javaSrcPath);
 		this.copyContextXML(webSrcPath, dataSource, derbyDbPath);
+		File tssrc = new File(typescriptSrcPath);
+		if (!tssrc.exists()) {
+			tssrc.mkdirs();
+		}
 		this.copyConfFile(projectPath, webSrcPath, javaSrcPath, typescriptSrcPath, typescriptLibPath, jndiPrefix, dataSource, derbyDbPath, projectName);
 
 		this.copyApacheFopXconf(webSrcPath);
