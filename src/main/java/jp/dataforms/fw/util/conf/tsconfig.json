@@ -4,11 +4,11 @@
 		"module": "ES2022",
 		"moduleResolution": "bundler",
 		"rootDir": "./src/main/ts",
+		"outDir": "./src/main/webapp",
 		"rootDirs": [
 			"./src/main/ts",
-			"./target/ts/META-INF/resources/"
+			"./tslib"
 		],
-		"outDir": "./src/main/webapp",
 		"declaration": true,
 		"declarationMap": true,
 		"strict": true,
@@ -22,8 +22,7 @@
 		"types":["jquery", "jqueryui"]
 	},
 	"include": [
-		"./src/main/ts/**/*.ts", 
-		"./target/ts/META-INF/resources/global.d.ts"
+		"src/main/ts/**/*.ts"
 	],
-	"exclude": ["node_modules", "dist", "build"]
+	"exclude": ["node_modules", "dist", "build", "tslib", "src/main/webapp"]
 }

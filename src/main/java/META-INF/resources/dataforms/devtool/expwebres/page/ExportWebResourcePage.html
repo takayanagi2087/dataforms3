@@ -16,13 +16,16 @@
 					</div>
 					<div class="fieldDiv">
 						<div class="label"><label for="regexpFlag">Query option</label></div>
-						<div class="field">
+						<div class="field" style="justify-content: start;">
 							<input type="checkbox" id="regexpFlag" value="1"/>
 							<label for="regexpFlag">Use regular expressions</label>
 						</div>
 					</div>
 				</div>
 				<input type="submit" id="queryButton" class="largeButton" value="Query">
+				<button type="button" id="exportTslibButton"  class="largeButton" title="Export the TypeScript library contained within the JAR file to your project.">
+					TypeScript Library Export
+				</button>
 			</form>
 			<form id="queryResultForm">
 				<div class="formHeader">Query result</div>

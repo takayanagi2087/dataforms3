@@ -16,13 +16,16 @@
 					</div>
 					<div class="fieldDiv">
 						<div class="label"><label for="regexpFlag">検索オプション</label></div>
-						<div class="field">
+						<div class="field" style="justify-content: start;">
 							<input type="checkbox" id="regexpFlag" value="1"/>
 							<label for="regexpFlag">正規表現を使用する</label>
 						</div>
 					</div>
 				</div>
 				<input type="submit" id="queryButton" class="largeButton" value="検索">
+				<button type="button" id="exportTslibButton"  class="largeButton" title="jar中のTypeScriptライブラリをプロジェクトにエクスポートします。">
+					TypeScriptライブラリ エクスポート
+				</button>
 			</form>
 			<form id="queryResultForm">
 				<div class="formHeader">検索結果</div>
