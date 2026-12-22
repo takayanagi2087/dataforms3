@@ -447,7 +447,7 @@ public class TableManagerDao extends Dao {
 												writer.name(id);
 												writer.beginObject();
 												try {
-													writer.name("filename").value(finfo.filenamem());
+													writer.name("filename").value(finfo.filename());
 													writer.name("length").value(finfo.length());
 													writer.name("saveFile").value(finfo.saveFile());
 												} finally {

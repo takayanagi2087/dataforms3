@@ -703,8 +703,11 @@ public class UploadField extends Field<UploadFile> implements SqlBlob {
 	
 	/**
 	 * エクスボードファイル情報。
+	 * @param filename ファイル名。
+	 * @param length 長さ。
+	 * @param saveFile 保存ファイル。
 	 */
-	public record ExpFileInfo(String filenamem, Long length, String saveFile) {}
+	public record ExpFileInfo(String filename, Long length, String saveFile) {}
 	
 	/**
 	 * 保存ファイル名を作成します。

@@ -11,27 +11,27 @@ public interface DateFunctionField extends FunctionField {
 		/**
 		 * 年。
 		 */
-		YEAR
+		YEAR,
 		/**
 		 * 月。
 		 */
-		, MONTH
+		MONTH,
 		/**
 		 * 日。
 		 */
-		, DAY
+		DAY,
 		/**
 		 * 時。
 		 */
-		, HOUR
+		HOUR,
 		/**
 		 * 分。
 		 */
-		, MINUTE
+		MINUTE,
 		/**
 		 * 秒。
 		 */
-		, SECOND
+		SECOND
 	}
 	
 	/**

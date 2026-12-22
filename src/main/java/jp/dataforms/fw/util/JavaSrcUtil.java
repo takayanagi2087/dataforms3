@@ -36,6 +36,8 @@ public class JavaSrcUtil {
 
 	/**
 	 * 内部クラス情報。
+	 * @param superClassName スーパークラス名。
+	 * @param src ソース。
 	 */
 	public record InnerClassInfo(String superClassName, String src) {}
 	
@@ -101,6 +103,8 @@ public class JavaSrcUtil {
 	
 	/**
 	 * 特殊ジョイン情報。
+	 * @param methodName メソッド名。
+	 * @param arglist 引数リスト。
 	 */
 	public record SpecialJoinInfo(String methodName, List<String> arglist) {}
 	

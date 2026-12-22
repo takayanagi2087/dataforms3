@@ -36,7 +36,7 @@ public class ExportWebResourceQueryForm extends QueryForm {
 	 * TypeScriptライブラリをプロジェクトにエクスポートします。
 	 * @param p パラメータ。
 	 * @return 応答情報。
-	 * @throws Exception　
+	 * @throws Exception 例外。
 	 */
 	@WebMethod
 	public Response exportTsLib(final Map<String, Object> p) throws Exception {
