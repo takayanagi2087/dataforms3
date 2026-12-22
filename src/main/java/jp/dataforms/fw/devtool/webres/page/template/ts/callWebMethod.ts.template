@@ -7,14 +7,15 @@
 	private async callWebMethod(): Promise<void> {
 		try {
 			if (this.validate()) {
-				let r = await this.submit("webMethod");
-				this.parent.resetErrorStatus();
+				const df = this.parent as DataForms;
+				const r = await this.submit("webMethod") as JsonResponse;
+				df.resetErrorStatus();
 				if (r.status == JsonResponse.SUCCESS) {
 					// TODO:成功時の処理を記述します。
 					// 応答情報をログ表示
 					logger.dir(r);
 				} else {
-					this.parent.setErrorInfo(this.getValidationResult(r), this);
+					df.setErrorInfo(this.getValidationResult(r), this);
 				}
 			}
 		} catch (e) {

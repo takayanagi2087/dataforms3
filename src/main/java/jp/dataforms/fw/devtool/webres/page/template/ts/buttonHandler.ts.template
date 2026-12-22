@@ -1,6 +1,6 @@
 		// 独自のボタン(id="webMethodButton")を追加しサーバサイドのメソッドを呼び出す場合は以下の様にしてください。
 /*
-		this.get("webMethodButton").on("click", () => {
+		this.get("webMethodButton")!.on("click", () => {
 			this.callWebMethod();
 			return false;
 		});
