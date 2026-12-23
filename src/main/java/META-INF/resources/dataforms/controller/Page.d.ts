@@ -15,9 +15,6 @@ export type UserInfo = {
     [key: string]: unknown;
 };
 /**
- * 現在のページインスタンスです。
- */
-/**
  * consoleのコピーです。
  * <pre>
  * javascriptのログ出力はconsoleでなくloggerを使用してください。

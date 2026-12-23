@@ -27,19 +27,12 @@ export type UserInfo = {
 };
 
 /**
- * 現在のページインスタンスです。
- */
-//var currentPage = null;
-
-/**
  * consoleのコピーです。
  * <pre>
  * javascriptのログ出力はconsoleでなくloggerを使用してください。
  * loggerを使用すると、web.xmlのclient-log-levelの設定で、ログレベルの変更が可能です。
  * </pre>
  */
-//var logger = null;
-
 interface Logger {
 	log(message: string, ...values: unknown[]): void;
 	info(message: string, ...values: unknown[]): void;
