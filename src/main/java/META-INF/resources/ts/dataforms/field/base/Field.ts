@@ -227,7 +227,7 @@ export class Field<GET_TYPE = unknown, SET_TYPE = unknown> extends WebComponent 
 	/**
 	 * 関連データの更新後に呼び出されるメソッドです。
 	 */
-	protected onUpdateRelationField(data?: any): void {
+	protected onUpdateRelationField(data?: Record<string, unknown>): void {
 		logger.log('onUpdateRelationField=', data);
 	}
 

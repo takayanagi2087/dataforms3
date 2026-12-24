@@ -80,7 +80,7 @@ export declare class Field<GET_TYPE = unknown, SET_TYPE = unknown> extends WebCo
     /**
      * 関連データの更新後に呼び出されるメソッドです。
      */
-    protected onUpdateRelationField(data?: any): void;
+    protected onUpdateRelationField(data?: Record<string, unknown>): void;
     /**
      * 関連データの取得を行います。
      * 関連データ取得がONの場合フィールド値の更新時にこの処理が呼ばれます。
