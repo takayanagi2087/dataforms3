@@ -9,8 +9,8 @@
 			"./src/main/ts",
 			"./tslib"
 		],
-		"declaration": true,
-		"declarationMap": true,
+		"declaration": false,
+		"declarationMap": false,
 		"strict": true,
 		"skipLibCheck": false,
 		"forceConsistentCasingInFileNames": true,
