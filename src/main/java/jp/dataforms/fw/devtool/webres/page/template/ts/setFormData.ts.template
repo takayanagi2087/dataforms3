@@ -7,7 +7,7 @@
 	 *
 	 */
 /*
-	public override setFormData(data): void {
+	public override setFormData(data: Record<string, unknown>): void {
 		super.setFormData(data);
 	}
 */

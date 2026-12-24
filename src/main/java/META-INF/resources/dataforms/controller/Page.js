@@ -281,9 +281,6 @@ export class Page extends DataForms {
     }
     /**
      * ブラウザの戻るボタン押下時の処理を行います。
-     * <pre>
-     * web.xmlのbrowser-back-buttonがenabledの場合は呼ばれません。
-     * </pre>
      * @param event イベント情報。
      */
     onDisabledBackButton(event) {
@@ -396,7 +393,7 @@ export class Page extends DataForms {
     attach() {
         const thisPage = this;
         super.attach();
-        $(this.convertSelector('#showMenuButton')).click(() => {
+        $(this.convertSelector('#showMenuButton')).on("click", () => {
             const menu = $(thisPage.convertSelector('#menuDiv'));
             if (menu.length == 0) {
                 ;

@@ -38,7 +38,7 @@ ${onCalc}
 	 * 問合せ結果にデフォルトイベント処理を設定します。
 	 */
 /*
-	public setQueryResultEventHandler(): void {
+	public override setQueryResultEventHandler(): void {
 		super.setQueryResultEventHandler();
 		// リスト中のボタンに対してイベント処理を追加。
 		this.find("[id$='\.hogeButton']").click((ev) => {
@@ -60,7 +60,7 @@ ${setFormData}
 	 * @param {Object} queryResult 問い合わせ結果。
 	 */
 /*
-	public override setQueryResult(queryResult): void {
+	public override setQueryResult(queryResult: QueryResultData): void {
 		super.setQueryResult(queryResult);
 	}
 */
@@ -129,7 +129,7 @@ ${setFormData}
 	 * 選択データの削除を行います。
 	 */
 /*
-	public override rasync deleteData(): Promise<void> {
+	public override async deleteData(): Promise<void> {
 		await super.deleteData();
 	}
 */
@@ -139,7 +139,7 @@ ${setFormData}
 	 * @param {Object} queryResult 問い合わせ結果。
 	 */
 /*
-	public override setPagerInfo(queryResult): void {
+	public override setPagerInfo(queryResult: QueryResultData): void {
 		super.setPagerInfo(queryResult);
 	}
 */

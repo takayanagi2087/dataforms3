@@ -9,7 +9,7 @@
 	 *
 	 */
 /*
-	public override onCalc(element): void {
+	public override onCalc(element: JQuery<HTMLElement> | null): void {
 		super.onCalc(element);
 	}
 */

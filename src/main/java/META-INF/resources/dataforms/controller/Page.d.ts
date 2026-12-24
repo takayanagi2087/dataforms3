@@ -225,9 +225,6 @@ export declare class Page extends DataForms {
     replaceState(state: unknown, title: string, url: string): void;
     /**
      * ブラウザの戻るボタン押下時の処理を行います。
-     * <pre>
-     * web.xmlのbrowser-back-buttonがenabledの場合は呼ばれません。
-     * </pre>
      * @param event イベント情報。
      */
     protected onDisabledBackButton(event: JQuery.TriggeredEvent): void;

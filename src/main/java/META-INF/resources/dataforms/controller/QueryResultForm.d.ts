@@ -2,27 +2,29 @@
  * @fileOverview {@link QueryResultForm}クラスを記述したファイルです。
  */
 import { Form } from './Form.js';
-/**
- * 問い合わせ結果情報。
- */
-type QueryResultData = {
+declare global {
     /**
-     * ヒット件数。
+     * 問い合わせ結果情報。
      */
-    hitCount: number;
-    /**
-     * ページ数。
-     */
-    linesPerPage: number;
-    /**
-     * 検索結果データ。
-     */
-    queryResult: Array<Record<string, unknown>>;
-    /**
-     * オプションデータ。
-     */
-    [key: string]: unknown;
-};
+    export type QueryResultData = {
+        /**
+         * ヒット件数。
+         */
+        hitCount: number;
+        /**
+         * ページ数。
+         */
+        linesPerPage: number;
+        /**
+         * 検索結果データ。
+         */
+        queryResult: Array<Record<string, unknown>>;
+        /**
+         * オプションデータ。
+         */
+        [key: string]: unknown;
+    };
+}
 /**
  * @class QueryResultForm
  *
@@ -153,5 +155,4 @@ export declare class QueryResultForm extends Form {
      */
     setQueryResult(queryResult: QueryResultData): void;
 }
-export {};
 //# sourceMappingURL=QueryResultForm.d.ts.map

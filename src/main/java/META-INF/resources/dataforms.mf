@@ -1,5 +1,5 @@
 Manifest-Version: 1.0 
-Implementation-Version: 3.3.0-SNAPSHOT-261223 
+Implementation-Version: 3.3.0-SNAPSHOT-261224 
 Implementation-Vendor: Masahiko Takayanagi 
 Implementation-Title: Dataforms java web application framework 
-CreatedTime: 2026/12/23  9:39:34.51 
+CreatedTime: 2026/12/24 16:58:23.64 

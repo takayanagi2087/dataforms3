@@ -377,12 +377,21 @@ public class WebResourceForm extends Form {
 	}
 
 	/**
-	 * Javascriptのimport対象のクラスリスト。
+	 * Javaクラスに対応したJavascriptクラスのimport対象のクラスリスト。
 	 */
 	private static Class<?>[] importClassList = {
 		JsonResponse.class
 		, MessagesUtil.class
 		, ValidationError.class
+		, DataForms.class
+	};
+	
+	/**
+	 * Javaクラスに対応しないJsクラスリスト。
+	 */
+	private static String [] jsClassList = {
+		"jp.dataforms.fw.util.SimpleDateFormat", 
+		"jp.dataforms.fw.util.StringUtil"
 	};
 	
 	/**
@@ -392,6 +401,17 @@ public class WebResourceForm extends Form {
 	 */
 	private String getImportComment(final String script) {
 		StringBuilder sb = new StringBuilder();
+		sb.append("// 以下のモジュールが必要になった場合 '//' を削除してください。\n");
+		// Javaクラスに対応しないJsクラスリスト。
+		for (String jsClassName: WebResourceForm.jsClassList) {
+			FunctionMap conv = WebComponent.getFunctionMap();
+			String simpleName = jsClassName.substring(jsClassName.lastIndexOf('.') + 1);
+			String sscript= conv.getWebPath(jsClassName) + ".js";
+			String jspath = PathUtil.getRelativePath(script, sscript);
+			String imp = "// import { " + simpleName + " } from '" + jspath + "';\n";
+			sb.append(imp);
+		}
+		// Javaクラスに対応したJsクラスのインポートコメントを展開。
 		for (Class<?> cls: WebResourceForm.importClassList) {
 			String jspath = this.getJsPath(script, cls);
 			String imp = "// import { " + cls.getSimpleName() + " } from '" + jspath + "';\n";
